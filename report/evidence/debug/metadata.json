@@ -1,0 +1,98 @@
+{
+  "time": "2026-11-28T19:39:11+0800",
+  "qemu": "/home/lxj/.local/src/lab5-qemu-debug/build/qemu-system-riscv64",
+  "qemu_version": "QEMU emulator version 8.2.2",
+  "kernel_sha256": "161fe0b9caf24406bc16fcbdfd99f1b6223d65b8dc72722d4561b43b354dc8dd",
+  "image_sha256": "af11832bf9e07b3e2c366023b98ea4ccf2a2c9e88e97dd055da330e0d085672d",
+  "user_sha256": "5575accea21909414debdcca05c87a408c84731ac0a9dbe29b21fb23b494c436",
+  "user": "hello",
+  "ecall_candidates": [
+    "0x800080",
+    "0x800094",
+    "0x8000a8"
+  ],
+  "sret": "0xffffffffc0200dfe",
+  "stages": [
+    {
+      "name": "host_attached",
+      "output": "  Id   Target Id                                         Frame \n* 1    Thread 0x7915c7fc2c40 (LWP 433) \"qemu-system-ris\" 0x00007915c811bc90 in __GI_ppoll (fds=0x632ba96a7f30, nfds=5, timeout=<optimized out>, sigmask=0x0)\n    at ../sysdeps/unix/sysv/linux/ppoll.c:42\n  2    Thread 0x7915c757b6c0 (LWP 435) \"qemu-system-ris\" 0x00007915c8098e31 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, \n    expected=0, futex_word=0x632ba91234ec) at ./nptl/futex-internal.c:57\n  3    Thread 0x7915c7fc16c0 (LWP 434) \"qemu-system-ris\" syscall ()\n    at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38\n"
+    },
+    {
+      "name": "guest_before_ecall",
+      "output": "=> 0x800094 <sys_getpid+12>:\tecall\npc=0x800094 a0=18 a1=0 sstatus=0x8000000200046022 sscratch=0xffffffffc04b9000\n"
+    },
+    {
+      "name": "host_translate_ecall",
+      "output": "Continuing.\n[Switching to Thread 0x7915c757b6c0 (LWP 435)]\n\nThread 2 \"qemu-system-ris\" hit Breakpoint 1, trans_ecall (ctx=0x7915c757a590, \n    a=0x7915c757a430)\n    at ../qemu-8.2.2/target/riscv/insn_trans/trans_privileged.c.inc:24\n24\t    generate_exception(ctx, RISCV_EXCP_U_ECALL);\n"
+    },
+    {
+      "name": "host_translate_ecall_context",
+      "output": "#0  trans_ecall (ctx=0x7915c757a590, a=0x7915c757a430)\n    at ../qemu-8.2.2/target/riscv/insn_trans/trans_privileged.c.inc:24\n#1  0x0000632b928e0c09 in decode_insn32 (ctx=0x7915c757a590, insn=115)\n    at libqemu-riscv64-softmmu.fa.p/decode-insn32.c.inc:6788\n#2  0x0000632b92924a16 in decode_opc\n    (env=0x632ba90be200, ctx=0x7915c757a590, opcode=115)\n    at ../qemu-8.2.2/target/riscv/translate.c:1157\n#3  0x0000632b92924e94 in riscv_tr_translate_insn\n    (dcbase=0x7915c757a590, cpu=0x632ba90bba40)\n    at ../qemu-8.2.2/target/riscv/translate.c:1226\n#4  0x0000632b929f2602 in translator_loop\n    (cpu=0x632ba90bba40, tb=0x791582e0b040, max_insns=0x7915c757a6e4, pc=8388756, host_pc=0x79153dec3094, ops=0x632b931ef7e0 <riscv_tr_ops>, db=0x7915c757a590)\n    at ../qemu-8.2.2/accel/tcg/translator.c:176\n#5  0x0000632b9292512b in gen_intermediate_code\n    (cs=0x632ba90bba40, tb=0x791582e0b040, max_insns=0x7915c757a6e4, pc=8388756, host_pc=0x79153dec3094) at ../qemu-8.2.2/target/riscv/translate.c:1293\n(More stack frames follow...)\n$1 = 0x800094\n"
+    },
+    {
+      "name": "host_deliver_ecall",
+      "output": "Continuing.\n\nThread 2 \"qemu-system-ris\" hit Breakpoint 2, riscv_cpu_do_interrupt (\n    cs=0x632ba90bba40) at ../qemu-8.2.2/target/riscv/cpu_helper.c:1635\n1635\t    RISCVCPU *cpu = RISCV_CPU(cs);\n"
+    },
+    {
+      "name": "host_deliver_ecall_context",
+      "output": "#0  riscv_cpu_do_interrupt (cs=0x632ba90bba40)\n    at ../qemu-8.2.2/target/riscv/cpu_helper.c:1635\n#1  0x0000632b929e6c2b in cpu_handle_exception\n    (cpu=0x632ba90bba40, ret=0x7915c757a79c)\n    at ../qemu-8.2.2/accel/tcg/cpu-exec.c:753\n#2  0x0000632b929e73a9 in cpu_exec_loop (cpu=0x632ba90bba40, sc=0x7915c757a830)\n    at ../qemu-8.2.2/accel/tcg/cpu-exec.c:970\n#3  0x0000632b929e7428 in cpu_exec_setjmp\n    (cpu=0x632ba90bba40, sc=0x7915c757a830)\n    at ../qemu-8.2.2/accel/tcg/cpu-exec.c:1058\n#4  0x0000632b929e74b3 in cpu_exec (cpu=0x632ba90bba40)\n    at ../qemu-8.2.2/accel/tcg/cpu-exec.c:1084\n#5  0x0000632b92a0c519 in tcg_cpus_exec (cpu=0x632ba90bba40)\n    at ../qemu-8.2.2/accel/tcg/tcg-accel-ops.c:76\n(More stack frames follow...)\n$2 = 8\n$3 = 0\n$4 = 0x800094\n$5 = 0xf0b509\n"
+    },
+    {
+      "name": "host_after_ecall_delivery",
+      "output": "$6 = 1\n$7 = 0x800094\n$8 = 0x8\n$9 = 0xffffffffc0200d34\n$10 = 0xa000460a0\n"
+    },
+    {
+      "name": "guest_after_ecall",
+      "output": "Continuing.\n\nBreakpoint 4, __alltraps () at kern/trap/trapentry.S:116\n116\t    SAVE_ALL\n"
+    },
+    {
+      "name": "guest_after_ecall_context",
+      "output": "pc             0xffffffffc0200d34\t0xffffffffc0200d34 <__alltraps>\nsepc           0x800094\t8388756\nscause         0x8\t8\nsstatus        0x8000000200046020\t-9223372028264554464\nsscratch       0xffffffffc04b9000\t-1068789760\n"
+    },
+    {
+      "name": "guest_before_sret",
+      "output": "Continuing.\n\nBreakpoint 5, __trapret () at kern/trap/trapentry.S:127\n127\t    sret\n"
+    },
+    {
+      "name": "guest_before_sret_context",
+      "output": "=> 0xffffffffc0200dfe <__trapret+90>:\tsret\npc=0xffffffffc0200dfe a0=2 sepc=0x800098 sstatus=0x8000000200046020 sscratch=0xffffffffc04b9000\n"
+    },
+    {
+      "name": "host_translate_sret",
+      "output": "Continuing.\n[Switching to Thread 0x7915c757b6c0 (LWP 435)]\n\nThread 2 \"qemu-system-ris\" hit Breakpoint 3, trans_sret (ctx=0x7915c757a590, \n    a=0x7915c757a430)\n    at ../qemu-8.2.2/target/riscv/insn_trans/trans_privileged.c.inc:78\n78\t    if (has_ext(ctx, RVS)) {\n"
+    },
+    {
+      "name": "host_translate_sret_context",
+      "output": "#0  trans_sret (ctx=0x7915c757a590, a=0x7915c757a430)\n    at ../qemu-8.2.2/target/riscv/insn_trans/trans_privileged.c.inc:78\n#1  0x0000632b928e0d21 in decode_insn32 (ctx=0x7915c757a590, insn=270532723)\n    at libqemu-riscv64-softmmu.fa.p/decode-insn32.c.inc:6822\n#2  0x0000632b92924a16 in decode_opc\n    (env=0x632ba90be200, ctx=0x7915c757a590, opcode=115)\n    at ../qemu-8.2.2/target/riscv/translate.c:1157\n#3  0x0000632b92924e94 in riscv_tr_translate_insn\n    (dcbase=0x7915c757a590, cpu=0x632ba90bba40)\n    at ../qemu-8.2.2/target/riscv/translate.c:1226\n#4  0x0000632b929f2602 in translator_loop\n    (cpu=0x632ba90bba40, tb=0x791582e0b040, max_insns=0x7915c757a6e4, pc=18446744072637910526, host_pc=0x79153dc00dfe, ops=0x632b931ef7e0 <riscv_tr_ops>, db=0x7915c757a590) at ../qemu-8.2.2/accel/tcg/translator.c:176\n#5  0x0000632b9292512b in gen_intermediate_code\n    (cs=0x632ba90bba40, tb=0x791582e0b040, max_insns=0x7915c757a6e4, pc=18446744072637910526, host_pc=0x79153dc00dfe)\n    at ../qemu-8.2.2/target/riscv/translate.c:1293\n(More stack frames follow...)\n$11 = 0xffffffffc0200dfe\n"
+    },
+    {
+      "name": "host_execute_sret",
+      "output": "Continuing.\n\nThread 2 \"qemu-system-ris\" hit Breakpoint 4, helper_sret (env=0x632ba90be200)\n    at ../qemu-8.2.2/target/riscv/op_helper.c:269\n269\t    if (!(env->priv >= PRV_S)) {\n"
+    },
+    {
+      "name": "host_before_sret_context",
+      "output": "#0  helper_sret (env=0x632ba90be200)\n    at ../qemu-8.2.2/target/riscv/op_helper.c:269\n#1  0x0000791545c1611c in code_gen_buffer ()\n#2  0x0000632b929e62db in cpu_tb_exec\n    (cpu=0x632ba90bba40, itb=0x791582e0b040, tb_exit=0x7915c757a7a0)\n    at ../qemu-8.2.2/accel/tcg/cpu-exec.c:458\n#3  0x0000632b929e6ffe in cpu_loop_exec_tb\n    (cpu=0x632ba90bba40, tb=0x791582e0b040, pc=18446744072637910526, last_tb=0x7915c757a7b0, tb_exit=0x7915c757a7a0) at ../qemu-8.2.2/accel/tcg/cpu-exec.c:920\n#4  0x0000632b929e7362 in cpu_exec_loop (cpu=0x632ba90bba40, sc=0x7915c757a830)\n    at ../qemu-8.2.2/accel/tcg/cpu-exec.c:1041\n#5  0x0000632b929e7428 in cpu_exec_setjmp\n    (cpu=0x632ba90bba40, sc=0x7915c757a830)\n    at ../qemu-8.2.2/accel/tcg/cpu-exec.c:1058\n(More stack frames follow...)\n$12 = 1\n$13 = 0x800098\n$14 = 0xa000460a0\n$15 = 2\n"
+    },
+    {
+      "name": "host_sret_helper_return",
+      "output": "helper_sret (env=0x632ba90be200) at ../qemu-8.2.2/target/riscv/op_helper.c:316\n316\t    return retpc;\n"
+    },
+    {
+      "name": "host_after_sret_context",
+      "output": "$16 = 0\n$17 = 0xa000460a2\n$18 = 0x800098\n"
+    },
+    {
+      "name": "guest_after_sret",
+      "output": "Continuing.\n\nBreakpoint 6, sys_getpid () at user/libs/syscall.c:18\n18\t    return (int)a0;\n"
+    },
+    {
+      "name": "guest_returned_to_user",
+      "output": "=> 0x800098 <sys_getpid+16>:\tsext.w\ta0,a0\n   0x80009a <sys_getpid+18>:\tret\n   0x80009c <sys_putc>:\tmv\ta1,a0\npc=0x800098 a0=2 sstatus=0x8000000200046022 sscratch=0xffffffffc04b9000\n"
+    },
+    {
+      "name": "complete",
+      "output": "PASS: ecall U->S and sret S->U observed by both GDBs"
+    }
+  ],
+  "result": "PASS: ecall U->S and sret S->U observed by both GDBs"
+}

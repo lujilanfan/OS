@@ -1,0 +1,14 @@
+[
+  {
+    "program": "hello",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  },
+  {
+    "program": "cowtest",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  }
+]

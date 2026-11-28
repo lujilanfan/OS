@@ -207,7 +207,6 @@
 
 #ifdef __GNUC__
 
-// csrr 读取 CSR。local_intr_save 用它读取 sstatus，并检查全局中断使能位。
 #define read_csr(reg) ({ unsigned long __tmp; \
   asm volatile ("csrr %0, " #reg : "=r"(__tmp)); \
   __tmp; })
@@ -218,7 +217,6 @@
   asm volatile ("csrrw %0, " #reg ", %1" : "=r"(__tmp) : "rK"(val)); \
   __tmp; })
 
-// CSRRS 仅置位掩码中的位，CSRRC 仅清除掩码中的位。两者均返回旧 CSR 值。
 #define set_csr(reg, bit) ({ unsigned long __tmp; \
   asm volatile ("csrrs %0, " #reg ", %1" : "=r"(__tmp) : "rK"(bit)); \
   __tmp; })
@@ -244,9 +242,9 @@
 #define barrier() __asm__ __volatile__("fence" ::: "memory")
 
 static inline void
-lsatp(unsigned int pgdir)
+lsatp(unsigned long pgdir)
 {
-  write_csr(satp, SATP32_MODE | (pgdir >> RISCV_PGSHIFT));
+  write_csr(satp, 0x8000000000000000 | (pgdir >> RISCV_PGSHIFT));
 }
 
 #endif

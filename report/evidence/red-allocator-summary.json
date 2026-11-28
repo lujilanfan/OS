@@ -1,0 +1,8 @@
+[
+  {
+    "program": "hello",
+    "passed": false,
+    "exit_code": -1,
+    "timeout": true
+  }
+]

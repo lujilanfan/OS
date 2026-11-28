@@ -3,30 +3,65 @@
 
 #include <defs.h>
 #include <intr.h>
+#include <sched.h>
 #include <riscv.h>
+#include <assert.h>
 
-// 读取本 hart 的 S 态全局中断使能位。若原来打开，关掉并返回 1。
-// 原来关闭时返回 0，让嵌套的内层临界区结束时继续保持关闭状态。
-static inline bool __intr_save(void) {
-    if (read_csr(sstatus) & SSTATUS_SIE) {
+static inline bool __intr_save(void)
+{
+    if (read_csr(sstatus) & SSTATUS_SIE)
+    {
         intr_disable();
         return 1;
     }
     return 0;
 }
 
-// flag 是进入该层临界区前的状态。只为原先已开启的情形重新开中断。
-static inline void __intr_restore(bool flag) {
-    if (flag) {
+static inline void __intr_restore(bool flag)
+{
+    if (flag)
+    {
         intr_enable();
     }
 }
 
-// 调用方用局部变量保存标志。同一层 save/restore 使用同一个变量。
 #define local_intr_save(x) \
-    do {                   \
+    do                     \
+    {                      \
         x = __intr_save(); \
     } while (0)
 #define local_intr_restore(x) __intr_restore(x);
+
+typedef volatile bool lock_t;
+
+static inline void
+lock_init(lock_t *lock)
+{
+    *lock = 0;
+}
+
+static inline bool
+try_lock(lock_t *lock)
+{
+    return !test_and_set_bit(0, lock);
+}
+
+static inline void
+lock(lock_t *lock)
+{
+    while (!try_lock(lock))
+    {
+        schedule();
+    }
+}
+
+static inline void
+unlock(lock_t *lock)
+{
+    if (!test_and_clear_bit(0, lock))
+    {
+        panic("Unlock failed.\n");
+    }
+}
 
 #endif /* !__KERN_SYNC_SYNC_H__ */

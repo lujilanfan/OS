@@ -1,7 +1,6 @@
 #include <proc.h>
 #include <kmalloc.h>
 #include <string.h>
-#include <intr.h>
 #include <sync.h>
 #include <pmm.h>
 #include <error.h>
@@ -12,6 +11,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <assert.h>
+#include <unistd.h>
+#include <sbi.h>
 
 /* ------------- process/thread mechanism design&implementation -------------
 (an simplified Linux process/thread mechanism )
@@ -59,14 +60,14 @@ SYS_getpid      : get the process's pid
 
 */
 
-// 普通进程的循环双向链表。proc_list 是哨兵头，调度时从这里遍历。idleproc 单独保存。
+// the process set's list
 list_entry_t proc_list;
 
 #define HASH_SHIFT 10
 #define HASH_LIST_SIZE (1 << HASH_SHIFT)
 #define pid_hashfn(x) (hash32(x, HASH_SHIFT))
 
-// PID 哈希表的每个元素都是一个桶的链表头，桶内用 hash_link 串起哈希值相同的 PCB。
+// has list for process set based on pid
 static list_entry_t hash_list[HASH_LIST_SIZE];
 
 // idle proc
@@ -76,50 +77,59 @@ struct proc_struct *initproc = NULL;
 // current proc
 struct proc_struct *current = NULL;
 
-// 总数包括 idleproc，即使它没有挂入普通进程链表或 PID 哈希桶。
 static int nr_process = 0;
 
 void kernel_thread_entry(void);
 void forkrets(struct trapframe *tf);
 void switch_to(struct context *from, struct context *to);
 
-// lab4 function2 2410718
-// 分配并初始化一块 PCB。调用者随后分配 PID 和内核栈，填写父进程并登记到全局链表。
+//lab4 function2 2410718：PCB、内核栈与调度上下文的基础实现。
+//lab5 function2 2412932 update alloc_proc
 static struct proc_struct *
 alloc_proc(void)
 {
-    struct proc_struct *proc = kmalloc(sizeof(struct proc_struct));
+    struct proc_struct *proc = kmalloc(sizeof(*proc));
     if (proc != NULL)
     {
-        proc->state = PROC_UNINIT;       // 此时调度器还不能选择它。
+        memset(proc, 0, sizeof(*proc));
+        proc->state = PROC_UNINIT;
         proc->pid = -1;
-        proc->runs = 0;
-        proc->kstack = 0;
-        proc->need_resched = 0;
-        proc->parent = NULL;
-        proc->mm = NULL;                 // Lab4 的内核线程无需单独的用户地址空间描述符。
-        memset(&(proc->context), 0, sizeof(struct context));
-        proc->tf = NULL;
-        proc->pgdir = boot_pgdir_pa;     // 这里保存内核根页表的物理地址，供构造 satp。
-        proc->flags = 0;
-        memset(proc->name, 0, sizeof(proc->name));
-        // 两个节点分别加入不同的链表，初始化时各自前后自指，均未挂到全局表。
-        list_init(&(proc->list_link));
-        list_init(&(proc->hash_link));
+        proc->pgdir = boot_pgdir_pa;
+        list_init(&proc->list_link);
+        list_init(&proc->hash_link);
+        // exit_code、wait_state、父子/兄弟指针也必须在第一次 fork 前归零。
     }
     return proc;
 }
 
-// 名称缓冲区有 PROC_NAME_LEN + 1 个字节。清零后复制前 PROC_NAME_LEN 个字节，
-// 末字节保持为 '\0'。memcpy 会固定复制 15 字节，短源字符串存在越界读取风险。
+//lab4 function3 2410764：切换内核上下文之前切换 Sv39 地址空间。
+void
+proc_run(struct proc_struct *proc)
+{
+    if (proc != current)
+    {
+        bool intr_flag;
+        local_intr_save(intr_flag);
+        struct proc_struct *prev = current;
+        current = proc;
+        write_csr(satp, ((uintptr_t)SATP_MODE_SV39 << 60) |
+                            (proc->pgdir >> RISCV_PGSHIFT));
+        flush_tlb();
+        switch_to(&prev->context, &proc->context);
+        local_intr_restore(intr_flag);
+    }
+}
+
+
+// set_proc_name - set the name of proc
 char *
 set_proc_name(struct proc_struct *proc, const char *name)
 {
     memset(proc->name, 0, sizeof(proc->name));
-    return memcpy(proc->name, name, PROC_NAME_LEN);
+    return strncpy(proc->name, name, PROC_NAME_LEN);
 }
 
-// 把 PCB 名称复制到静态缓冲区，末字节保留 '\0'。下一次调用会覆盖该缓冲区。
+// get_proc_name - get the name of proc
 char *
 get_proc_name(struct proc_struct *proc)
 {
@@ -128,8 +138,41 @@ get_proc_name(struct proc_struct *proc)
     return memcpy(name, proc->name, PROC_NAME_LEN);
 }
 
-// 在 [1, MAX_PID) 中寻找未被占用的 PID。0 留给 idleproc。
-// last_pid 记录上次分配值。next_safe 记住已占用的下一个较大 PID，避免每次都扫描。
+// set_links - set the relation links of process
+static void
+set_links(struct proc_struct *proc)
+{
+    list_add(&proc_list, &(proc->list_link));
+    proc->yptr = NULL;
+    if ((proc->optr = proc->parent->cptr) != NULL)
+    {
+        proc->optr->yptr = proc;
+    }
+    proc->parent->cptr = proc;
+    nr_process++;
+}
+
+// remove_links - clean the relation links of process
+static void
+remove_links(struct proc_struct *proc)
+{
+    list_del(&(proc->list_link));
+    if (proc->optr != NULL)
+    {
+        proc->optr->yptr = proc->yptr;
+    }
+    if (proc->yptr != NULL)
+    {
+        proc->yptr->optr = proc->optr;
+    }
+    else
+    {
+        proc->parent->cptr = proc->optr;
+    }
+    nr_process--;
+}
+
+// get_pid - alloc a unique pid for process
 static int
 get_pid(void)
 {
@@ -139,7 +182,6 @@ get_pid(void)
     static int next_safe = MAX_PID, last_pid = MAX_PID;
     if (++last_pid >= MAX_PID)
     {
-        // 首次调用也走此分支，从 1 开始，并用进程链表检查冲突。
         last_pid = 1;
         goto inside;
     }
@@ -154,7 +196,6 @@ get_pid(void)
             proc = le2proc(le, list_link);
             if (proc->pid == last_pid)
             {
-                // 当前候选已占用，继续试下一个。超过已知区间时从表头重新检查。
                 if (++last_pid >= next_safe)
                 {
                     if (last_pid >= MAX_PID)
@@ -174,49 +215,35 @@ get_pid(void)
     return last_pid;
 }
 
-// lab4 function3 2410764
-// 接收 schedule 选中的 PCB，将当前执行流交给它。目标已是 current 时无需实际切换。
-void
-proc_run(struct proc_struct *proc)
-{
-    if (proc != current)
-    {
-        bool intr_flag;
-        struct proc_struct *prev = current, *next = proc;
-        local_intr_save(intr_flag);
-        {
-            current = proc;
-            // satp 的 MODE 字段使用 Sv39，PPN 字段使用根页表物理地址右移 12 位的结果。
-            // 当前内核线程共享同一根页表，仍通过这一接口设置页表并清理旧地址转换。
-            write_csr(satp, ((uintptr_t)SATP_MODE_SV39 << 60) |
-                                (next->pgdir >> RISCV_PGSHIFT));
-            flush_tlb();
-            // a0 对应旧线程的 context，a1 对应新线程的 context。
-            // 旧线程下次被调度回来时，从此调用之后继续，再恢复它保存的中断状态。
-            switch_to(&(prev->context), &(next->context));
-        }
-        local_intr_restore(intr_flag);
-    }
-}
 
 
-// 新线程第一次被切换到时，switch_to 用预设的 ra 返回到这里。
-// 把当前线程栈上的 Trap frame 传给汇编，恢复寄存器并按预设的 sepc 开始执行。
+
+
+
+// forkret -- the first kernel entry point of a new thread/process
+// NOTE: the addr of forkret is setted in copy_thread function
+//       after switch_to, the current proc will execute here.
 static void
 forkret(void)
 {
     forkrets(current->tf);
 }
 
-// 由 PID 算出哈希桶索引，再把 PCB 内嵌的 hash_link 插到对应桶的头结点后面。
+// hash_proc - add proc into proc hash_list
 static void
 hash_proc(struct proc_struct *proc)
 {
     list_add(hash_list + pid_hashfn(proc->pid), &(proc->hash_link));
 }
 
-// 只查目标 PID 对应的桶。不同 PID 可以落入同一个桶，遍历时仍需比较完整 PID。
-// idle 由 idleproc 单独访问，所以这里的有效 PID 不包括 0。
+// unhash_proc - delete proc from proc hash_list
+static void
+unhash_proc(struct proc_struct *proc)
+{
+    list_del(&(proc->hash_link));
+}
+
+// find_proc - find proc frome proc hash_list according to pid
 struct proc_struct *
 find_proc(int pid)
 {
@@ -235,9 +262,21 @@ find_proc(int pid)
     return NULL;
 }
 
+//lab5 function2 2412932 update kernel_thread
+int
+kernel_thread(int (*fn)(void *), void *arg, uint32_t clone_flags)
+{
+    struct trapframe tf;
+    memset(&tf, 0, sizeof(tf));
+    tf.gpr.s0 = (uintptr_t)fn;
+    tf.gpr.s1 = (uintptr_t)arg;
+    tf.status = (read_csr(sstatus) | SSTATUS_SPP | SSTATUS_SPIE) & ~SSTATUS_SIE;
+    tf.epc = (uintptr_t)kernel_thread_entry;
+    return do_fork(clone_flags | CLONE_VM, 0, &tf);
+}
 
-// 分配 KSTACKPAGE 个连续物理页作为子线程的内核栈。
-// kstack 保存栈底的内核虚拟地址，栈顶在 kstack + KSTACKSIZE，sp 从高地址向低地址增长。
+
+// setup_kstack - alloc pages with size KSTACKPAGE as process kernel stack
 static int
 setup_kstack(struct proc_struct *proc)
 {
@@ -250,187 +289,563 @@ setup_kstack(struct proc_struct *proc)
     return -E_NO_MEM;
 }
 
-// 由内核栈地址找到第一页的描述符，把创建时分配的整段内核栈归还给分配器。
+// put_kstack - free the memory space of process kernel stack
 static void
 put_kstack(struct proc_struct *proc)
 {
     free_pages(kva2page((void *)(proc->kstack)), KSTACKPAGE);
 }
 
-// lab4 function2 2410718
-// 构造新内核线程的临时 Trap frame。do_fork 中的 copy_thread 会将它复制到子线程栈。
-int
-kernel_thread(int (*fn)(void *), void *arg, uint32_t clone_flags)
-{
-    struct trapframe tf;
-    memset(&tf, 0, sizeof(struct trapframe));
-
-    // 恢复 Trap frame 后，入口汇编用 s0 保存的地址调用函数，用 s1 传递参数。
-    tf.gpr.s0 = (uintptr_t)fn;
-    tf.gpr.s1 = (uintptr_t)arg;
-    // SPP 使 sret 返回 S 态。SPIE 让 sret 之后开启中断，SIE 在现场恢复期间保持清零。
-    tf.status = (read_csr(sstatus) | SSTATUS_SPP | SSTATUS_SPIE) &
-                ~SSTATUS_SIE;
-    tf.epc = (uintptr_t)kernel_thread_entry;
-    // CLONE_VM 表示共享地址空间，0 表示让 copy_thread 从子线程自己的内核栈开始。
-    return do_fork(clone_flags | CLONE_VM, 0, &tf);
-}
-
-// lab4 function2 2410718
-// 本实验只创建内核线程，current->mm 应为空。子线程保留 alloc_proc 预设的内核根页表。
-// clone_flags 和 proc 保留为创建接口的参数，在这个实现中无需复制或创建 mm_struct。
+// setup_pgdir - alloc one page as PDT
 static int
-copy_mm(uint32_t clone_flags, struct proc_struct *proc)
+setup_pgdir(struct mm_struct *mm)
 {
-    assert(current->mm == NULL);
-    (void)clone_flags;
-    (void)proc;
+    struct Page *page;
+    if ((page = alloc_page()) == NULL)
+    {
+        return -E_NO_MEM;
+    }
+    pde_t *pgdir = page2kva(page);
+    memcpy(pgdir, boot_pgdir_va, PGSIZE);
+
+    mm->pgdir = pgdir;
     return 0;
 }
 
-// lab4 function2 2410718
-// 把初始 Trap frame 放到子线程独立的内核栈顶，并设置首次调度时的返回地址和栈指针。
+// put_pgdir - free the memory space of PDT
+static void
+put_pgdir(struct mm_struct *mm)
+{
+    free_page(kva2page(mm->pgdir));
+}
+
+//lab5 function3 2412932 update copy_mm
+static int
+copy_mm(uint32_t clone_flags, struct proc_struct *proc)
+{
+    struct mm_struct *oldmm = current->mm, *mm;
+    int ret;
+    if (oldmm == NULL)
+    {
+        return 0; // 内核线程使用 alloc_proc 预设的启动页表。
+    }
+    if (clone_flags & CLONE_VM)
+    {
+        mm = oldmm;
+    }
+    else
+    {
+        if ((mm = mm_create()) == NULL)
+        {
+            return -E_NO_MEM;
+        }
+        if ((ret = setup_pgdir(mm)) != 0)
+        {
+            mm_destroy(mm);
+            return ret;
+        }
+        lock_mm(oldmm);
+        ret = dup_mmap(mm, oldmm);
+        unlock_mm(oldmm);
+        if (ret != 0)
+        {
+            exit_mmap(mm);
+            put_pgdir(mm);
+            mm_destroy(mm);
+            return ret;
+        }
+    }
+    mm_count_inc(mm);
+    proc->mm = mm;
+    proc->pgdir = PADDR(mm->pgdir);
+    return 0;
+}
+
+//lab4 function2 2410718；lab5 function3 2412932：父子共享同一返回点，子返回 0。
 static void
 copy_thread(struct proc_struct *proc, uintptr_t stack, struct trapframe *tf)
 {
-    proc->tf = (struct trapframe *)(proc->kstack + KSTACKSIZE -
-                                    sizeof(struct trapframe));
-    *(proc->tf) = *tf;
-    // 子线程的 fork 返回寄存器预置为 0。gpr.sp 是恢复 Trap frame 时装入的栈指针。
+    proc->tf = (struct trapframe *)(proc->kstack + KSTACKSIZE - sizeof(*tf));
+    *proc->tf = *tf;
     proc->tf->gpr.a0 = 0;
-    proc->tf->gpr.sp = (stack == 0) ? (uintptr_t)proc->tf : stack;
-    // context.sp 供 switch_to 使用。ra 预置为 forkret，之后由它进入 Trap 返回路径。
+    proc->tf->gpr.sp = stack == 0 ? (uintptr_t)proc->tf : stack;
+    proc->tf->status = (proc->tf->status | SSTATUS_SPIE) & ~SSTATUS_SIE;
     proc->context.ra = (uintptr_t)forkret;
     proc->context.sp = (uintptr_t)proc->tf;
 }
 
-// lab4 function2 2410718
-// 创建子线程：分配资源、准备现场、登记 PCB、置为可运行。成功返回子 PID，失败返回负错误码。
+
+
+//lab5 function2 2412932：ELF 段装载与第一次用户态返回现场。
+static int
+load_icode(unsigned char *binary, size_t size)
+{
+    struct elfhdr elf;
+    struct mm_struct *mm = NULL;
+    int ret = -E_INVAL_ELF;
+    bool entry_ok = 0;
+    if (size < sizeof(elf))
+    {
+        return ret;
+    }
+    memcpy(&elf, binary, sizeof(elf));
+    if (elf.e_magic != ELF_MAGIC || elf.e_elf[0] != 2 || elf.e_elf[1] != 1 ||
+        elf.e_machine != 243 || elf.e_type != 2 || elf.e_phentsize != sizeof(struct proghdr) ||
+        elf.e_phoff > size || elf.e_phnum > (size - elf.e_phoff) / sizeof(struct proghdr))
+    {
+        return ret;
+    }
+    if ((mm = mm_create()) == NULL)
+    {
+        return -E_NO_MEM;
+    }
+    if ((ret = setup_pgdir(mm)) != 0)
+    {
+        goto bad_mm;
+    }
+    for (unsigned i = 0; i < elf.e_phnum; i++)
+    {
+        struct proghdr ph;
+        memcpy(&ph, binary + elf.e_phoff + i * sizeof(ph), sizeof(ph));
+        if (ph.p_type != ELF_PT_LOAD)
+        {
+            continue;
+        }
+        ret = -E_INVAL_ELF;
+        // 空段也要先核对文件大小，避免 filesz > 0、memsz == 0 被直接忽略。
+        if (ph.p_filesz > ph.p_memsz || ph.p_offset > size || ph.p_filesz > size - ph.p_offset)
+        {
+            goto bad_pgdir;
+        }
+        if (ph.p_memsz == 0)
+        {
+            continue;
+        }
+        if (ph.p_va < USERBASE || ph.p_va >= USERTOP || ph.p_memsz > USERTOP - ph.p_va ||
+            ((ph.p_flags & ELF_PF_W) && !(ph.p_flags & ELF_PF_R)))
+        {
+            goto bad_pgdir;
+        }
+        uint32_t flags = 0, perm = PTE_U;
+        if (ph.p_flags & ELF_PF_R) { flags |= VM_READ; perm |= PTE_R; }
+        if (ph.p_flags & ELF_PF_W) { flags |= VM_WRITE; perm |= PTE_W; }
+        if (ph.p_flags & ELF_PF_X) { flags |= VM_EXEC; perm |= PTE_X; }
+        if (flags == 0 || (ret = mm_map(mm, ph.p_va, ph.p_memsz, flags, NULL)) != 0)
+        {
+            if (flags == 0) { ret = -E_INVAL_ELF; }
+            goto bad_pgdir;
+        }
+        if ((flags & VM_EXEC) && elf.e_entry >= ph.p_va && elf.e_entry - ph.p_va < ph.p_memsz)
+        {
+            entry_ok = 1;
+        }
+        for (uintptr_t va = ROUNDDOWN(ph.p_va, PGSIZE); va < ph.p_va + ph.p_memsz; va += PGSIZE)
+        {
+            struct Page *page = pgdir_alloc_page(mm->pgdir, va, perm);
+            if (page == NULL)
+            {
+                ret = -E_NO_MEM;
+                goto bad_pgdir;
+            }
+            // 整页清零同时覆盖 BSS、段前对齐空隙与末页未使用字节。
+            memset(page2kva(page), 0, PGSIZE);
+            uintptr_t lo = va < ph.p_va ? ph.p_va : va;
+            uintptr_t hi = va + PGSIZE;
+            if (hi > ph.p_va + ph.p_filesz) { hi = ph.p_va + ph.p_filesz; }
+            if (lo < hi)
+            {
+                memcpy((char *)page2kva(page) + lo - va,
+                       binary + ph.p_offset + lo - ph.p_va, hi - lo);
+            }
+        }
+    }
+    ret = -E_INVAL_ELF;
+    if (!entry_ok)
+    {
+        goto bad_pgdir;
+    }
+    if ((ret = mm_map(mm, USTACKTOP - USTACKSIZE, USTACKSIZE,
+                      VM_READ | VM_WRITE | VM_STACK, NULL)) != 0)
+    {
+        goto bad_pgdir;
+    }
+    for (unsigned i = 1; i <= 4; i++)
+    {
+        struct Page *page = pgdir_alloc_page(mm->pgdir, USTACKTOP - i * PGSIZE,
+                                            PTE_U | PTE_R | PTE_W);
+        if (page == NULL)
+        {
+            ret = -E_NO_MEM;
+            goto bad_pgdir;
+        }
+        memset(page2kva(page), 0, PGSIZE);
+    }
+
+    // 新镜像完整可用后才提交，装载失败时保留旧镜像和返回现场。
+    bool intr_flag;
+    local_intr_save(intr_flag);
+    struct mm_struct *oldmm = current->mm;
+    write_csr(satp, ((uintptr_t)SATP_MODE_SV39 << 60) | (boot_pgdir_pa >> RISCV_PGSHIFT));
+    flush_tlb();
+    if (oldmm != NULL && mm_count_dec(oldmm) == 0)
+    {
+        exit_mmap(oldmm);
+        put_pgdir(oldmm);
+        mm_destroy(oldmm);
+    }
+    mm_count_inc(mm);
+    current->mm = mm;
+    current->pgdir = PADDR(mm->pgdir);
+    write_csr(satp, ((uintptr_t)SATP_MODE_SV39 << 60) | (current->pgdir >> RISCV_PGSHIFT));
+    flush_tlb();
+    uintptr_t status = read_csr(sstatus);
+    memset(current->tf, 0, sizeof(*current->tf));
+    current->tf->gpr.sp = USTACKTOP;
+    current->tf->epc = elf.e_entry;
+    current->tf->status = (status | SSTATUS_SPIE | SSTATUS_SUM) & ~(SSTATUS_SPP | SSTATUS_SIE);
+    asm volatile("fence.i" ::: "memory");
+    local_intr_restore(intr_flag);
+    return 0;
+
+bad_pgdir:
+    exit_mmap(mm);
+    put_pgdir(mm);
+bad_mm:
+    mm_destroy(mm);
+    return ret;
+}
+
+int
+do_execve(const char *name, size_t len, unsigned char *binary, size_t size)
+{
+    if (current->tf == NULL || len == 0 || size < sizeof(struct elfhdr) ||
+        size > KMEMSIZE || !user_mem_check(current->mm, (uintptr_t)name, len, 0) ||
+        !user_mem_check(current->mm, (uintptr_t)binary, size, 0))
+    {
+        return -E_INVAL;
+    }
+    char local_name[PROC_NAME_LEN + 1];
+    size_t name_len = len < PROC_NAME_LEN ? len : PROC_NAME_LEN;
+    memset(local_name, 0, sizeof(local_name));
+    if (!copy_from_user(current->mm, local_name, name, name_len, 0))
+    {
+        return -E_INVAL;
+    }
+    // 使用精确页数暂存用户提供的镜像，避免 exec 提交时销毁自己的输入。
+    // 该骨架的旧 kmalloc 大块分配按 order 舍入，不能假定它能容纳任意 size。
+    size_t count = ROUNDUP(size, PGSIZE) / PGSIZE;
+    struct Page *buffer = alloc_pages(count);
+    if (buffer == NULL)
+    {
+        return -E_NO_MEM;
+    }
+    unsigned char *image = page2kva(buffer);
+    if (!copy_from_user(current->mm, image, binary, size, 0))
+    {
+        free_pages(buffer, count);
+        return -E_INVAL;
+    }
+    int ret = load_icode(image, size);
+    free_pages(buffer, count);
+    if (ret == 0)
+    {
+        set_proc_name(current, local_name);
+    }
+    return ret;
+}
+
+static int
+kernel_execve(const char *name, unsigned char *binary, size_t size)
+{
+    // 不经 S 态 ecall（它属于 SBI）。先构造真实 Trap frame，再经统一汇编返回。
+    // 成功路径由 forkrets -> __trapret -> sret 进入 U 态，不返回原 C 调用链。
+    struct trapframe *tf = (struct trapframe *)(current->kstack + KSTACKSIZE - sizeof(*tf));
+    struct trapframe *saved = current->tf;
+    current->tf = tf;
+    int ret = do_execve(name, strlen(name), binary, size);
+    if (ret == 0)
+    {
+        forkrets(tf);
+        panic("kernel_execve returned from user entry");
+    }
+    current->tf = saved;
+    return ret;
+}
+
+
+//lab5 function3 2412932：资源全部就绪后再把进程登记到可调度集合。
 int
 do_fork(uint32_t clone_flags, uintptr_t stack, struct trapframe *tf)
 {
-    int ret = -E_NO_FREE_PROC;
-    struct proc_struct *proc;
-
-    // 超过容量或 PCB 分配失败时没有需要回收的子线程资源。
     if (nr_process >= MAX_PROCESS)
     {
-        goto fork_out;
+        return -E_NO_FREE_PROC;
     }
-
-    ret = -E_NO_MEM;
-    if ((proc = alloc_proc()) == NULL)
+    struct proc_struct *proc = alloc_proc();
+    if (proc == NULL)
     {
-        goto fork_out;
+        return -E_NO_MEM;
     }
-    proc->parent = current;     // 创建 init 时，current 正是 idleproc。
-    if ((ret = setup_kstack(proc)) != 0)
+    proc->parent = current;
+    int ret = setup_kstack(proc);
+    if (ret != 0)
     {
-        goto bad_fork_cleanup_proc;
+        goto bad_proc;
     }
     if ((ret = copy_mm(clone_flags, proc)) != 0)
     {
-        goto bad_fork_cleanup_kstack;
+        goto bad_stack;
     }
     copy_thread(proc, stack, tf);
-
-    // PCB 和初始现场就绪后再登记。单 hart 上关中断保护 PID 分配和链表等共享状态。
     bool intr_flag;
     local_intr_save(intr_flag);
-    {
-        proc->pid = get_pid();
-        hash_proc(proc);
-        list_add(&proc_list, &(proc->list_link)); // 插到全局进程表的哨兵之后。
-        nr_process++;
-    }
-    local_intr_restore(intr_flag);
-
-    // 登记好之后才把状态从 PROC_UNINIT 改为 PROC_RUNNABLE，让 schedule 可以选中它。
+    proc->pid = get_pid();
+    hash_proc(proc);
+    set_links(proc);
     wakeup_proc(proc);
-    ret = proc->pid;
+    local_intr_restore(intr_flag);
+    return proc->pid;
 
-fork_out:
-    return ret;
-
-bad_fork_cleanup_kstack:
-    // 内核栈已分配时先还栈，再接着释放 PCB。分配栈失败可直接进入下一标签。
+bad_stack:
     put_kstack(proc);
-bad_fork_cleanup_proc:
+bad_proc:
     kfree(proc);
-    goto fork_out;
+    return ret;
 }
 
 
-// 内核线程返回后停止调度。此时仍在该线程的内核栈上，保留 PCB 与栈供后续回收。
-int do_exit(int error_code)
+//lab5 function4 2412932：exit 释放用户空间，wait 再释放 PCB 和正在使用过的内核栈。
+int
+do_exit(int error_code)
 {
-    assert(current != NULL && current != idleproc && current->mm == NULL);
-    intr_disable();
+    if (current == idleproc || current == initproc)
+    {
+        panic("idle/init cannot exit");
+    }
+    bool intr_flag;
+    local_intr_save(intr_flag);
+    struct mm_struct *mm = current->mm;
+    if (mm != NULL)
+    {
+        current->mm = NULL;
+        current->pgdir = boot_pgdir_pa;
+        write_csr(satp, ((uintptr_t)SATP_MODE_SV39 << 60) | (boot_pgdir_pa >> RISCV_PGSHIFT));
+        flush_tlb();
+        if (mm_count_dec(mm) == 0)
+        {
+            exit_mmap(mm);
+            put_pgdir(mm);
+            mm_destroy(mm);
+        }
+    }
     current->state = PROC_ZOMBIE;
-    cprintf("kernel thread %s (pid %d) exited with code %d\n",
-            current->name, current->pid, error_code);
-
-    // 调度器只选择 PROC_RUNNABLE。没有其他就绪线程时，切回 idle 的启动栈。
+    current->exit_code = error_code;
+    current->wait_state = 0;
+    if (current->parent->wait_state == WT_CHILD)
+    {
+        wakeup_proc(current->parent);
+    }
+    // 最老/最年轻兄弟的双向指针必须同时更新，保证 init 可以逐个收养并 wait。
+    while (current->cptr != NULL)
+    {
+        struct proc_struct *child = current->cptr;
+        current->cptr = child->optr;
+        if (child->optr != NULL) { child->optr->yptr = NULL; }
+        child->parent = initproc;
+        child->yptr = NULL;
+        child->optr = initproc->cptr;
+        if (initproc->cptr != NULL) { initproc->cptr->yptr = child; }
+        initproc->cptr = child;
+        if (child->state == PROC_ZOMBIE && initproc->wait_state == WT_CHILD)
+        {
+            wakeup_proc(initproc);
+        }
+    }
     schedule();
-    panic("do_exit: exited thread resumed");
+    local_intr_restore(intr_flag);
+    panic("do_exit resumed a zombie");
 }
 
-// init 内核线程的入口。打印线程名、PID 和由 kernel_thread 传入的字符串后返回。
-static int
-init_main(void *arg)
+int
+do_yield(void)
 {
-    cprintf("this initproc, pid = %d, name = \"%s\"\n", current->pid, get_proc_name(current));
-    cprintf("To U: \"%s\".\n", (const char *)arg);
-    cprintf("To U: \"en.., Bye, Bye. :)\"\n");
+    current->need_resched = 1;
     return 0;
 }
 
-// lab4 function2 2410718
-// 初始化全局进程结构。把当前启动执行流登记为 idle，再由 idle 创建第一个可被选中的子线程。
+int
+do_wait(int pid, int *code_store)
+{
+    if (pid < 0)
+    {
+        return -E_BAD_PROC;
+    }
+    if (code_store != NULL && !user_mem_check(current->mm, (uintptr_t)code_store, sizeof(int), 1))
+    {
+        return -E_INVAL;
+    }
+    for (;;)
+    {
+        bool intr_flag, has_child = 0;
+        struct proc_struct *child = NULL;
+        local_intr_save(intr_flag);
+        if (pid > 0)
+        {
+            child = find_proc(pid);
+            if (child != NULL && child->parent == current)
+            {
+                has_child = 1;
+                if (child->state != PROC_ZOMBIE) { child = NULL; }
+            }
+            else { child = NULL; }
+        }
+        else
+        {
+            for (struct proc_struct *p = current->cptr; p != NULL; p = p->optr)
+            {
+                has_child = 1;
+                if (p->state == PROC_ZOMBIE) { child = p; break; }
+            }
+        }
+        if (child != NULL)
+        {
+            int code = child->exit_code;
+            if (code_store != NULL && !copy_to_user(current->mm, code_store, &code, sizeof(code)))
+            {
+                local_intr_restore(intr_flag);
+                return -E_INVAL;
+            }
+            unhash_proc(child);
+            remove_links(child);
+            put_kstack(child);
+            kfree(child);
+            local_intr_restore(intr_flag);
+            return 0;
+        }
+        if (!has_child)
+        {
+            local_intr_restore(intr_flag);
+            return -E_BAD_PROC;
+        }
+        // 查僵尸和进入睡眠是同一临界区，避免 child exit 与 parent wait 丢失唤醒。
+        current->state = PROC_SLEEPING;
+        current->wait_state = WT_CHILD;
+        schedule();
+        local_intr_restore(intr_flag);
+        if (current->flags & PF_EXITING)
+        {
+            do_exit(-E_KILLED);
+        }
+    }
+}
+
+int
+do_kill(int pid)
+{
+    bool intr_flag;
+    local_intr_save(intr_flag);
+    struct proc_struct *proc = find_proc(pid);
+    int ret = -E_INVAL;
+    if (proc != NULL && proc != idleproc && proc != initproc && proc->state != PROC_ZOMBIE &&
+        !(proc->flags & PF_EXITING))
+    {
+        proc->flags |= PF_EXITING;
+        if (proc->wait_state & WT_INTERRUPTED)
+        {
+            wakeup_proc(proc);
+        }
+        ret = 0;
+    }
+    local_intr_restore(intr_flag);
+    return ret;
+}
+
+
+#define __KERNEL_EXECVE(name, binary, size) ({           \
+    cprintf("kernel_execve: pid = %d, name = \"%s\".\n", \
+            current->pid, name);                         \
+    kernel_execve(name, binary, (size_t)(size));         \
+})
+
+#define KERNEL_EXECVE(x) ({                                    \
+    extern unsigned char _binary_obj___user_##x##_out_start[], \
+        _binary_obj___user_##x##_out_size[];                   \
+    __KERNEL_EXECVE(#x, _binary_obj___user_##x##_out_start,    \
+                    _binary_obj___user_##x##_out_size);        \
+})
+
+#define __KERNEL_EXECVE2(x, xstart, xsize) ({   \
+    extern unsigned char xstart[], xsize[];     \
+    __KERNEL_EXECVE(#x, xstart, (size_t)xsize); \
+})
+
+#define KERNEL_EXECVE2(x, xstart, xsize) __KERNEL_EXECVE2(x, xstart, xsize)
+
+
+//lab5 function2 2412932：先用内核线程到达镜像入口，再通过 Trap 返回进入用户态。
+static int
+user_main(void *arg)
+{
+#ifdef TEST
+    KERNEL_EXECVE2(TEST, TESTSTART, TESTSIZE);
+#else
+    KERNEL_EXECVE(hello);
+#endif
+    panic("user_main: exec failed");
+}
+
+static int
+init_main(void *arg)
+{
+    size_t free_store = nr_free_pages();
+    size_t allocated_store = kallocated();
+    int pid = kernel_thread(user_main, NULL, 0);
+    assert(pid > 0);
+    while (do_wait(0, NULL) == 0)
+    {
+        // 除最初用户进程，还等待由退出父进程过继来的全部后代。
+    }
+    assert(nr_process == 2 && current->cptr == NULL);
+    assert(list_next(&proc_list) == &initproc->list_link);
+    assert(list_prev(&proc_list) == &initproc->list_link);
+    cprintf("all user-mode processes have quit.\n");
+    assert(kallocated() == allocated_store);
+    cprintf("init free pages: before=%u after=%u\n", (unsigned)free_store, (unsigned)nr_free_pages());
+    assert(nr_free_pages() == free_store);
+    cprintf("init check memory pass.\n");
+    sbi_shutdown();
+    panic("SBI shutdown returned");
+}
+
 void
 proc_init(void)
 {
-    list_init(&proc_list); // 建立供 schedule 遍历的空循环双向链表。
-    // HASH_LIST_SIZE 为 1 << 10，即 1024 个桶。hash_list + i 等价于 &hash_list[i]。
-    // 每次只初始化一个桶的头结点，list_init 本身没有循环。
-    for (int i = 0; i < HASH_LIST_SIZE; i++)
+    list_init(&proc_list);
+    for (unsigned i = 0; i < HASH_LIST_SIZE; i++)
     {
         list_init(hash_list + i);
     }
-
-    if ((idleproc = alloc_proc()) == NULL)
-    {
-        panic("cannot alloc idleproc.\n");
-    }
-    // idle 复用启动内核栈，直接成为 current，并请求 cpu_idle 进行第一次调度。
+    idleproc = alloc_proc();
+    assert(idleproc != NULL);
     idleproc->pid = 0;
     idleproc->state = PROC_RUNNABLE;
     idleproc->kstack = (uintptr_t)bootstack;
     idleproc->need_resched = 1;
     set_proc_name(idleproc, "idle");
-    nr_process++;
     current = idleproc;
-
-    // do_fork 将 current 记为新线程的 parent。此时它是 idle，第一次分配 PID 得到 1。
-    int pid = kernel_thread(init_main, "Hello world!!", 0);
-    if (pid <= 0)
-    {
-        panic("create init_main failed.\n");
-    }
-    // kernel_thread 返回的是 PID，通过 PID 哈希表找到对应 PCB 后再命名。
+    nr_process = 1;
+    int pid = kernel_thread(init_main, NULL, 0);
+    assert(pid == 1);
     initproc = find_proc(pid);
+    assert(initproc != NULL);
     set_proc_name(initproc, "init");
-
-    assert(idleproc != NULL && idleproc->pid == 0);
-    assert(initproc != NULL && initproc->pid == 1);
 }
 
-// lab4 function3 2410764
-// idle 的执行循环。引导结束后首次进入时，proc_init 已经把 idle 的 need_resched 置为 1。
+//lab4 function3 2410764
 void
 cpu_idle(void)
 {
-    while (1)
+    for (;;)
     {
         if (current->need_resched)
         {

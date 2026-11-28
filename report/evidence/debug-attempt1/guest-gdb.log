@@ -1,0 +1,85 @@
+
+(gdb) set pagination off
+
+(gdb) set confirm off
+
+(gdb) set print pretty on
+
+(gdb) set debuginfod enabled off
+
+(gdb) add-auto-load-safe-path /usr/lib/x86_64-linux-gnu/libthread_db.so.1
+
+(gdb) file /home/lxj/.local/src/lab5-debug-kernel/bin/kernel
+Reading symbols from /home/lxj/.local/src/lab5-debug-kernel/bin/kernel...
+
+(gdb) set architecture riscv:rv64
+The target architecture is set to "riscv:rv64".
+
+(gdb) target remote 127.0.0.1:47221
+Remote debugging using 127.0.0.1:47221
+0x0000000000001000 in ?? ()
+
+(gdb) add-symbol-file /home/lxj/.local/src/lab5-debug-kernel/obj/__user_hello.out
+add symbol table from file "/home/lxj/.local/src/lab5-debug-kernel/obj/__user_hello.out"
+Reading symbols from /home/lxj/.local/src/lab5-debug-kernel/obj/__user_hello.out...
+
+(gdb) hbreak *0x800080 if $a0 == 18
+Hardware assisted breakpoint 1 at 0x800080: file user/libs/syscall.c, line 16.
+
+(gdb) hbreak *0x800094 if $a0 == 18
+Hardware assisted breakpoint 2 at 0x800094: file user/libs/syscall.c, line 16.
+
+(gdb) hbreak *0x8000a8 if $a0 == 18
+Hardware assisted breakpoint 3 at 0x8000a8: file user/libs/syscall.c, line 16.
+
+(gdb) continue
+Continuing.
+
+Breakpoint 2, syscall (p5=0, p4=0, p3=0, p2=0, p1=0, num=18)
+    at user/libs/syscall.c:16
+16	    asm volatile("ecall" : "+r"(a0) : "r"(a1), "r"(a2), "r"(a3),
+
+(gdb) x/i $pc
+=> 0x800094 <sys_getpid+12>:	ecall
+
+(gdb) printf "pc=%#lx a0=%ld a1=%#lx sstatus=%#lx sscratch=%#lx\n", $pc, $a0, $a1, $sstatus, $sscratch
+pc=0x800094 a0=18 a1=0 sstatus=0x8000000200046022 sscratch=0xffffffffc04b9000
+
+(gdb) delete breakpoints
+
+(gdb) stepi
+sys_getpid () at user/libs/syscall.c:18
+18	    return (int)a0;
+
+(gdb) info registers pc sepc scause sstatus sscratch
+pc             0x800098	0x800098 <sys_getpid+16>
+sepc           0x800098	8388760
+scause         0x8	8
+sstatus        0x8000000200046022	-9223372028264554462
+sscratch       0xffffffffc04b9000	-1068789760
+
+(gdb) hbreak *0xffffffffc0200dfe if $sepc == 0x800098 && ($sstatus & 0x100) == 0
+Hardware assisted breakpoint 4 at 0xffffffffc0200dfe: file kern/trap/trapentry.S, line 127.
+
+(gdb) continue
+Continuing.
+
+Breakpoint 4, __trapret () at kern/trap/trapentry.S:127
+127	    sret
+
+(gdb) x/i $pc
+=> 0xffffffffc0200dfe <__trapret+90>:	sret
+
+(gdb) printf "pc=%#lx a0=%ld sepc=%#lx sstatus=%#lx sscratch=%#lx\n", $pc, $a0, $sepc, $sstatus, $sscratch
+pc=0xffffffffc0200dfe a0=2 sepc=0x800098 sstatus=0x8000000200046020 sscratch=0xffffffffc04b9000
+
+(gdb) delete breakpoints
+
+(gdb) stepi
+[Inferior 1 (process 1) exited normally]
+
+(gdb) x/3i $pc
+No registers.
+
+(gdb) printf "pc=%#lx a0=%ld sstatus=%#lx sscratch=%#lx\n", $pc, $a0, $sstatus, $sscratch
+No registers.

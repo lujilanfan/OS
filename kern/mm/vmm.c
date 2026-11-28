@@ -8,11 +8,15 @@
 #include <riscv.h>
 #include <kmalloc.h>
 
+volatile unsigned int pgfault_num;
+struct mm_struct *check_mm_struct;
+size_t cow_shared_pages, cow_copied_pages, cow_reused_pages;
+
 /*
   vmm design include two parts: mm_struct (mm) & vma_struct (vma)
   mm is the memory manager for the set of continuous virtual memory
   area which have the same PDT. vma is a continuous virtual memory area.
-  当前 Lab4 的 VMA 管理使用有序双向链表和单条 VMA 缓存。
+  There a linear link list for vma & a redblack link list for vma in mm.
 ---------------
   mm related functions:
    golbal functions
@@ -34,34 +38,10 @@
      void check_pgfault(void);
 */
 
-// szx func : print_vma and print_mm
-void print_vma(char *name, struct vma_struct *vma)
-{
-    cprintf("-- %s print_vma --\n", name);
-    cprintf("   mm_struct: %p\n", vma->vm_mm);
-    cprintf("   vm_start,vm_end: %x,%x\n", vma->vm_start, vma->vm_end);
-    cprintf("   vm_flags: %x\n", vma->vm_flags);
-    cprintf("   list_entry_t: %p\n", &vma->list_link);
-}
-
-void print_mm(char *name, struct mm_struct *mm)
-{
-    cprintf("-- %s print_mm --\n", name);
-    cprintf("   mmap_list: %p\n", &mm->mmap_list);
-    cprintf("   map_count: %d\n", mm->map_count);
-    list_entry_t *list = &mm->mmap_list;
-    for (int i = 0; i < mm->map_count; i++)
-    {
-        list = list_next(list);
-        print_vma(name, le2vma(list, list_link));
-    }
-}
-
 static void check_vmm(void);
 static void check_vma_struct(void);
-static void check_pgfault(void);
 
-// 分配地址空间描述符。这里只初始化管理信息，调用方可按需提供实际页表。
+// mm_create -  alloc a mm_struct & initialize it.
 struct mm_struct *
 mm_create(void)
 {
@@ -69,16 +49,20 @@ mm_create(void)
 
     if (mm != NULL)
     {
-        list_init(&(mm->mmap_list)); // prev、next 都指回表头，表示没有任何 VMA。
+        list_init(&(mm->mmap_list));
         mm->mmap_cache = NULL;
         mm->pgdir = NULL;
         mm->map_count = 0;
+
         mm->sm_priv = NULL;
+
+        set_mm_count(mm, 0);
+        lock_init(&(mm->mm_lock));
     }
     return mm;
 }
 
-// 分配 VMA 描述符并设置区间和属性。归属及链表节点由 insert_vma_struct 处理。
+// vma_create - alloc a vma_struct & initialize it. (addr range: vm_start~vm_end)
 struct vma_struct *
 vma_create(uintptr_t vm_start, uintptr_t vm_end, uint32_t vm_flags)
 {
@@ -93,18 +77,16 @@ vma_create(uintptr_t vm_start, uintptr_t vm_end, uint32_t vm_flags)
     return vma;
 }
 
-// mm 指定待查的地址空间，addr 是待查的虚拟地址。返回包含 addr 的 VMA，区间为左闭右开。
-// 这个查询只检查区间描述，独立于页表是否已建立。mm 为空或地址落在空洞时返回 NULL。
+// find_vma - find a vma  (vma->vm_start <= addr <= vma_vm_end)
 struct vma_struct *
 find_vma(struct mm_struct *mm, uintptr_t addr)
 {
     struct vma_struct *vma = NULL;
     if (mm != NULL)
     {
-        vma = mm->mmap_cache; // 缓存记录上一次成功找到的 VMA。
+        vma = mm->mmap_cache;
         if (!(vma != NULL && vma->vm_start <= addr && vma->vm_end > addr))
         {
-            // 缓存未命中时从表头线性搜索，le2vma 从内嵌节点取回 VMA 描述符。
             bool found = 0;
             list_entry_t *list = &(mm->mmap_list), *le = list;
             while ((le = list_next(le)) != list)
@@ -123,14 +105,13 @@ find_vma(struct mm_struct *mm, uintptr_t addr)
         }
         if (vma != NULL)
         {
-            // 只有成功才更新缓存。查找失败时保留上一次成功的结果。
             mm->mmap_cache = vma;
         }
     }
     return vma;
 }
 
-// 有序相邻区间可以相接，prev->vm_end 等于 next->vm_start 时仍无重叠。
+// check_vma_overlap - check if vma1 overlaps vma2 ?
 static inline void
 check_vma_overlap(struct vma_struct *prev, struct vma_struct *next)
 {
@@ -139,7 +120,7 @@ check_vma_overlap(struct vma_struct *prev, struct vma_struct *next)
     assert(next->vm_start < next->vm_end);
 }
 
-// 按起始地址插入，让 VMA 指回所属 mm 并增加区间计数。这里只登记区间描述。
+// insert_vma_struct -insert vma in mm's list link
 void insert_vma_struct(struct mm_struct *mm, struct vma_struct *vma)
 {
     assert(vma->vm_start < vma->vm_end);
@@ -149,7 +130,6 @@ void insert_vma_struct(struct mm_struct *mm, struct vma_struct *vma)
     list_entry_t *le = list;
     while ((le = list_next(le)) != list)
     {
-        // 停在第一个起始地址更大的 VMA 前。le_prev 指向拟插入位置的前驱。
         struct vma_struct *mmap_prev = le2vma(le, list_link);
         if (mmap_prev->vm_start > vma->vm_start)
         {
@@ -160,7 +140,7 @@ void insert_vma_struct(struct mm_struct *mm, struct vma_struct *vma)
 
     le_next = list_next(le_prev);
 
-    /* 链表有序，检查插入位置两侧相邻且真实存在的 VMA 即可判断是否重叠。 */
+    /* check overlap */
     if (le_prev != list)
     {
         check_vma_overlap(le2vma(le_prev, list_link), vma);
@@ -176,9 +156,10 @@ void insert_vma_struct(struct mm_struct *mm, struct vma_struct *vma)
     mm->map_count++;
 }
 
-// 逐个摘下并释放 VMA 描述符，再释放 mm。根页表资源不在此函数中释放。
+// mm_destroy - free mm and mm internal fields
 void mm_destroy(struct mm_struct *mm)
 {
+    assert(mm_count(mm) == 0);
 
     list_entry_t *list = &(mm->mmap_list), *le;
     while ((le = list_next(list)) != list)
@@ -190,7 +171,225 @@ void mm_destroy(struct mm_struct *mm)
     mm = NULL;
 }
 
-// Lab4 启动时执行 VMA 管理自检，测试对象由 check_vma_struct 临时创建。
+int mm_map(struct mm_struct *mm, uintptr_t addr, size_t len, uint32_t vm_flags,
+           struct vma_struct **vma_store)
+{
+    if (len == 0 || addr >= USERTOP || len > USERTOP - addr)
+        return -E_INVAL;
+    uintptr_t start = ROUNDDOWN(addr, PGSIZE), end = ROUNDUP(addr + len, PGSIZE);
+    if (!USER_ACCESS(start, end))
+    {
+        return -E_INVAL;
+    }
+
+    assert(mm != NULL);
+
+    int ret = -E_INVAL;
+
+    struct vma_struct *vma;
+    list_entry_t *le;
+    for (le = list_next(&mm->mmap_list); le != &mm->mmap_list; le = list_next(le))
+    {
+        vma = le2vma(le, list_link);
+        if (start < vma->vm_end && vma->vm_start < end)
+            goto out;
+    }
+    ret = -E_NO_MEM;
+
+    if ((vma = vma_create(start, end, vm_flags)) == NULL)
+    {
+        goto out;
+    }
+    insert_vma_struct(mm, vma);
+    if (vma_store != NULL)
+    {
+        *vma_store = vma;
+    }
+    ret = 0;
+
+out:
+    return ret;
+}
+
+//lab5 function3 2412932: VMA metadata is private even while its physical
+// frames are shared. Inserting each VMA first makes partial-failure teardown
+// cover any intermediate tables already allocated by copy_range.
+int dup_mmap(struct mm_struct *to, struct mm_struct *from)
+{
+    assert(to != NULL && from != NULL && to->pgdir != NULL && from->pgdir != NULL);
+    list_entry_t *list = &from->mmap_list;
+    for (list_entry_t *le = list_next(list); le != list; le = list_next(le))
+    {
+        struct vma_struct *old = le2vma(le, list_link);
+        struct vma_struct *vma = vma_create(old->vm_start, old->vm_end, old->vm_flags);
+        if (vma == NULL) return -E_NO_MEM;
+        insert_vma_struct(to, vma);
+        int ret = copy_range(to->pgdir, from->pgdir, old->vm_start, old->vm_end, 0);
+        if (ret != 0) return ret;
+    }
+    return 0;
+}
+
+// Challenge 1: only an originally writable VMA plus the software COW bit
+// grants a write fault the right to acquire a private writable frame.
+int cow_resolve(struct mm_struct *mm, uintptr_t addr)
+{
+    if (mm == NULL || !user_mem_check(mm, addr, 1, 1)) return -E_INVAL;
+    uintptr_t la = ROUNDDOWN(addr, PGSIZE);
+    pte_t *ptep = get_pte(mm->pgdir, la, 0);
+    if (ptep == NULL || !(*ptep & PTE_V) || !(*ptep & PTE_U) || !(*ptep & PTE_COW))
+        return -E_INVAL;
+    bool intr_flag;
+    local_intr_save(intr_flag);
+    struct Page *old = pte2page(*ptep);
+    uint32_t perm = ((*ptep & PTE_FLAGS) | PTE_W | PTE_R) & ~PTE_COW;
+    int ret = 0;
+    if (page_ref(old) == 1)
+    {
+        *ptep = pte_create(page2ppn(old), perm);
+        tlb_invalidate(mm->pgdir, la);
+        cow_reused_pages++;
+    }
+    else
+    {
+        struct Page *fresh = alloc_page();
+        if (fresh == NULL)
+            ret = -E_NO_MEM;
+        else
+        {
+            memcpy(page2kva(fresh), page2kva(old), PGSIZE);
+            ret = page_insert(mm->pgdir, fresh, la, perm);
+            if (ret != 0) free_page(fresh);
+            else cow_copied_pages++;
+        }
+    }
+    local_intr_restore(intr_flag);
+    return ret;
+}
+
+int do_pgfault(struct mm_struct *mm, uint32_t cause, uintptr_t addr)
+{
+    pgfault_num++;
+    if (mm == NULL || mm->pgdir == NULL) return -E_INVAL;
+    struct vma_struct *vma = find_vma(mm, addr);
+    if (vma == NULL || (vma->vm_flags & VM_STACK && addr < vma->vm_start + PGSIZE))
+        return -E_INVAL;
+    uint32_t required;
+    switch (cause)
+    {
+    case CAUSE_FETCH_PAGE_FAULT: required = VM_EXEC; break;
+    case CAUSE_LOAD_PAGE_FAULT: required = VM_READ; break;
+    case CAUSE_STORE_PAGE_FAULT: required = VM_WRITE; break;
+    default: return -E_INVAL;
+    }
+    if (!(vma->vm_flags & required)) return -E_INVAL;
+    uintptr_t la = ROUNDDOWN(addr, PGSIZE);
+    pte_t *ptep = get_pte(mm->pgdir, la, 0);
+    if (ptep != NULL && (*ptep & PTE_V))
+    {
+        if (cause == CAUSE_STORE_PAGE_FAULT && (*ptep & PTE_COW))
+            return cow_resolve(mm, addr);
+        return -E_INVAL; // existing mappings cannot gain permissions here
+    }
+    uint32_t perm = PTE_U;
+    if (vma->vm_flags & VM_READ) perm |= PTE_R;
+    if (vma->vm_flags & VM_WRITE) perm |= PTE_R | PTE_W;
+    if (vma->vm_flags & VM_EXEC) perm |= PTE_X;
+    struct Page *page = pgdir_alloc_page(mm->pgdir, la, perm);
+    if (page == NULL) return -E_NO_MEM;
+    memset(page2kva(page), 0, PGSIZE);
+    return 0;
+}
+
+
+
+void exit_mmap(struct mm_struct *mm)
+{
+    assert(mm != NULL && mm_count(mm) == 0);
+    pde_t *pgdir = mm->pgdir;
+    list_entry_t *list = &(mm->mmap_list), *le = list;
+    while ((le = list_next(le)) != list)
+    {
+        struct vma_struct *vma = le2vma(le, list_link);
+        unmap_range(pgdir, vma->vm_start, vma->vm_end);
+    }
+    while ((le = list_next(le)) != list)
+    {
+        struct vma_struct *vma = le2vma(le, list_link);
+        exit_range(pgdir, vma->vm_start, vma->vm_end);
+    }
+}
+
+bool copy_from_user(struct mm_struct *mm, void *dst, const void *src, size_t len, bool writable)
+{
+    if (!user_mem_check(mm, (uintptr_t)src, len, writable))
+    {
+        return 0;
+    }
+    if (mm == NULL)
+    {
+        memcpy(dst, src, len);
+        return 1;
+    }
+    // Walk page by page through kernel aliases. This works for a validated
+    // mm even when it is not the address space currently loaded in satp.
+    uintptr_t addr = (uintptr_t)src;
+    char *out = dst;
+    while (len != 0)
+    {
+        pte_t *ptep = get_pte(mm->pgdir, addr, 0);
+        if (ptep == NULL || !(*ptep & PTE_V))
+        {
+            if (do_pgfault(mm, CAUSE_LOAD_PAGE_FAULT, addr) != 0) return 0;
+            ptep = get_pte(mm->pgdir, addr, 0);
+        }
+        if (!(*ptep & PTE_U) || !(*ptep & PTE_R)) return 0;
+        size_t count = PGSIZE - PGOFF(addr);
+        if (count > len) count = len;
+        memcpy(out, (char *)page2kva(pte2page(*ptep)) + PGOFF(addr), count);
+        out += count;
+        addr += count;
+        len -= count;
+    }
+    return 1;
+}
+
+bool copy_to_user(struct mm_struct *mm, void *dst, const void *src, size_t len)
+{
+    if (!user_mem_check(mm, (uintptr_t)dst, len, 1))
+    {
+        return 0;
+    }
+    if (mm == NULL)
+    {
+        memcpy(dst, src, len);
+        return 1;
+    }
+    uintptr_t addr = (uintptr_t)dst;
+    const char *in = src;
+    while (len != 0)
+    {
+        pte_t *ptep = get_pte(mm->pgdir, addr, 0);
+        if (ptep == NULL || !(*ptep & PTE_V) || (*ptep & PTE_COW))
+        {
+            if (do_pgfault(mm, CAUSE_STORE_PAGE_FAULT, addr) != 0) return 0;
+            ptep = get_pte(mm->pgdir, addr, 0);
+        }
+        // The direct-map alias bypasses hardware user-PTE permissions, so
+        // checking the resolved leaf is mandatory before the kernel writes.
+        if (!(*ptep & PTE_U) || !(*ptep & PTE_W)) return 0;
+        size_t count = PGSIZE - PGOFF(addr);
+        if (count > len) count = len;
+        memcpy((char *)page2kva(pte2page(*ptep)) + PGOFF(addr), in, count);
+        in += count;
+        addr += count;
+        len -= count;
+    }
+    return 1;
+}
+
+// vmm_init - initialize virtual memory management
+//          - now just call check_vmm to check correctness of vmm
 void vmm_init(void)
 {
     check_vmm();
@@ -200,6 +399,8 @@ void vmm_init(void)
 static void
 check_vmm(void)
 {
+    // size_t nr_free_pages_store = nr_free_pages();
+
     check_vma_struct();
     // check_pgfault();
 
@@ -209,7 +410,8 @@ check_vmm(void)
 static void
 check_vma_struct(void)
 {
-    // 测试使用单独创建的 mm。它的 pgdir 仍为空，find_vma 只依赖 VMA 区间。
+    // size_t nr_free_pages_store = nr_free_pages();
+
     struct mm_struct *mm = mm_create();
     assert(mm != NULL);
 
@@ -242,7 +444,6 @@ check_vma_struct(void)
 
     for (i = 5; i <= 5 * step2; i += 5)
     {
-        // [i, i + 2) 内前两个地址命中，右端点及后面两个地址均落在区间空洞。
         struct vma_struct *vma1 = find_vma(mm, i);
         assert(vma1 != NULL);
         struct vma_struct *vma2 = find_vma(mm, i + 1);
@@ -271,4 +472,39 @@ check_vma_struct(void)
     mm_destroy(mm);
 
     cprintf("check_vma_struct() succeeded!\n");
+}
+bool user_mem_check(struct mm_struct *mm, uintptr_t addr, size_t len, bool write)
+{
+    if (len == 0) return 1;
+    if (addr + len < addr) return 0;
+    if (mm != NULL)
+    {
+        if (!USER_ACCESS(addr, addr + len))
+        {
+            return 0;
+        }
+        struct vma_struct *vma;
+        uintptr_t start = addr, end = addr + len;
+        while (start < end)
+        {
+            if ((vma = find_vma(mm, start)) == NULL || start < vma->vm_start)
+            {
+                return 0;
+            }
+            if (!(vma->vm_flags & ((write) ? VM_WRITE : VM_READ)))
+            {
+                return 0;
+            }
+            if (vma->vm_flags & VM_STACK)
+            {
+                if (start < vma->vm_start + PGSIZE)
+                { // check stack start & size
+                    return 0;
+                }
+            }
+            start = vma->vm_end;
+        }
+        return 1;
+    }
+    return KERN_ACCESS(addr, addr + len);
 }

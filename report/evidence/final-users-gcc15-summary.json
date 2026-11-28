@@ -1,0 +1,104 @@
+[
+  {
+    "program": "badarg",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  },
+  {
+    "program": "badsegment",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  },
+  {
+    "program": "cowtest",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  },
+  {
+    "program": "divzero",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  },
+  {
+    "program": "exectest",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  },
+  {
+    "program": "exit",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  },
+  {
+    "program": "faultread",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  },
+  {
+    "program": "faultreadkernel",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  },
+  {
+    "program": "forktest",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  },
+  {
+    "program": "forktree",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  },
+  {
+    "program": "hello",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  },
+  {
+    "program": "pgdir",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  },
+  {
+    "program": "softint",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  },
+  {
+    "program": "spin",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  },
+  {
+    "program": "testbss",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  },
+  {
+    "program": "waitkill",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  },
+  {
+    "program": "yield",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false
+  }
+]

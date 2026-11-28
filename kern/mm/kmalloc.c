@@ -76,6 +76,7 @@ typedef struct bigblock bigblock_t;
 static slob_t arena = {.next = &arena, .units = 1};
 static slob_t *slobfree = &arena;
 static bigblock_t *bigblocks;
+static size_t allocated_bytes;
 
 static void *__slob_get_free_pages(gfp_t gfp, int order)
 {
@@ -89,14 +90,14 @@ static void *__slob_get_free_pages(gfp_t gfp, int order)
 
 static inline void __slob_free_pages(unsigned long kva, int order)
 {
-        free_pages(kva2page((void *)kva), 1 << order);
+	free_pages(kva2page((void *)kva), 1 << order);
 }
 
 static void slob_free(void *b, int size);
 
 static void *slob_alloc(size_t size, gfp_t gfp, int align)
 {
-	assert((size + SLOB_UNIT) < PAGE_SIZE);
+	assert(size <= PAGE_SIZE);
 
 	slob_t *prev, *cur, *aligned = 0;
 	int delta = 0, units = SLOB_UNITS(size);
@@ -172,7 +173,9 @@ static void slob_free(void *block, int size)
 		if (cur >= cur->next && (b > cur || b < cur->next))
 			break;
 
-	if (b + b->units == cur->next)
+	// lab5 2412932：禁止空闲块跨物理页合并，整页空闲后可安全归还 PMM。
+	if (b + b->units == cur->next &&
+	    ROUNDDOWN((uintptr_t)b, PAGE_SIZE) == ROUNDDOWN((uintptr_t)cur->next, PAGE_SIZE))
 	{
 		b->units += cur->next->units;
 		b->next = cur->next->next;
@@ -180,15 +183,26 @@ static void slob_free(void *block, int size)
 	else
 		b->next = cur->next;
 
-	if (cur + cur->units == b)
+	if (cur + cur->units == b &&
+	    ROUNDDOWN((uintptr_t)cur, PAGE_SIZE) == ROUNDDOWN((uintptr_t)b, PAGE_SIZE))
 	{
 		cur->units += b->units;
 		cur->next = b->next;
+		b = cur;
 	}
 	else
 		cur->next = b;
 
 	slobfree = cur;
+	// size==PAGE_SIZE 是刚向 SLOB 加入新页，不能立即将其退回。
+	if (size != PAGE_SIZE && PGOFF(b) == 0 && b->units == PAGE_SIZE / SLOB_UNIT)
+	{
+		slob_t *previous = b;
+		while (previous->next != b) previous = previous->next;
+		previous->next = b->next;
+		slobfree = previous;
+		__slob_free_pages((unsigned long)b, 0);
+	}
 
 	spin_unlock_irqrestore(&slob_lock, flags);
 }
@@ -208,7 +222,7 @@ kmalloc_init(void)
 size_t
 slob_allocated(void)
 {
-	return 0;
+	return allocated_bytes;
 }
 
 size_t
@@ -217,10 +231,11 @@ kallocated(void)
 	return slob_allocated();
 }
 
-static int find_order(int size)
+static int find_order(size_t size)
 {
 	int order = 0;
-	for (; size > 4096; size >>= 1)
+	// 向上舍入；5000 字节必须分配两页，不能落到一页。
+	for (size_t capacity = PAGE_SIZE; capacity < size; capacity <<= 1)
 		order++;
 	return order;
 }
@@ -260,7 +275,13 @@ static void *__kmalloc(size_t size, gfp_t gfp)
 void *
 kmalloc(size_t size)
 {
-	return __kmalloc(size, 0);
+	if (size == 0 || size > ((size_t)PAGE_SIZE << KMALLOC_MAX_ORDER)) return NULL;
+	bool intr_flag;
+	local_intr_save(intr_flag);
+	void *block = __kmalloc(size, 0);
+	if (block != NULL) allocated_bytes += ksize(block);
+	local_intr_restore(intr_flag);
+	return block;
 }
 
 void kfree(void *block)
@@ -270,6 +291,11 @@ void kfree(void *block)
 
 	if (!block)
 		return;
+	bool intr_flag;
+	local_intr_save(intr_flag);
+	size_t bytes = ksize(block);
+	assert(allocated_bytes >= bytes);
+	allocated_bytes -= bytes;
 
 	if (!((unsigned long)block & (PAGE_SIZE - 1)))
 	{
@@ -283,6 +309,7 @@ void kfree(void *block)
 				spin_unlock_irqrestore(&block_lock, flags);
 				__slob_free_pages((unsigned long)block, bb->order);
 				slob_free(bb, sizeof(bigblock_t));
+				local_intr_restore(intr_flag);
 				return;
 			}
 		}
@@ -290,6 +317,7 @@ void kfree(void *block)
 	}
 
 	slob_free((slob_t *)block - 1, 0);
+	local_intr_restore(intr_flag);
 	return;
 }
 

@@ -1,0 +1,8 @@
+/obj/
+/bin/
+/.gdb.in
+/.qemu.out
+/.vscode/
+**/__pycache__/
+*.pyc
+/projlab5-handin.tar.gz

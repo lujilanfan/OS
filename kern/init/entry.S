@@ -11,7 +11,6 @@ kern_entry:
     sd a0, 0(t0)
     la t0, boot_dtb
     sd a1, 0(t0)
-
     # t0 := 三级页表的虚拟地址
     lui     t0, %hi(boot_page_table_sv39)
     # t1 := 0xffffffff40000000 即虚实映射偏移量
@@ -56,14 +55,13 @@ bootstacktop:
     .global boot_page_table_sv39
 # 分配 4KiB 内存给预设的三级页表
 boot_page_table_sv39:
-    # satp takes effect before the jump to the high-half kernel address, so
-    # preserve an identity mapping for the current 0x80200000 PC first.
+    # 0xffffffff_c0000000 map to 0x80000000 (1G)
+    # lab4/lab5 2412932：satp 生效后至跳入高地址前仍在低地址取指。
     .zero 8 * 2
-    .quad (0x80000 << 10) | 0xcf # 0x80000000 -> 0x80000000 (1G)
+    .quad (0x80000 << 10) | 0xcf # 0x80000000 恒等映射 (1 GiB)
     .zero 8 * (511 - 3)
-    # The final entry maps the same physical GiB into the high-half kernel.
-    .quad (0x80000 << 10) | 0xcf # 0xffffffffc0000000 -> 0x80000000 (1G)
-
+    # 设置最后一个页表项，PPN=0x80000，标志位 VRWXAD 均为 1
+    .quad (0x80000 << 10) | 0xcf # VRWXAD
     .global boot_hartid
 boot_hartid:
     .quad 0

@@ -6,32 +6,38 @@
 #include <memlayout.h>
 #include <sync.h>
 
-//pre define
+// pre define
 struct mm_struct;
 
-// 一个 VMA 描述连续虚拟地址区间 [vm_start, vm_end)，便于按区间管理地址空间。
-struct vma_struct {
-    struct mm_struct *vm_mm; // 所属地址空间，由 insert_vma_struct 设置。
-    uintptr_t vm_start;      // 区间起点，包含在 VMA 内。
-    uintptr_t vm_end;        // 区间终点，不包含在 VMA 内。
-    uint32_t vm_flags;       // 区间的读、写、执行等属性。
-    list_entry_t list_link;  // 插入所属 mm 的有序 VMA 链表时使用的节点。
+// the virtual continuous memory area(vma), [vm_start, vm_end),
+// addr belong to a vma means  vma.vm_start<= addr <vma.vm_end
+struct vma_struct
+{
+    struct mm_struct *vm_mm; // the set of vma using the same PDT
+    uintptr_t vm_start;      // start addr of vma
+    uintptr_t vm_end;        // end addr of vma, not include the vm_end itself
+    uint32_t vm_flags;       // flags of vma
+    list_entry_t list_link;  // linear list link which sorted by start addr of vma
 };
 
-#define le2vma(le, member)                  \
+#define le2vma(le, member) \
     to_struct((le), struct vma_struct, member)
 
-#define VM_READ                 0x00000001
-#define VM_WRITE                0x00000002
-#define VM_EXEC                 0x00000004
+#define VM_READ 0x00000001
+#define VM_WRITE 0x00000002
+#define VM_EXEC 0x00000004
+#define VM_STACK 0x00000008
 
-// 一个地址空间的软件描述，记录其虚拟区间以及根页表指针。
-struct mm_struct {
-    list_entry_t mmap_list;        // VMA 循环双向链表的哨兵头，按 vm_start 递增排列。
-    struct vma_struct *mmap_cache; // 最近一次 find_vma 查到的区间，用于复用相邻地址查询。
-    pde_t *pgdir;                  // 根页表的内核虚拟指针，mm_create 初始设为 NULL。
-    int map_count;                 // 已挂入链表的 VMA 数量。
-    void *sm_priv;                 // 交换管理器的私有数据指针，本实验初始化为空。
+// the control struct for a set of vma using the same PDT
+struct mm_struct
+{
+    list_entry_t mmap_list;        // linear list link which sorted by start addr of vma
+    struct vma_struct *mmap_cache; // current accessed vma, used for speed purpose
+    pde_t *pgdir;                  // the PDT of these vma
+    int map_count;                 // the count of these vma
+    void *sm_priv;                 // the private data for swap manager
+    int mm_count;                  // the number ofprocess which shared the mm
+    lock_t mm_lock;                // mutex for using dup_mmap fun to duplicat the mm
 };
 
 struct vma_struct *find_vma(struct mm_struct *mm, uintptr_t addr);
@@ -42,9 +48,67 @@ struct mm_struct *mm_create(void);
 void mm_destroy(struct mm_struct *mm);
 
 void vmm_init(void);
-
-int do_pgfault(struct mm_struct *mm, uint32_t error_code, uintptr_t addr);
+int mm_map(struct mm_struct *mm, uintptr_t addr, size_t len, uint32_t vm_flags,
+           struct vma_struct **vma_store);
+int mm_unmap(struct mm_struct *mm, uintptr_t addr, size_t len);
+int dup_mmap(struct mm_struct *to, struct mm_struct *from);
+void exit_mmap(struct mm_struct *mm);
+uintptr_t get_unmapped_area(struct mm_struct *mm, size_t len);
+int mm_brk(struct mm_struct *mm, uintptr_t addr, size_t len);
 
 extern volatile unsigned int pgfault_num;
 extern struct mm_struct *check_mm_struct;
+int do_pgfault(struct mm_struct *mm, uint32_t cause, uintptr_t addr);
+int cow_resolve(struct mm_struct *mm, uintptr_t addr);
+// Cumulative counters expose the three distinct COW transitions to tests.
+extern size_t cow_shared_pages, cow_copied_pages, cow_reused_pages;
+
+bool user_mem_check(struct mm_struct *mm, uintptr_t start, size_t len, bool write);
+bool copy_from_user(struct mm_struct *mm, void *dst, const void *src, size_t len, bool writable);
+bool copy_to_user(struct mm_struct *mm, void *dst, const void *src, size_t len);
+
+static inline int
+mm_count(struct mm_struct *mm)
+{
+    return mm->mm_count;
+}
+
+static inline void
+set_mm_count(struct mm_struct *mm, int val)
+{
+    mm->mm_count = val;
+}
+
+static inline int
+mm_count_inc(struct mm_struct *mm)
+{
+    mm->mm_count += 1;
+    return mm->mm_count;
+}
+
+static inline int
+mm_count_dec(struct mm_struct *mm)
+{
+    mm->mm_count -= 1;
+    return mm->mm_count;
+}
+
+static inline void
+lock_mm(struct mm_struct *mm)
+{
+    if (mm != NULL)
+    {
+        lock(&(mm->mm_lock));
+    }
+}
+
+static inline void
+unlock_mm(struct mm_struct *mm)
+{
+    if (mm != NULL)
+    {
+        unlock(&(mm->mm_lock));
+    }
+}
+
 #endif /* !__KERN_MM_VMM_H__ */
