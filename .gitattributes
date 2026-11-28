@@ -1,0 +1,14 @@
+# Keep build inputs usable in both Windows editors and WSL.
+Makefile text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.S text eol=lf
+*.ld text eol=lf
+*.mk text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+
+# Raw terminal output and supplied figures retain their original bytes.
+report/evidence/** -text -whitespace
+实验要求/** -text -whitespace

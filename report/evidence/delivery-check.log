@@ -1,4 +1,4 @@
-Markdown links: 135 checked; none missing
+Markdown links: 137 checked; none missing
 final-check-gcc13: 17/17 passed; source hashes match current files
 final-check-gcc15: 17/17 passed; source hashes match current files
 Double GDB: PASS and all three image hashes match current build
