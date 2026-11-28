@@ -1,14 +1,23 @@
 # Lab5：用户进程与系统调用实验报告
 
+## 实验信息与小组分工
+
 | 项目 | 内容 |
 | --- | --- |
 | 课程 | 操作系统 |
 | 实验 | Lab5：用户进程与系统调用 |
+| 小组成员 | 2412932 李潇健、2410718 姚钧、2410764 朱彦泽 |
 | 实验日期 | 2026 年 11 月 28—29 日 |
 | 运行环境 | Windows、WSL2 Ubuntu 24.04；单 hart RISC-V 64 位虚拟机，128 MiB 内存 |
 | 编译工具 | `riscv64-unknown-elf-gcc` 13.2.0、15.1.0；GNU Make、Python 3 |
 | 模拟与调试 | QEMU 8.2.2、OpenSBI v1.3；guest 使用 `gdb-multiarch`，host 使用 GDB 15.1 |
 | AI 辅助 | OpenAI Codex |
+
+| 成员 | 负责模块 | 代码与报告分工 |
+| --- | --- | --- |
+| 2412932 李潇健 | 用户虚拟内存、地址空间复制与 COW | 负责 `dup_mmap`、`copy_range`、`cow_resolve`、`do_pgfault` 和用户空间复制接口的规格与提示词设计，分析 VMA 与 PTE 权限、页引用计数、TLB 失效及分配失败回收；整理 COW 状态转换、Dirty COW 错误模型、实验整体逻辑和报告汇总。 |
+| 2410718 姚钧 | 用户进程创建、ELF 装载与生命周期管理 | 负责 `alloc_proc`、`do_fork`、`copy_mm`、`load_icode`、`do_execve`、`do_exit` 和 `do_wait` 等函数的规格与提示词设计，分析首次用户态进入、父子返回值、退出码传递、等待唤醒和孤儿进程回收；整理 ELF 边界问题及程序预加载思考题。 |
+| 2410764 朱彦泽 | 系统调用、Trap 返回与调度调试 | 负责 `syscall`、`exception_handler`、`SAVE_ALL/RESTORE_ALL` 及调度衔接的规格与提示词设计，分析系统调用 ABI、U/S 双态现场恢复及 `yield/kill` 与调度的配合；整理双重 GDB 调试、QEMU 的 ecall/sret 与 TCG 分析、两版本 GCC 验证及运行结果。 |
 
 ## 一、实验目标与整体实现逻辑
 
