@@ -1,0 +1,15 @@
+{
+  "branch": "lab6",
+  "remote": "https://github.com/lujilanfan/OS.git",
+  "implementation_commit": "e6efc5f3930f65b898891da2be0f5cc805906ed9",
+  "verified_remote_implementation_commit": "e6efc5f3930f65b898891da2be0f5cc805906ed9",
+  "verified_at_utc": "2026-11-29T06:15:39.499075+00:00",
+  "verification_command": "git ls-remote --heads origin lab6",
+  "deliverables": [
+    "code/",
+    "report/report.md",
+    "report/prompt.md",
+    "report/images/"
+  ],
+  "note": "This receipt verifies the implementation commit; a documentation-only follow-up records delivery."
+}

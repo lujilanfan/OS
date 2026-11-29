@@ -100,7 +100,7 @@ if (proc->time_slice <= 0) proc->need_resched = 1;
 
 - [x] 使用 lab6 独立 Git 分支，沿用小组仓库，保留 lab5 工作区。
 - [x] 仓库包含 `code/`、`report/report.md`、`report/prompt.md` 和 `report/images/`；根 Makefile 转交 code。
-- [ ] 检查所有本地 Markdown 链接、图像、占位、Git diff 和干净构建，记录提交与远端回执。
+- [x] 检查所有本地 Markdown 链接、图像、占位、Git diff 和干净构建，记录提交与远端回执。
 
 ## 验收边界
 
