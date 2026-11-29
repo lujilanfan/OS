@@ -1,0 +1,21 @@
+test_leaked_page_is_rejected (test_verify_lab6.VerifierTests.test_leaked_page_is_rejected) ... ok
+test_missing_worker_is_rejected (test_verify_lab6.VerifierTests.test_missing_worker_is_rejected) ... ok
+test_panic_is_rejected_even_with_success_marker (test_verify_lab6.VerifierTests.test_panic_is_rejected_even_with_success_marker) ... ok
+test_timeout_is_rejected (test_verify_lab6.VerifierTests.test_timeout_is_rejected) ... ok
+test_unfair_service_is_rejected (test_verify_lab6.VerifierTests.test_unfair_service_is_rejected) ... ok
+test_weighted_service_is_accepted (test_verify_lab6.VerifierTests.test_weighted_service_is_accepted) ... FAIL
+test_wrong_exit_is_rejected (test_verify_lab6.VerifierTests.test_wrong_exit_is_rejected) ... ok
+test_wrong_policy_is_rejected (test_verify_lab6.VerifierTests.test_wrong_policy_is_rejected) ... ok
+
+======================================================================
+FAIL: test_weighted_service_is_accepted (test_verify_lab6.VerifierTests.test_weighted_service_is_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\LiXiaojianPersonalFolders\��ѧ\ѧҵ\����\������\����ϵͳ\lab\lab6\code\tools\test_verify_lab6.py", line 15, in test_weighted_service_is_accepted
+    self.assertTrue(validate_new('fairbench', sample())['passed'])
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+FAILED (failures=1)

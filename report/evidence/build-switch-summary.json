@@ -1,0 +1,23 @@
+[
+  {
+    "policy": "rr",
+    "program": "hello",
+    "passed": true,
+    "future_offset_seconds": 120,
+    "image_sha256": "66bf3737d7a6f73608aee79967af23c301401b00c30d767b72e836b986ced803"
+  },
+  {
+    "policy": "rr",
+    "program": "forktest",
+    "passed": true,
+    "future_offset_seconds": 120,
+    "image_sha256": "94509ebae842b448f0edb02289dedb83550ee163dd610857481cdfa1076bce48"
+  },
+  {
+    "policy": "cfs",
+    "program": "hello",
+    "passed": true,
+    "future_offset_seconds": 120,
+    "image_sha256": "06d34075e2bd179d9ece45d0d5641ee517716f6417eb52088f1da7961a6f9cf1"
+  }
+]

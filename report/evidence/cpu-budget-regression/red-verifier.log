@@ -1,0 +1,23 @@
+test_cpu_service_cannot_exceed_elapsed_after_first_run (test_verify_lab6.VerifierTests.test_cpu_service_cannot_exceed_elapsed_after_first_run) ... ok
+test_leaked_page_is_rejected (test_verify_lab6.VerifierTests.test_leaked_page_is_rejected) ... ok
+test_missing_worker_is_rejected (test_verify_lab6.VerifierTests.test_missing_worker_is_rejected) ... ok
+test_panic_is_rejected_even_with_success_marker (test_verify_lab6.VerifierTests.test_panic_is_rejected_even_with_success_marker) ... ok
+test_sampled_service_overshoot_is_recorded (test_verify_lab6.VerifierTests.test_sampled_service_overshoot_is_recorded) ... FAIL
+test_timeout_is_rejected (test_verify_lab6.VerifierTests.test_timeout_is_rejected) ... ok
+test_unfair_service_is_rejected (test_verify_lab6.VerifierTests.test_unfair_service_is_rejected) ... ok
+test_weighted_service_is_accepted (test_verify_lab6.VerifierTests.test_weighted_service_is_accepted) ... ok
+test_wrong_exit_is_rejected (test_verify_lab6.VerifierTests.test_wrong_exit_is_rejected) ... ok
+test_wrong_policy_is_rejected (test_verify_lab6.VerifierTests.test_wrong_policy_is_rejected) ... ok
+
+======================================================================
+FAIL: test_sampled_service_overshoot_is_recorded (test_verify_lab6.VerifierTests.test_sampled_service_overshoot_is_recorded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\LiXiaojianPersonalFolders\��ѧ\ѧҵ\����\������\����ϵͳ\lab\lab6\code\tools\test_verify_lab6.py", line 24, in test_sampled_service_overshoot_is_recorded
+    self.assertTrue(validate_new('schedbench',text)['passed'])
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+FAILED (failures=1)

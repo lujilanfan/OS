@@ -1,0 +1,4 @@
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel

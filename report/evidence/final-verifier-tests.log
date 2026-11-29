@@ -1,0 +1,17 @@
+test_atomic_publication_preserves_previous_complete_result_on_failure (test_verify_lab6.VerifierTests.test_atomic_publication_preserves_previous_complete_result_on_failure) ... ok
+test_atomic_publication_survives_transient_access_denial (test_verify_lab6.VerifierTests.test_atomic_publication_survives_transient_access_denial) ... ok
+test_cpu_service_cannot_exceed_elapsed_after_first_run (test_verify_lab6.VerifierTests.test_cpu_service_cannot_exceed_elapsed_after_first_run) ... ok
+test_leaked_page_is_rejected (test_verify_lab6.VerifierTests.test_leaked_page_is_rejected) ... ok
+test_missing_worker_is_rejected (test_verify_lab6.VerifierTests.test_missing_worker_is_rejected) ... ok
+test_panic_is_rejected_even_with_success_marker (test_verify_lab6.VerifierTests.test_panic_is_rejected_even_with_success_marker) ... ok
+test_sampled_service_overshoot_is_recorded (test_verify_lab6.VerifierTests.test_sampled_service_overshoot_is_recorded) ... ok
+test_timeout_is_rejected (test_verify_lab6.VerifierTests.test_timeout_is_rejected) ... ok
+test_unfair_service_is_rejected (test_verify_lab6.VerifierTests.test_unfair_service_is_rejected) ... ok
+test_weighted_service_is_accepted (test_verify_lab6.VerifierTests.test_weighted_service_is_accepted) ... ok
+test_wrong_exit_is_rejected (test_verify_lab6.VerifierTests.test_wrong_exit_is_rejected) ... ok
+test_wrong_policy_is_rejected (test_verify_lab6.VerifierTests.test_wrong_policy_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.224s
+
+OK

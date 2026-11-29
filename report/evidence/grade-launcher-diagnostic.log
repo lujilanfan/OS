@@ -1,0 +1,158 @@
+priority:                gmake build-priority  ...
+(1.0s)
+  -check result:                             no $qemu_out
+Total Score: 0/5
++ verbose=false
++ [ x-v = x-v ]
++ verbose=true
++ out=/tmp/lab6-grade-build.out
++ err=/tmp/lab6-grade-build.err
++ gmake --version
++ make=gmake
++ makeopts=--quiet --no-print-directory -j
++ awk=awk
++ bc=bc
++ date=date
++ grep=grep
++ rm=rm -f
++ sed=sed
++ sym_table=obj/kernel.sym
++ make_print GDB
++ gmake --quiet --no-print-directory -j print-GDB
++ echo riscv64-unknown-elf-gdb
++ gdb=riscv64-unknown-elf-gdb
++ gdbport=1234
++ make_print GRADE_GDB_IN
++ gmake --quiet --no-print-directory -j print-GRADE_GDB_IN
++ echo .gdb.in
++ gdb_in=.gdb.in
++ make_print qemu
++ gmake --quiet --no-print-directory -j print-qemu
++ echo qemu-system-riscv64
++ qemu=qemu-system-riscv64
++ make_print GRADE_QEMU_OUT
++ gmake --quiet --no-print-directory -j print-GRADE_QEMU_OUT
++ echo .qemu.out
++ qemu_out=.qemu.out
++ qemu-system-riscv64 -nographic -help
++ grep -q ^-gdb
++ qemugdb=-gdb tcp::1234
++ default_timeout=30
++ default_pts=5
++ pts=5
++ part=0
++ part_pos=0
++ total=0
++ total_pos=0
++ make_print ucoreimg
++ gmake --quiet --no-print-directory -j print-ucoreimg
++ echo bin/ucore.img
++ osimg=bin/ucore.img
++ make_print swapimg
++ gmake --quiet --no-print-directory -j print-swapimg
++ echo
++ swapimg=
++ qemuopts=-machine virt -nographic -bios default -kernel bin/ucore.img
++ brkfun=readline
++ run_test -prog priority -check default_check kernel_execve: pid = 2, name = "priority". main: fork ok,now need to wait pids. set priority to 5 set priority to 4 set priority to 3 set priority to 2 set priority to 1 all user-mode processes have quit. init check memory pass. ! - user panic at .*
++ tag=
++ prog=
++ check=check_regexps
++ true
++ select=
++ expr substr -prog 2 5
++ select=prog
++ eval prog=$2
++ prog=priority
++ [ -z prog ]
++ shift
++ shift
++ true
++ select=
++ [ -z  ]
++ break
++ defs=
++ expr x-check : x-D.*
++ [ x-check = x-check ]
++ check=default_check
++ shift
++ shift
++ [ -z priority ]
++ [ -z  ]
++ tag=priority
++ args=build-priority 
++ build_run priority build-priority 
++ show_build_tag priority
++ echo priority:
++ awk {printf "%-24s ", $0}
++ shift
++ true
++ echo gmake build-priority  ...
++ gmake --quiet --no-print-directory -j build-priority DEFS+=-DDEBUG_GRADE
++ [ 0 -ne 0 ]
++ run_qemu
++ qemuextra=
++ [ readline ]
++ qemuextra=-S -gdb tcp::1234
++ [ -z  ]
++ timeout=30
++ get_time
++ date +%s.%N
++ echo 1795896734.170393095
++ t0=1795896734.170393095
++ pid=1054
++ sleep 1
++ [ -n readline ]
++ grep  readline$ obj/kernel.sym
++ sed -es/ .*$//g
++ brkaddr=ffffffffc02000aa
++ echo ffffffffc02000aa
++ sed s/^c0/00/g
++ brkaddr_phys=ffffffffc02000aa
++ echo target remote localhost:1234
++ echo break *0xffffffffc02000aa
++ [ ffffffffc02000aa != ffffffffc02000aa ]
++ echo continue
++ riscv64-unknown-elf-gdb -batch -nx -x .gdb.in
++ kill 1054
++ show_time
++ get_time
++ date +%s.%N
++ echo 1795896735.234446481
++ t1=1795896735.234446481
++ echo scale=1; (1795896735.234446481-1795896734.170393095)/1
++ sed s/.N/.0/g
++ bc
++ time=1.0
++ echo (1.0s)
++ echo priority
++ tr [:upper:] [:lower:]
++ sed s/ /_/g
++ cp .qemu.out .priority.log
++ check_result check result default_check kernel_execve: pid = 2, name = "priority". main: fork ok,now need to wait pids. set priority to 5 set priority to 4 set priority to 3 set priority to 2 set priority to 1 all user-mode processes have quit. init check memory pass. ! - user panic at .*
++ show_check_tag check result
++ echo check result:
++ awk {printf "  -%-40s  ", $0}
++ shift
++ [ ! -s .qemu.out ]
++ sleep 4
++ [ ! -s .qemu.out ]
++ fail
++ show_msg WRONG
++ echo WRONG
++ shift
++ [ 0 -gt 0 ]
++ expr 0 + 5
++ part_pos=5
++ echo no $qemu_out
++ show_final
++ update_score
++ expr 0 + 0
++ total=0
++ expr 0 + 5
++ total_pos=5
++ part=0
++ part_pos=0
++ echo Total Score: 0/5
++ [ 0 -lt 5 ]
++ exit 1

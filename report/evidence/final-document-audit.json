@@ -1,0 +1,13 @@
+{
+  "source_files": 140,
+  "source_matches_acceptance": true,
+  "tracked_top_level_directories": [
+    "code",
+    "report"
+  ],
+  "formal_report_result_sections_filled": true,
+  "original_requirement_images": 12,
+  "local_links_verified": true,
+  "native_run_images": 4,
+  "formal_language_review": "lab-report-final-edit"
+}

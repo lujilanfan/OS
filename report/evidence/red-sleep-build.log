@@ -1,0 +1,18 @@
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/init/init.c
++ cc kern/driver/console.c
++ cc kern/trap/trap.c
++ cc kern/mm/kmalloc.c
++ cc kern/mm/pmm.c
++ cc kern/mm/vmm.c
++ cc kern/process/proc.c
++ cc kern/schedule/default_sched.c
++ cc kern/schedule/default_sched_stride.c
++ cc kern/schedule/sched.c
++ cc kern/schedule/sched_basic.c
++ cc kern/schedule/sched_cfs.c
++ cc kern/syscall/syscall.c
++ cc libs/rbtree.c
++ cc user/schedcheck.c
++ ld bin/kernel

@@ -1,9 +1,0 @@
-{
-  "future_seconds": 120,
-  "first": "hello",
-  "second": "forktest",
-  "hello_image_sha256": "a4a1b13d1da0254c2a06718d3824478b7743a1b0676a76fadf74e61cb2ea74ca",
-  "second_image_sha256": "24345bfcf8f284a6a0825becc77cd924044a418122b9854090d42764539ad60f",
-  "qemu_exit_code": 0,
-  "passed": true
-}

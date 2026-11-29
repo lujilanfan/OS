@@ -1,0 +1,95 @@
+[
+  {
+    "program": "yieldbench",
+    "policy": "rr",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        1958
+      ],
+      [
+        3,
+        40
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "service_ms": [
+        40,
+        1958
+      ],
+      "yielding_share": 0.02002002002002002
+    },
+    "iteration": 1,
+    "log": "initial-yield-rr-yieldbench-r1.log"
+  },
+  {
+    "program": "yieldbench",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        1954
+      ],
+      [
+        3,
+        39
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "service_ms": [
+        39,
+        1954
+      ],
+      "yielding_share": 0.019568489713998997
+    },
+    "iteration": 1,
+    "log": "initial-yield-stride-yieldbench-r1.log"
+  },
+  {
+    "program": "yieldbench",
+    "policy": "cfs",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        3,
+        994
+      ],
+      [
+        4,
+        1000
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "service_ms": [
+        994,
+        1000
+      ],
+      "yielding_share": 0.49849548645937813
+    },
+    "iteration": 1,
+    "log": "initial-yield-cfs-yieldbench-r1.log"
+  }
+]

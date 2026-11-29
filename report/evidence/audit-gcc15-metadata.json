@@ -1,6 +1,0 @@
-{
-  "work": "/tmp/lab5-grade-gcc15-audit-tucj6zpj",
-  "compiler": "riscv64-unknown-elf-gcc (g1b306039ac4) 15.1.0",
-  "build_exit": 0,
-  "qemu_exit": 0
-}

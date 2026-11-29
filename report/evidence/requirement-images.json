@@ -1,0 +1,74 @@
+[
+  {
+    "original": "实验要求\\1.png",
+    "copy": "report\\requirements-images\\1.png",
+    "same_bytes": true,
+    "sha256": "fafbe49b310127d29b1347332c81a8f523c7ff6e27b35539c5dd6013e6a074bc"
+  },
+  {
+    "original": "实验要求\\2.png",
+    "copy": "report\\requirements-images\\2.png",
+    "same_bytes": true,
+    "sha256": "899523cc7246fda78605377a4418e6bc703e7c9d2bd84dd1df825a7d14e9f26e"
+  },
+  {
+    "original": "实验要求\\3.png",
+    "copy": "report\\requirements-images\\3.png",
+    "same_bytes": true,
+    "sha256": "04122196a4c2e9f2381a628cd99d20cc29768bb5093bf01cedb269ecb6d789ed"
+  },
+  {
+    "original": "实验要求\\4.png",
+    "copy": "report\\requirements-images\\4.png",
+    "same_bytes": true,
+    "sha256": "b50a7a13dc175b1d9979133ec102465094a7648f4115247f6197bfa3fa13c94d"
+  },
+  {
+    "original": "实验要求\\5.png",
+    "copy": "report\\requirements-images\\5.png",
+    "same_bytes": true,
+    "sha256": "fef4abcf19a436c7058a24788cbf299797328c74cb430c079cc1ba1bc21d75ba"
+  },
+  {
+    "original": "实验要求\\实验讲解\\1.png",
+    "copy": "report\\requirements-images\\explanations\\1.png",
+    "same_bytes": true,
+    "sha256": "9cd27ef61d0360d11b2acf63bf01d55f3417a3b74ed6cde6bf1454a07e56b82f"
+  },
+  {
+    "original": "实验要求\\实验讲解\\2.png",
+    "copy": "report\\requirements-images\\explanations\\2.png",
+    "same_bytes": true,
+    "sha256": "ec0d3e90695e7d9b97fff322180f6093f9845bb8db9730aeaeeea85c5789bb8e"
+  },
+  {
+    "original": "实验要求\\实验讲解\\3.png",
+    "copy": "report\\requirements-images\\explanations\\3.png",
+    "same_bytes": true,
+    "sha256": "c5c8ebb20a534ea716dc899dc5524277084446ce1a55598316efd5fe3becad5d"
+  },
+  {
+    "original": "实验要求\\实验讲解\\4.png",
+    "copy": "report\\requirements-images\\explanations\\4.png",
+    "same_bytes": true,
+    "sha256": "6b3368cb6ae4ca7b43ccf35e134318cb45dab14dfd7e610d69fe822f5b2d2b6b"
+  },
+  {
+    "original": "实验要求\\实验讲解\\5.png",
+    "copy": "report\\requirements-images\\explanations\\5.png",
+    "same_bytes": true,
+    "sha256": "7817255be77b7b6817148c77777c4727b44fb1f88a842e848e180e0327552a96"
+  },
+  {
+    "original": "实验要求\\实验讲解\\6.png",
+    "copy": "report\\requirements-images\\explanations\\6.png",
+    "same_bytes": true,
+    "sha256": "791fc16dba35301922b66c5a007c3711f8807cf48cf53f6a25a2c0dab569878c"
+  },
+  {
+    "original": "实验要求\\实验讲解\\7.png",
+    "copy": "report\\requirements-images\\explanations\\7.png",
+    "same_bytes": true,
+    "sha256": "0b98733a0e745698e8a2ea6ec1dda32a8eb4a1b0af20d957afed3d90c3b96b8c"
+  }
+]

@@ -1,0 +1,65 @@
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/init/entry.S
++ cc kern/init/init.c
++ cc kern/libs/readline.c
++ cc kern/libs/stdio.c
++ cc kern/debug/kdebug.c
++ cc kern/debug/kmonitor.c
++ cc kern/debug/panic.c
++ cc kern/driver/clock.c
++ cc kern/driver/console.c
++ cc kern/driver/dtb.c
++ cc kern/driver/intr.c
++ cc kern/driver/picirq.c
+In file included from kern/driver/console.c:2:
+kern/sync/sync.h: In function 'try_lock':
+kern/sync/sync.h:46:13: warning: implicit declaration of function 'test_and_set_bit' [-Wimplicit-function-declaration]
+   46 |     return !test_and_set_bit(0, lock);
+      |             ^~~~~~~~~~~~~~~~
+kern/sync/sync.h: In function 'unlock':
+kern/sync/sync.h:61:10: warning: implicit declaration of function 'test_and_clear_bit' [-Wimplicit-function-declaration]
+   61 |     if (!test_and_clear_bit(0, lock))
+      |          ^~~~~~~~~~~~~~~~~~
++ cc kern/trap/trap.c
++ cc kern/trap/trapentry.S
++ cc kern/mm/best_fit_pmm.c
++ cc kern/mm/default_pmm.c
++ cc kern/mm/kmalloc.c
++ cc kern/mm/pmm.c
++ cc kern/mm/vmm.c
++ cc kern/process/entry.S
++ cc kern/process/proc.c
++ cc kern/process/switch.S
++ cc kern/schedule/default_sched.c
++ cc kern/schedule/default_sched_stride.c
++ cc kern/schedule/sched.c
+In file included from kern/schedule/sched.c:2:
+kern/sync/sync.h: In function 'try_lock':
+kern/sync/sync.h:46:13: warning: implicit declaration of function 'test_and_set_bit' [-Wimplicit-function-declaration]
+   46 |     return !test_and_set_bit(0, lock);
+      |             ^~~~~~~~~~~~~~~~
+kern/sync/sync.h: In function 'unlock':
+kern/sync/sync.h:61:10: warning: implicit declaration of function 'test_and_clear_bit' [-Wimplicit-function-declaration]
+   61 |     if (!test_and_clear_bit(0, lock))
+      |          ^~~~~~~~~~~~~~~~~~
+In file included from kern/mm/memlayout.h:81,
+                 from kern/process/proc.h:7,
+                 from kern/schedule/sched.c:3:
+libs/atomic.h: At top level:
+libs/atomic.h:15:20: error: conflicting types for 'test_and_set_bit'; have 'bool(int,  volatile void *)' {aka 'long long int(int,  volatile void *)'}
+   15 | static inline bool test_and_set_bit(int nr, volatile void *addr)
+      |                    ^~~~~~~~~~~~~~~~
++ cc kern/syscall/syscall.c
+kern/sync/sync.h:46:13: note: previous implicit declaration of 'test_and_set_bit' with type 'int()'
+   46 |     return !test_and_set_bit(0, lock);
+      |             ^~~~~~~~~~~~~~~~
+libs/atomic.h:17:20: error: conflicting types for 'test_and_clear_bit'; have 'bool(int,  volatile void *)' {aka 'long long int(int,  volatile void *)'}
+   17 | static inline bool test_and_clear_bit(int nr, volatile void *addr)
+      |                    ^~~~~~~~~~~~~~~~~~
+kern/sync/sync.h:61:10: note: previous implicit declaration of 'test_and_clear_bit' with type 'int()'
+   61 |     if (!test_and_clear_bit(0, lock))
+      |          ^~~~~~~~~~~~~~~~~~
+make[1]: *** [Makefile:162: obj/kern/schedule/sched.o] Error 1
+make[1]: *** Waiting for unfinished jobs....
+make: *** [Makefile:252: build-schedcheck] Error 2

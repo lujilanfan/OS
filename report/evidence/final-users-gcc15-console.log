@@ -1,0 +1,25 @@
+stride-badarg-r1: PASS
+stride-badsegment-r1: PASS
+stride-cowtest-r1: PASS
+stride-divzero-r1: PASS
+stride-exectest-r1: PASS
+stride-exit-r1: PASS
+stride-fairbench-r1: PASS
+stride-faultread-r1: PASS
+stride-faultreadkernel-r1: PASS
+stride-forktest-r1: PASS
+stride-forktree-r1: PASS
+stride-hello-r1: PASS
+stride-matrix-r1: PASS
+stride-pgdir-r1: PASS
+stride-priority-r1: PASS
+stride-schedbench-r1: PASS
+stride-schedcheck-r1: PASS
+stride-sleeptest-r1: PASS
+stride-softint-r1: PASS
+stride-spin-r1: PASS
+stride-testbss-r1: PASS
+stride-waitkill-r1: PASS
+stride-yield-r1: PASS
+stride-yieldbench-r1: PASS
+24/24 runs passed

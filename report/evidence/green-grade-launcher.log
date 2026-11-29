@@ -1,0 +1,11 @@
+lab6 injection complete
+priority:                (2.1s)
+  -check result:                               -RR Scheduler:                             OK
+  -Stride Scheduler:                         OK
+WRONG
+   -e !! error: missing 'all user-mode processes have quit.'
+   !! error: missing 'init check memory pass.'
+
+  -check output:                             OK
+Total Score: 30/60
+make: *** [Makefile:300: grade] Error 1

@@ -1,0 +1,1244 @@
+
+COMMAND: make -j4 SCHED=rr build-hello
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/init/entry.S
++ cc kern/libs/stdio.c
++ cc kern/libs/readline.c
++ cc kern/init/init.c
++ cc kern/debug/kdebug.c
++ cc kern/debug/kmonitor.c
++ cc kern/debug/panic.c
++ cc kern/driver/clock.c
++ cc kern/driver/console.c
++ cc kern/driver/dtb.c
++ cc kern/driver/intr.c
++ cc kern/driver/picirq.c
++ cc kern/trap/trap.c
++ cc kern/trap/trapentry.S
++ cc kern/mm/best_fit_pmm.c
++ cc kern/mm/default_pmm.c
++ cc kern/mm/kmalloc.c
++ cc kern/mm/pmm.c
++ cc kern/mm/vmm.c
++ cc kern/process/entry.S
++ cc kern/process/proc.c
++ cc kern/process/switch.S
++ cc kern/schedule/default_sched.c
++ cc kern/schedule/default_sched_stride.c
++ cc kern/schedule/sched.c
++ cc kern/schedule/sched_basic.c
++ cc kern/schedule/sched_cfs.c
++ cc kern/syscall/syscall.c
++ cc libs/hash.c
++ cc libs/printfmt.c
++ cc libs/rand.c
++ cc libs/rbtree.c
++ cc libs/string.c
++ cc user/badarg.c
++ cc user/libs/initcode.S
++ cc user/libs/panic.c
++ cc user/libs/stdio.c
++ cc user/libs/syscall.c
++ cc user/libs/ulib.c
++ cc user/libs/umain.c
++ cc user/badsegment.c
++ cc user/cowtest.c
++ cc user/divzero.c
++ cc user/exectest.c
++ cc user/exit.c
++ cc user/fairbench.c
++ cc user/faultread.c
++ cc user/faultreadkernel.c
++ cc user/forktest.c
++ cc user/forktree.c
++ cc user/hello.c
++ cc user/matrix.c
++ cc user/pgdir.c
++ cc user/priority.c
++ cc user/schedbench.c
++ cc user/schedcheck.c
++ cc user/sleeptest.c
++ cc user/softint.c
++ cc user/spin.c
++ cc user/testbss.c
++ cc user/waitkill.c
++ cc user/yield.c
++ cc user/yieldbench.c
+user/testbss.c: In function 'main':
+user/testbss.c:29:13: warning: array subscript 1049600 is above array bounds of 'uint32_t[1048576]' {aka 'unsigned int[1048576]'} [-Warray-bounds=]
+   29 |     bigarray[ARRAYSIZE + 1024] = 0;
+      |     ~~~~~~~~^~~~~~~~~~~~~~~~~~
+user/testbss.c:6:10: note: while referencing 'bigarray'
+    6 | uint32_t bigarray[ARRAYSIZE];
+      |          ^~~~~~~~
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=rr build-schedcheck
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=rr build-sleeptest
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=rr build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=rr build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=rr build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-hello
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/init/entry.S
++ cc kern/init/init.c
++ cc kern/libs/readline.c
++ cc kern/libs/stdio.c
++ cc kern/debug/kdebug.c
++ cc kern/debug/kmonitor.c
++ cc kern/driver/clock.c
++ cc kern/debug/panic.c
++ cc kern/driver/console.c
++ cc kern/driver/dtb.c
++ cc kern/driver/intr.c
++ cc kern/driver/picirq.c
++ cc kern/trap/trap.c
++ cc kern/trap/trapentry.S
++ cc kern/mm/best_fit_pmm.c
++ cc kern/mm/default_pmm.c
++ cc kern/mm/kmalloc.c
++ cc kern/mm/pmm.c
++ cc kern/mm/vmm.c
++ cc kern/process/entry.S
++ cc kern/process/proc.c
++ cc kern/process/switch.S
++ cc kern/schedule/default_sched.c
++ cc kern/schedule/default_sched_stride.c
++ cc kern/schedule/sched.c
++ cc kern/schedule/sched_basic.c
++ cc kern/schedule/sched_cfs.c
++ cc kern/syscall/syscall.c
++ cc libs/hash.c
++ cc libs/printfmt.c
++ cc libs/rand.c
++ cc libs/rbtree.c
++ cc libs/string.c
++ cc user/badarg.c
++ cc user/libs/initcode.S
++ cc user/libs/panic.c
++ cc user/libs/stdio.c
++ cc user/libs/syscall.c
++ cc user/libs/ulib.c
++ cc user/libs/umain.c
++ cc user/badsegment.c
++ cc user/cowtest.c
++ cc user/divzero.c
++ cc user/exectest.c
++ cc user/exit.c
++ cc user/fairbench.c
++ cc user/faultreadkernel.c
++ cc user/faultread.c
++ cc user/forktest.c
++ cc user/forktree.c
++ cc user/hello.c
++ cc user/matrix.c
++ cc user/pgdir.c
++ cc user/priority.c
++ cc user/schedbench.c
++ cc user/schedcheck.c
++ cc user/sleeptest.c
++ cc user/softint.c
++ cc user/spin.c
++ cc user/testbss.c
++ cc user/waitkill.c
++ cc user/yield.c
+user/testbss.c: In function 'main':
+user/testbss.c:29:13: warning: array subscript 1049600 is above array bounds of 'uint32_t[1048576]' {aka 'unsigned int[1048576]'} [-Warray-bounds=]
+   29 |     bigarray[ARRAYSIZE + 1024] = 0;
+      |     ~~~~~~~~^~~~~~~~~~~~~~~~~~
+user/testbss.c:6:10: note: while referencing 'bigarray'
+    6 | uint32_t bigarray[ARRAYSIZE];
+      |          ^~~~~~~~
++ cc user/yieldbench.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-schedcheck
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-sleeptest
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=fifo build-hello
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/init/init.c
++ cc kern/init/entry.S
++ cc kern/libs/readline.c
++ cc kern/libs/stdio.c
++ cc kern/debug/kdebug.c
++ cc kern/debug/kmonitor.c
++ cc kern/debug/panic.c
++ cc kern/driver/clock.c
++ cc kern/driver/console.c
++ cc kern/driver/dtb.c
++ cc kern/driver/intr.c
++ cc kern/driver/picirq.c
++ cc kern/trap/trap.c
++ cc kern/trap/trapentry.S
++ cc kern/mm/best_fit_pmm.c
++ cc kern/mm/default_pmm.c
++ cc kern/mm/kmalloc.c
++ cc kern/mm/pmm.c
++ cc kern/mm/vmm.c
++ cc kern/process/entry.S
++ cc kern/process/proc.c
++ cc kern/process/switch.S
++ cc kern/schedule/default_sched.c
++ cc kern/schedule/default_sched_stride.c
++ cc kern/schedule/sched.c
++ cc kern/schedule/sched_basic.c
++ cc kern/schedule/sched_cfs.c
++ cc kern/syscall/syscall.c
++ cc libs/hash.c
++ cc libs/printfmt.c
++ cc libs/rand.c
++ cc libs/rbtree.c
++ cc libs/string.c
++ cc user/badarg.c
++ cc user/libs/initcode.S
++ cc user/libs/panic.c
++ cc user/libs/stdio.c
++ cc user/libs/syscall.c
++ cc user/libs/ulib.c
++ cc user/libs/umain.c
++ cc user/badsegment.c
++ cc user/cowtest.c
++ cc user/divzero.c
++ cc user/exectest.c
++ cc user/exit.c
++ cc user/fairbench.c
++ cc user/faultread.c
++ cc user/faultreadkernel.c
++ cc user/forktest.c
++ cc user/forktree.c
++ cc user/hello.c
++ cc user/matrix.c
++ cc user/pgdir.c
++ cc user/priority.c
++ cc user/schedbench.c
++ cc user/schedcheck.c
++ cc user/sleeptest.c
++ cc user/softint.c
++ cc user/spin.c
++ cc user/testbss.c
++ cc user/waitkill.c
++ cc user/yield.c
++ cc user/yieldbench.c
+user/testbss.c: In function 'main':
+user/testbss.c:29:13: warning: array subscript 1049600 is above array bounds of 'uint32_t[1048576]' {aka 'unsigned int[1048576]'} [-Warray-bounds=]
+   29 |     bigarray[ARRAYSIZE + 1024] = 0;
+      |     ~~~~~~~~^~~~~~~~~~~~~~~~~~
+user/testbss.c:6:10: note: while referencing 'bigarray'
+    6 | uint32_t bigarray[ARRAYSIZE];
+      |          ^~~~~~~~
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=fifo build-schedcheck
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=fifo build-sleeptest
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=fifo build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=fifo build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=fifo build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=sjf build-hello
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/init/entry.S
++ cc kern/init/init.c
++ cc kern/libs/readline.c
++ cc kern/libs/stdio.c
++ cc kern/debug/kdebug.c
++ cc kern/debug/kmonitor.c
++ cc kern/debug/panic.c
++ cc kern/driver/clock.c
++ cc kern/driver/console.c
++ cc kern/driver/dtb.c
++ cc kern/driver/intr.c
++ cc kern/driver/picirq.c
++ cc kern/trap/trap.c
++ cc kern/trap/trapentry.S
++ cc kern/mm/best_fit_pmm.c
++ cc kern/mm/default_pmm.c
++ cc kern/mm/kmalloc.c
++ cc kern/mm/pmm.c
++ cc kern/mm/vmm.c
++ cc kern/process/entry.S
++ cc kern/process/proc.c
++ cc kern/process/switch.S
++ cc kern/schedule/default_sched.c
++ cc kern/schedule/default_sched_stride.c
++ cc kern/schedule/sched.c
++ cc kern/schedule/sched_basic.c
++ cc kern/schedule/sched_cfs.c
++ cc kern/syscall/syscall.c
++ cc libs/hash.c
++ cc libs/printfmt.c
++ cc libs/rand.c
++ cc libs/rbtree.c
++ cc libs/string.c
++ cc user/badarg.c
++ cc user/libs/initcode.S
++ cc user/libs/panic.c
++ cc user/libs/stdio.c
++ cc user/libs/syscall.c
++ cc user/libs/ulib.c
++ cc user/libs/umain.c
++ cc user/badsegment.c
++ cc user/cowtest.c
++ cc user/divzero.c
++ cc user/exectest.c
++ cc user/exit.c
++ cc user/fairbench.c
++ cc user/faultread.c
++ cc user/faultreadkernel.c
++ cc user/forktest.c
++ cc user/forktree.c
++ cc user/matrix.c
++ cc user/pgdir.c
++ cc user/priority.c
++ cc user/schedbench.c
++ cc user/schedcheck.c
++ cc user/sleeptest.c
++ cc user/softint.c
++ cc user/spin.c
++ cc user/testbss.c
++ cc user/waitkill.c
++ cc user/yield.c
+user/testbss.c: In function 'main':
+user/testbss.c:29:13: warning: array subscript 1049600 is above array bounds of 'uint32_t[1048576]' {aka 'unsigned int[1048576]'} [-Warray-bounds=]
+   29 |     bigarray[ARRAYSIZE + 1024] = 0;
+      |     ~~~~~~~~^~~~~~~~~~~~~~~~~~
+user/testbss.c:6:10: note: while referencing 'bigarray'
+    6 | uint32_t bigarray[ARRAYSIZE];
+      |          ^~~~~~~~
++ cc user/yieldbench.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=sjf build-schedcheck
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=sjf build-sleeptest
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=sjf build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=sjf build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=sjf build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=srtf build-hello
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/init/entry.S
++ cc kern/init/init.c
++ cc kern/libs/readline.c
++ cc kern/libs/stdio.c
++ cc kern/debug/kdebug.c
++ cc kern/debug/kmonitor.c
++ cc kern/debug/panic.c
++ cc kern/driver/clock.c
++ cc kern/driver/console.c
++ cc kern/driver/dtb.c
++ cc kern/driver/intr.c
++ cc kern/driver/picirq.c
++ cc kern/trap/trap.c
++ cc kern/trap/trapentry.S
++ cc kern/mm/best_fit_pmm.c
++ cc kern/mm/default_pmm.c
++ cc kern/mm/kmalloc.c
++ cc kern/mm/pmm.c
++ cc kern/mm/vmm.c
++ cc kern/process/entry.S
++ cc kern/process/proc.c
++ cc kern/process/switch.S
++ cc kern/schedule/default_sched.c
++ cc kern/schedule/default_sched_stride.c
++ cc kern/schedule/sched.c
++ cc kern/schedule/sched_basic.c
++ cc kern/schedule/sched_cfs.c
++ cc kern/syscall/syscall.c
++ cc libs/hash.c
++ cc libs/printfmt.c
++ cc libs/rand.c
++ cc libs/rbtree.c
++ cc libs/string.c
++ cc user/badarg.c
++ cc user/libs/initcode.S
++ cc user/libs/panic.c
++ cc user/libs/stdio.c
++ cc user/libs/syscall.c
++ cc user/libs/ulib.c
++ cc user/libs/umain.c
++ cc user/badsegment.c
++ cc user/cowtest.c
++ cc user/divzero.c
++ cc user/exectest.c
++ cc user/exit.c
++ cc user/fairbench.c
++ cc user/faultread.c
++ cc user/faultreadkernel.c
++ cc user/forktest.c
++ cc user/forktree.c
++ cc user/hello.c
++ cc user/matrix.c
++ cc user/pgdir.c
++ cc user/priority.c
++ cc user/schedbench.c
++ cc user/schedcheck.c
++ cc user/sleeptest.c
++ cc user/softint.c
++ cc user/testbss.c
++ cc user/spin.c
++ cc user/waitkill.c
++ cc user/yield.c
+user/testbss.c: In function 'main':
+user/testbss.c:29:13: warning: array subscript 1049600 is above array bounds of 'uint32_t[1048576]' {aka 'unsigned int[1048576]'} [-Warray-bounds=]
+   29 |     bigarray[ARRAYSIZE + 1024] = 0;
+      |     ~~~~~~~~^~~~~~~~~~~~~~~~~~
+user/testbss.c:6:10: note: while referencing 'bigarray'
+    6 | uint32_t bigarray[ARRAYSIZE];
+      |          ^~~~~~~~
++ cc user/yieldbench.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=srtf build-schedcheck
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=srtf build-sleeptest
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=srtf build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=srtf build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=srtf build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=priority build-hello
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/init/entry.S
++ cc kern/init/init.c
++ cc kern/libs/readline.c
++ cc kern/libs/stdio.c
++ cc kern/debug/kdebug.c
++ cc kern/debug/kmonitor.c
++ cc kern/debug/panic.c
++ cc kern/driver/clock.c
++ cc kern/driver/console.c
++ cc kern/driver/dtb.c
++ cc kern/driver/intr.c
++ cc kern/driver/picirq.c
++ cc kern/trap/trap.c
++ cc kern/trap/trapentry.S
++ cc kern/mm/best_fit_pmm.c
++ cc kern/mm/default_pmm.c
++ cc kern/mm/kmalloc.c
++ cc kern/mm/pmm.c
++ cc kern/mm/vmm.c
++ cc kern/process/entry.S
++ cc kern/process/proc.c
++ cc kern/process/switch.S
++ cc kern/schedule/default_sched.c
++ cc kern/schedule/default_sched_stride.c
++ cc kern/schedule/sched.c
++ cc kern/schedule/sched_basic.c
++ cc kern/schedule/sched_cfs.c
++ cc kern/syscall/syscall.c
++ cc libs/hash.c
++ cc libs/printfmt.c
++ cc libs/rand.c
++ cc libs/rbtree.c
++ cc libs/string.c
++ cc user/badarg.c
++ cc user/libs/initcode.S
++ cc user/libs/panic.c
++ cc user/libs/stdio.c
++ cc user/libs/syscall.c
++ cc user/libs/ulib.c
++ cc user/badsegment.c
++ cc user/libs/umain.c
++ cc user/cowtest.c
++ cc user/exit.c
++ cc user/divzero.c
++ cc user/exectest.c
++ cc user/fairbench.c
++ cc user/faultread.c
++ cc user/faultreadkernel.c
++ cc user/forktest.c
++ cc user/forktree.c
++ cc user/hello.c
++ cc user/matrix.c
++ cc user/pgdir.c
++ cc user/priority.c
++ cc user/schedbench.c
++ cc user/schedcheck.c
++ cc user/sleeptest.c
++ cc user/softint.c
++ cc user/spin.c
++ cc user/testbss.c
++ cc user/waitkill.c
++ cc user/yield.c
+user/testbss.c: In function 'main':
++ cc user/yieldbench.c
+user/testbss.c:29:13: warning: array subscript 1049600 is above array bounds of 'uint32_t[1048576]' {aka 'unsigned int[1048576]'} [-Warray-bounds=]
+   29 |     bigarray[ARRAYSIZE + 1024] = 0;
+      |     ~~~~~~~~^~~~~~~~~~~~~~~~~~
+user/testbss.c:6:10: note: while referencing 'bigarray'
+    6 | uint32_t bigarray[ARRAYSIZE];
+      |          ^~~~~~~~
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=priority build-schedcheck
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=priority build-sleeptest
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=priority build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=priority build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=priority build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=mlfq build-hello
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/init/entry.S
++ cc kern/init/init.c
++ cc kern/libs/readline.c
++ cc kern/libs/stdio.c
++ cc kern/debug/kdebug.c
++ cc kern/debug/kmonitor.c
++ cc kern/debug/panic.c
++ cc kern/driver/clock.c
++ cc kern/driver/console.c
++ cc kern/driver/dtb.c
++ cc kern/driver/intr.c
++ cc kern/driver/picirq.c
++ cc kern/trap/trap.c
++ cc kern/trap/trapentry.S
++ cc kern/mm/best_fit_pmm.c
++ cc kern/mm/default_pmm.c
++ cc kern/mm/kmalloc.c
++ cc kern/mm/pmm.c
++ cc kern/mm/vmm.c
++ cc kern/process/entry.S
++ cc kern/process/proc.c
++ cc kern/process/switch.S
++ cc kern/schedule/default_sched.c
++ cc kern/schedule/default_sched_stride.c
++ cc kern/schedule/sched.c
++ cc kern/schedule/sched_basic.c
++ cc kern/schedule/sched_cfs.c
++ cc kern/syscall/syscall.c
++ cc libs/hash.c
++ cc libs/printfmt.c
++ cc libs/rand.c
++ cc libs/rbtree.c
++ cc libs/string.c
++ cc user/badarg.c
++ cc user/libs/initcode.S
++ cc user/libs/panic.c
++ cc user/libs/stdio.c
++ cc user/libs/syscall.c
++ cc user/libs/ulib.c
++ cc user/libs/umain.c
++ cc user/badsegment.c
++ cc user/cowtest.c
++ cc user/divzero.c
++ cc user/exectest.c
++ cc user/exit.c
++ cc user/fairbench.c
++ cc user/faultread.c
++ cc user/faultreadkernel.c
++ cc user/forktest.c
++ cc user/forktree.c
++ cc user/hello.c
++ cc user/matrix.c
++ cc user/pgdir.c
++ cc user/priority.c
++ cc user/schedbench.c
++ cc user/schedcheck.c
++ cc user/sleeptest.c
++ cc user/softint.c
++ cc user/spin.c
++ cc user/testbss.c
++ cc user/waitkill.c
++ cc user/yield.c
+user/testbss.c: In function 'main':
+user/testbss.c:29:13: warning: array subscript 1049600 is above array bounds of 'uint32_t[1048576]' {aka 'unsigned int[1048576]'} [-Warray-bounds=]
+   29 |     bigarray[ARRAYSIZE + 1024] = 0;
+      |     ~~~~~~~~^~~~~~~~~~~~~~~~~~
+user/testbss.c:6:10: note: while referencing 'bigarray'
+    6 | uint32_t bigarray[ARRAYSIZE];
+      |          ^~~~~~~~
++ cc user/yieldbench.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=mlfq build-schedcheck
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=mlfq build-sleeptest
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=mlfq build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=mlfq build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=mlfq build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=cfs build-hello
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/init/entry.S
++ cc kern/libs/readline.c
++ cc kern/init/init.c
++ cc kern/libs/stdio.c
++ cc kern/debug/kdebug.c
++ cc kern/debug/kmonitor.c
++ cc kern/debug/panic.c
++ cc kern/driver/clock.c
++ cc kern/driver/console.c
++ cc kern/driver/dtb.c
++ cc kern/driver/intr.c
++ cc kern/driver/picirq.c
++ cc kern/trap/trap.c
++ cc kern/trap/trapentry.S
++ cc kern/mm/best_fit_pmm.c
++ cc kern/mm/default_pmm.c
++ cc kern/mm/kmalloc.c
++ cc kern/mm/pmm.c
++ cc kern/mm/vmm.c
++ cc kern/process/entry.S
++ cc kern/process/proc.c
++ cc kern/process/switch.S
++ cc kern/schedule/default_sched.c
++ cc kern/schedule/default_sched_stride.c
++ cc kern/schedule/sched.c
++ cc kern/schedule/sched_basic.c
++ cc kern/schedule/sched_cfs.c
++ cc kern/syscall/syscall.c
++ cc libs/hash.c
++ cc libs/printfmt.c
++ cc libs/rand.c
++ cc libs/rbtree.c
++ cc libs/string.c
++ cc user/badarg.c
++ cc user/libs/initcode.S
++ cc user/libs/panic.c
++ cc user/libs/stdio.c
++ cc user/libs/syscall.c
++ cc user/libs/ulib.c
++ cc user/libs/umain.c
++ cc user/badsegment.c
++ cc user/divzero.c
++ cc user/cowtest.c
++ cc user/exectest.c
++ cc user/exit.c
++ cc user/fairbench.c
++ cc user/faultread.c
++ cc user/faultreadkernel.c
++ cc user/forktest.c
++ cc user/forktree.c
++ cc user/hello.c
++ cc user/matrix.c
++ cc user/pgdir.c
++ cc user/priority.c
++ cc user/schedbench.c
++ cc user/schedcheck.c
++ cc user/sleeptest.c
++ cc user/softint.c
++ cc user/spin.c
++ cc user/testbss.c
++ cc user/waitkill.c
++ cc user/yield.c
++ cc user/yieldbench.c
+user/testbss.c: In function 'main':
+user/testbss.c:29:13: warning: array subscript 1049600 is above array bounds of 'uint32_t[1048576]' {aka 'unsigned int[1048576]'} [-Warray-bounds=]
+   29 |     bigarray[ARRAYSIZE + 1024] = 0;
+      |     ~~~~~~~~^~~~~~~~~~~~~~~~~~
+user/testbss.c:6:10: note: while referencing 'bigarray'
+    6 | uint32_t bigarray[ARRAYSIZE];
+      |          ^~~~~~~~
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=cfs build-schedcheck
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=cfs build-sleeptest
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=cfs build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=cfs build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=cfs build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=rr build-fairbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/libs/readline.c
++ cc kern/init/entry.S
++ cc kern/init/init.c
++ cc kern/libs/stdio.c
++ cc kern/debug/kdebug.c
++ cc kern/debug/kmonitor.c
++ cc kern/debug/panic.c
++ cc kern/driver/clock.c
++ cc kern/driver/console.c
++ cc kern/driver/dtb.c
++ cc kern/driver/intr.c
++ cc kern/driver/picirq.c
++ cc kern/trap/trap.c
++ cc kern/trap/trapentry.S
++ cc kern/mm/best_fit_pmm.c
++ cc kern/mm/default_pmm.c
++ cc kern/mm/kmalloc.c
++ cc kern/mm/pmm.c
++ cc kern/mm/vmm.c
++ cc kern/process/entry.S
++ cc kern/process/proc.c
++ cc kern/process/switch.S
++ cc kern/schedule/default_sched.c
++ cc kern/schedule/default_sched_stride.c
++ cc kern/schedule/sched.c
++ cc kern/schedule/sched_cfs.c
++ cc kern/schedule/sched_basic.c
++ cc kern/syscall/syscall.c
++ cc libs/hash.c
++ cc libs/printfmt.c
++ cc libs/rand.c
++ cc libs/rbtree.c
++ cc libs/string.c
++ cc user/badarg.c
++ cc user/libs/initcode.S
++ cc user/libs/panic.c
++ cc user/libs/stdio.c
++ cc user/libs/syscall.c
++ cc user/libs/ulib.c
++ cc user/libs/umain.c
++ cc user/badsegment.c
++ cc user/cowtest.c
++ cc user/divzero.c
++ cc user/exectest.c
++ cc user/exit.c
++ cc user/fairbench.c
++ cc user/faultread.c
++ cc user/faultreadkernel.c
++ cc user/forktest.c
++ cc user/forktree.c
++ cc user/hello.c
++ cc user/matrix.c
++ cc user/pgdir.c
++ cc user/priority.c
++ cc user/schedbench.c
++ cc user/schedcheck.c
++ cc user/sleeptest.c
++ cc user/softint.c
++ cc user/spin.c
++ cc user/testbss.c
++ cc user/waitkill.c
++ cc user/yield.c
++ cc user/yieldbench.c
+user/testbss.c: In function 'main':
+user/testbss.c:29:13: warning: array subscript 1049600 is above array bounds of 'uint32_t[1048576]' {aka 'unsigned int[1048576]'} [-Warray-bounds=]
+   29 |     bigarray[ARRAYSIZE + 1024] = 0;
+      |     ~~~~~~~~^~~~~~~~~~~~~~~~~~
+user/testbss.c:6:10: note: while referencing 'bigarray'
+    6 | uint32_t bigarray[ARRAYSIZE];
+      |          ^~~~~~~~
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=rr build-fairbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=rr build-fairbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=rr build-priority
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=rr build-priority
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=rr build-priority
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=rr build-yieldbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=rr build-yieldbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=rr build-yieldbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=rr build-cowtest
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=rr build-forktree
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-fairbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/init/entry.S
++ cc kern/init/init.c
++ cc kern/libs/readline.c
++ cc kern/libs/stdio.c
++ cc kern/debug/kdebug.c
++ cc kern/debug/kmonitor.c
++ cc kern/debug/panic.c
++ cc kern/driver/clock.c
++ cc kern/driver/console.c
++ cc kern/driver/dtb.c
++ cc kern/driver/intr.c
++ cc kern/driver/picirq.c
++ cc kern/trap/trap.c
++ cc kern/trap/trapentry.S
++ cc kern/mm/best_fit_pmm.c
++ cc kern/mm/default_pmm.c
++ cc kern/mm/kmalloc.c
++ cc kern/mm/pmm.c
++ cc kern/mm/vmm.c
++ cc kern/process/entry.S
++ cc kern/process/proc.c
++ cc kern/process/switch.S
++ cc kern/schedule/default_sched.c
++ cc kern/schedule/default_sched_stride.c
++ cc kern/schedule/sched.c
++ cc kern/schedule/sched_basic.c
++ cc kern/schedule/sched_cfs.c
++ cc kern/syscall/syscall.c
++ cc libs/hash.c
++ cc libs/printfmt.c
++ cc libs/rand.c
++ cc libs/rbtree.c
++ cc libs/string.c
++ cc user/badarg.c
++ cc user/libs/initcode.S
++ cc user/libs/panic.c
++ cc user/libs/stdio.c
++ cc user/libs/syscall.c
++ cc user/libs/umain.c
++ cc user/libs/ulib.c
++ cc user/badsegment.c
++ cc user/cowtest.c
++ cc user/divzero.c
++ cc user/exectest.c
++ cc user/exit.c
++ cc user/fairbench.c
++ cc user/faultread.c
++ cc user/faultreadkernel.c
++ cc user/forktest.c
++ cc user/forktree.c
++ cc user/hello.c
++ cc user/matrix.c
++ cc user/pgdir.c
++ cc user/priority.c
++ cc user/schedbench.c
++ cc user/schedcheck.c
++ cc user/sleeptest.c
++ cc user/softint.c
++ cc user/spin.c
++ cc user/testbss.c
++ cc user/waitkill.c
++ cc user/yield.c
+user/testbss.c: In function 'main':
+user/testbss.c:29:13: warning: array subscript 1049600 is above array bounds of 'uint32_t[1048576]' {aka 'unsigned int[1048576]'} [-Warray-bounds=]
+   29 |     bigarray[ARRAYSIZE + 1024] = 0;
+      |     ~~~~~~~~^~~~~~~~~~~~~~~~~~
+user/testbss.c:6:10: note: while referencing 'bigarray'
+    6 | uint32_t bigarray[ARRAYSIZE];
+      |          ^~~~~~~~
++ cc user/yieldbench.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-fairbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-fairbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-priority
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-priority
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-priority
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-yieldbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-yieldbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-yieldbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-cowtest
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-forktree
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=cfs build-fairbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/init/entry.S
++ cc kern/init/init.c
++ cc kern/libs/readline.c
++ cc kern/libs/stdio.c
++ cc kern/debug/kdebug.c
++ cc kern/debug/kmonitor.c
++ cc kern/debug/panic.c
++ cc kern/driver/clock.c
++ cc kern/driver/console.c
++ cc kern/driver/dtb.c
++ cc kern/driver/intr.c
++ cc kern/driver/picirq.c
++ cc kern/trap/trap.c
++ cc kern/trap/trapentry.S
++ cc kern/mm/best_fit_pmm.c
++ cc kern/mm/default_pmm.c
++ cc kern/mm/kmalloc.c
++ cc kern/mm/pmm.c
++ cc kern/mm/vmm.c
++ cc kern/process/entry.S
++ cc kern/process/proc.c
++ cc kern/process/switch.S
++ cc kern/schedule/default_sched.c
++ cc kern/schedule/default_sched_stride.c
++ cc kern/schedule/sched.c
++ cc kern/schedule/sched_basic.c
++ cc kern/schedule/sched_cfs.c
++ cc kern/syscall/syscall.c
++ cc libs/hash.c
++ cc libs/printfmt.c
++ cc libs/rand.c
++ cc libs/rbtree.c
++ cc libs/string.c
++ cc user/badarg.c
++ cc user/libs/initcode.S
++ cc user/libs/panic.c
++ cc user/libs/stdio.c
++ cc user/libs/syscall.c
++ cc user/libs/ulib.c
++ cc user/libs/umain.c
++ cc user/badsegment.c
++ cc user/cowtest.c
++ cc user/divzero.c
++ cc user/exectest.c
++ cc user/exit.c
++ cc user/faultread.c
++ cc user/fairbench.c
++ cc user/faultreadkernel.c
++ cc user/forktest.c
++ cc user/forktree.c
++ cc user/hello.c
++ cc user/matrix.c
++ cc user/pgdir.c
++ cc user/priority.c
++ cc user/schedbench.c
++ cc user/schedcheck.c
++ cc user/sleeptest.c
++ cc user/softint.c
++ cc user/spin.c
++ cc user/testbss.c
++ cc user/waitkill.c
++ cc user/yield.c
++ cc user/yieldbench.c
+user/testbss.c: In function 'main':
+user/testbss.c:29:13: warning: array subscript 1049600 is above array bounds of 'uint32_t[1048576]' {aka 'unsigned int[1048576]'} [-Warray-bounds=]
+   29 |     bigarray[ARRAYSIZE + 1024] = 0;
+      |     ~~~~~~~~^~~~~~~~~~~~~~~~~~
+user/testbss.c:6:10: note: while referencing 'bigarray'
+    6 | uint32_t bigarray[ARRAYSIZE];
+      |          ^~~~~~~~
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=cfs build-fairbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=cfs build-fairbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=cfs build-priority
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=cfs build-priority
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=cfs build-priority
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=cfs build-yieldbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=cfs build-yieldbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=cfs build-yieldbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=cfs build-cowtest
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=cfs build-forktree
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel

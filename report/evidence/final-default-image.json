@@ -1,0 +1,9 @@
+{
+  "program": "priority",
+  "policy": "stride",
+  "exit_code": 0,
+  "images": {
+    "code/bin/kernel": "d7daca33956df4d9bb463ef9d2cc7f8d59c6f9a95f1f886798ff9574618ac2da",
+    "code/bin/ucore.img": "e45429f400209f44942333ce197834c92d551df75f69dc9e3b9d81dd2fa70bb3"
+  }
+}

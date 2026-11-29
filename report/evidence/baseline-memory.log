@@ -1,6 +1,0 @@
-kern/mm/pmm.c: In function 'pmm_init':
-kern/mm/pmm.c:144:5: error: implicit declaration of function 'page_init'; did you mean 'proc_init'? [-Werror=implicit-function-declaration]
-  144 |     page_init();
-      |     ^~~~~~~~~
-      |     proc_init
-cc1: some warnings being treated as errors

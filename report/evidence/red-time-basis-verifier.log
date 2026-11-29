@@ -1,0 +1,22 @@
+test_cpu_service_cannot_exceed_elapsed_after_first_run (test_verify_lab6.VerifierTests.test_cpu_service_cannot_exceed_elapsed_after_first_run) ... FAIL
+test_leaked_page_is_rejected (test_verify_lab6.VerifierTests.test_leaked_page_is_rejected) ... ok
+test_missing_worker_is_rejected (test_verify_lab6.VerifierTests.test_missing_worker_is_rejected) ... ok
+test_panic_is_rejected_even_with_success_marker (test_verify_lab6.VerifierTests.test_panic_is_rejected_even_with_success_marker) ... ok
+test_timeout_is_rejected (test_verify_lab6.VerifierTests.test_timeout_is_rejected) ... ok
+test_unfair_service_is_rejected (test_verify_lab6.VerifierTests.test_unfair_service_is_rejected) ... ok
+test_weighted_service_is_accepted (test_verify_lab6.VerifierTests.test_weighted_service_is_accepted) ... ok
+test_wrong_exit_is_rejected (test_verify_lab6.VerifierTests.test_wrong_exit_is_rejected) ... ok
+test_wrong_policy_is_rejected (test_verify_lab6.VerifierTests.test_wrong_policy_is_rejected) ... ok
+
+======================================================================
+FAIL: test_cpu_service_cannot_exceed_elapsed_after_first_run (test_verify_lab6.VerifierTests.test_cpu_service_cannot_exceed_elapsed_after_first_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\LiXiaojianPersonalFolders\��ѧ\ѧҵ\����\������\����ϵͳ\lab\lab6\code\tools\test_verify_lab6.py", line 23, in test_cpu_service_cannot_exceed_elapsed_after_first_run
+    self.assertFalse(validate_new('schedbench',text)['passed'])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+FAILED (failures=1)

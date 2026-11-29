@@ -1,0 +1,254 @@
+[
+  {
+    "program": "schedcheck",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {},
+    "iteration": 1,
+    "log": "initial-qemu-stride-schedcheck-r1.log"
+  },
+  {
+    "program": "sleeptest",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        3,
+        -9
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {},
+    "iteration": 1,
+    "log": "initial-qemu-stride-sleeptest-r1.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        31529010
+      ],
+      [
+        6,
+        21104760
+      ],
+      [
+        7,
+        94597250
+      ],
+      [
+        5,
+        63160400
+      ],
+      [
+        3,
+        315064320
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 0,
+          "turnaround_ms": 480,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 50,
+          "turnaround_ms": 70,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 80,
+          "turnaround_ms": 240,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 120,
+          "turnaround_ms": 130,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 130,
+          "turnaround_ms": 220,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 76.0,
+      "mean_turnaround_ms": 228.0,
+      "mean_waiting_ms": 128.0
+    },
+    "iteration": 1,
+    "log": "initial-qemu-stride-schedbench-r1.log"
+  },
+  {
+    "program": "fairbench",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        257
+      ],
+      [
+        7,
+        660
+      ],
+      [
+        5,
+        411
+      ],
+      [
+        6,
+        562
+      ],
+      [
+        3,
+        156
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        156,
+        257,
+        411,
+        562,
+        660
+      ],
+      "unit": "cpu_ms",
+      "observed_shares": [
+        0.07624633431085044,
+        0.12561094819159335,
+        0.20087976539589442,
+        0.27468230694037143,
+        0.3225806451612903
+      ],
+      "ideal_shares": [
+        0.06666666666666667,
+        0.13333333333333333,
+        0.2,
+        0.26666666666666666,
+        0.3333333333333333
+      ],
+      "max_share_error": 0.010752688172043001
+    },
+    "iteration": 1,
+    "log": "initial-qemu-stride-fairbench-r1.log"
+  },
+  {
+    "program": "priority",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        7,
+        1588000
+      ],
+      [
+        6,
+        1312000
+      ],
+      [
+        5,
+        1040000
+      ],
+      [
+        4,
+        776000
+      ],
+      [
+        3,
+        512000
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        512000,
+        776000,
+        1040000,
+        1312000,
+        1588000
+      ],
+      "unit": "iterations",
+      "observed_shares": [
+        0.09793420045906656,
+        0.14843152257077277,
+        0.19892884468247896,
+        0.25095638867635806,
+        0.30374904361132365
+      ],
+      "ideal_shares": [
+        0.06666666666666667,
+        0.13333333333333333,
+        0.2,
+        0.26666666666666666,
+        0.3333333333333333
+      ],
+      "max_share_error": 0.031267533792399896
+    },
+    "iteration": 1,
+    "log": "initial-qemu-stride-priority-r1.log"
+  }
+]

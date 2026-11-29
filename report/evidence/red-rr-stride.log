@@ -1,0 +1,31 @@
+/usr/bin/ld: /tmp/ccMZugBB.o: warning: relocation against `stride_sched_class' in read-only section `.text'
+/usr/bin/ld: /tmp/ccCEAqht.o: in function `test_lab6_rr_scheduler':
+/mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_lab6.c:19:(.text+0x22): undefined reference to `default_sched_class'
+/usr/bin/ld: /mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_lab6.c:21:(.text+0x46): undefined reference to `default_sched_class'
+/usr/bin/ld: /mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_lab6.c:22:(.text+0x54): undefined reference to `default_sched_class'
+/usr/bin/ld: /mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_lab6.c:23:(.text+0x62): undefined reference to `default_sched_class'
+/usr/bin/ld: /mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_lab6.c:24:(.text+0x70): undefined reference to `default_sched_class'
+/usr/bin/ld: /tmp/ccCEAqht.o:/mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_lab6.c:25: more undefined references to `default_sched_class' follow
+/usr/bin/ld: /tmp/ccCEAqht.o: in function `test_lab6_stride_scheduler':
+/mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_lab6.c:65:(.text+0x40e): undefined reference to `stride_sched_class'
+/usr/bin/ld: /mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_lab6.c:67:(.text+0x432): undefined reference to `stride_sched_class'
+/usr/bin/ld: /mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_lab6.c:68:(.text+0x440): undefined reference to `stride_sched_class'
+/usr/bin/ld: /mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_lab6.c:69:(.text+0x44e): undefined reference to `stride_sched_class'
+/usr/bin/ld: /mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_lab6.c:70:(.text+0x45c): undefined reference to `stride_sched_class'
+/usr/bin/ld: /tmp/ccCEAqht.o:/mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_lab6.c:71: more undefined references to `stride_sched_class' follow
+/usr/bin/ld: /tmp/ccMZugBB.o: in function `rr_boundaries':
+/mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_rr_stride.c:22:(.text+0xb9): undefined reference to `default_sched_class'
+/usr/bin/ld: /mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_rr_stride.c:23:(.text+0xc2): undefined reference to `default_sched_class'
+/usr/bin/ld: /mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_rr_stride.c:25:(.text+0x107): undefined reference to `default_sched_class'
+/usr/bin/ld: /mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_rr_stride.c:28:(.text+0x155): undefined reference to `default_sched_class'
+/usr/bin/ld: /mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_rr_stride.c:30:(.text+0x180): undefined reference to `default_sched_class'
+/usr/bin/ld: /tmp/ccMZugBB.o:/mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_rr_stride.c:31: more undefined references to `default_sched_class' follow
+/usr/bin/ld: /tmp/ccMZugBB.o: in function `stride_wrap':
+/mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_rr_stride.c:60:(.text+0x254): undefined reference to `stride_sched_class'
+/usr/bin/ld: /mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_rr_stride.c:62:(.text+0x27b): undefined reference to `stride_sched_class'
+/usr/bin/ld: /mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_rr_stride.c:62:(.text+0x28b): undefined reference to `stride_sched_class'
+/usr/bin/ld: /mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_rr_stride.c:63:(.text+0x294): undefined reference to `stride_sched_class'
+/usr/bin/ld: /mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_rr_stride.c:64:(.text+0x2b0): undefined reference to `stride_sched_class'
+/usr/bin/ld: /tmp/ccMZugBB.o:/mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/test_rr_stride.c:65: more undefined references to `stride_sched_class' follow
+/usr/bin/ld: warning: creating DT_TEXTREL in a PIE
+collect2: error: ld returned 1 exit status

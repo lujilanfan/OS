@@ -1,0 +1,7271 @@
+[
+  {
+    "program": "hello",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "exit_status_observed": true,
+    "checks": [
+      {
+        "name": "supported_program",
+        "passed": true,
+        "expected": [
+          "badarg",
+          "badsegment",
+          "cowtest",
+          "divzero",
+          "exectest",
+          "exit",
+          "faultread",
+          "faultreadkernel",
+          "forktest",
+          "forktree",
+          "hello",
+          "pgdir",
+          "softint",
+          "spin",
+          "testbss",
+          "waitkill",
+          "yield"
+        ],
+        "observed": "hello"
+      },
+      {
+        "name": "qemu_exit_code",
+        "passed": true,
+        "expected": 0,
+        "observed": 0
+      },
+      {
+        "name": "no_timeout",
+        "passed": true,
+        "expected": false,
+        "observed": false
+      },
+      {
+        "name": "no_kernel_or_user_panic",
+        "passed": true
+      },
+      {
+        "name": "per_process_user_output_observed",
+        "passed": true
+      },
+      {
+        "name": "required_output: kernel_execve: pid = 2, name = \"hello\".",
+        "passed": true
+      },
+      {
+        "name": "required_output: all user-mode processes have quit.",
+        "passed": true
+      },
+      {
+        "name": "required_output: init check memory pass.",
+        "passed": true
+      },
+      {
+        "name": "free_page_count_restored",
+        "passed": true,
+        "expected": "one equal before/after pair",
+        "observed": [
+          [
+            "31468",
+            "31468"
+          ]
+        ]
+      },
+      {
+        "name": "program_output: Hello world!!.",
+        "passed": true
+      },
+      {
+        "name": "program_output: I am process 2.",
+        "passed": true
+      },
+      {
+        "name": "program_output: hello pass.",
+        "passed": true
+      },
+      {
+        "name": "no_unexpected_user_fault",
+        "passed": true,
+        "expected": [],
+        "observed": []
+      },
+      {
+        "name": "main_process_exit_status",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "all_process_exit_statuses",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "each_process_exited_once",
+        "passed": true,
+        "expected": "unique PID for each exit observation",
+        "observed": [
+          {
+            "pid": 2,
+            "code": 0
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "observed_exits": [
+      {
+        "pid": 2,
+        "code": 0
+      }
+    ],
+    "observed_faults": [],
+    "user_output_observed": true,
+    "observed_user_lines": [
+      {
+        "pid": 2,
+        "text": "Hello world!!."
+      },
+      {
+        "pid": 2,
+        "text": "I am process 2."
+      },
+      {
+        "pid": 2,
+        "text": "hello pass."
+      }
+    ],
+    "policy": "rr",
+    "iteration": 1,
+    "log": "final-matrix-gcc13-rr-hello-r1.log"
+  },
+  {
+    "program": "schedcheck",
+    "policy": "rr",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {},
+    "iteration": 1,
+    "log": "final-matrix-gcc13-rr-schedcheck-r1.log"
+  },
+  {
+    "program": "sleeptest",
+    "policy": "rr",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        3,
+        -9
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {},
+    "iteration": 1,
+    "log": "final-matrix-gcc13-rr-sleeptest-r1.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "rr",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        6,
+        21050426
+      ],
+      [
+        4,
+        31662250
+      ],
+      [
+        5,
+        63125508
+      ],
+      [
+        7,
+        94684238
+      ],
+      [
+        3,
+        315087991
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 119,
+          "turnaround_ms": 503,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 170,
+          "turnaround_ms": 200,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 4,
+          "turnaround_ms": 206,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 58,
+          "turnaround_ms": 77,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 78,
+          "turnaround_ms": 305,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 85.8,
+      "mean_turnaround_ms": 258.2,
+      "mean_waiting_ms": 158.2
+    },
+    "iteration": 1,
+    "log": "final-matrix-gcc13-rr-schedbench-r1.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "rr",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        31548475
+      ],
+      [
+        6,
+        21125250
+      ],
+      [
+        5,
+        63182938
+      ],
+      [
+        7,
+        94741654
+      ],
+      [
+        3,
+        315093001
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 9,
+          "turnaround_ms": 508,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 59,
+          "turnaround_ms": 89,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 90,
+          "turnaround_ms": 262,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 130,
+          "turnaround_ms": 150,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 150,
+          "turnaround_ms": 361,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 87.6,
+      "mean_turnaround_ms": 274.0,
+      "mean_waiting_ms": 174.0
+    },
+    "iteration": 2,
+    "log": "final-matrix-gcc13-rr-schedbench-r2.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "rr",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        31544375
+      ],
+      [
+        6,
+        21121151
+      ],
+      [
+        5,
+        63180886
+      ],
+      [
+        7,
+        94739602
+      ],
+      [
+        3,
+        315087876
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 4,
+          "turnaround_ms": 503,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 55,
+          "turnaround_ms": 85,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 86,
+          "turnaround_ms": 260,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 127,
+          "turnaround_ms": 146,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 146,
+          "turnaround_ms": 359,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 83.6,
+      "mean_turnaround_ms": 270.6,
+      "mean_waiting_ms": 170.6
+    },
+    "iteration": 3,
+    "log": "final-matrix-gcc13-rr-schedbench-r3.log"
+  },
+  {
+    "program": "hello",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "exit_status_observed": true,
+    "checks": [
+      {
+        "name": "supported_program",
+        "passed": true,
+        "expected": [
+          "badarg",
+          "badsegment",
+          "cowtest",
+          "divzero",
+          "exectest",
+          "exit",
+          "faultread",
+          "faultreadkernel",
+          "forktest",
+          "forktree",
+          "hello",
+          "pgdir",
+          "softint",
+          "spin",
+          "testbss",
+          "waitkill",
+          "yield"
+        ],
+        "observed": "hello"
+      },
+      {
+        "name": "qemu_exit_code",
+        "passed": true,
+        "expected": 0,
+        "observed": 0
+      },
+      {
+        "name": "no_timeout",
+        "passed": true,
+        "expected": false,
+        "observed": false
+      },
+      {
+        "name": "no_kernel_or_user_panic",
+        "passed": true
+      },
+      {
+        "name": "per_process_user_output_observed",
+        "passed": true
+      },
+      {
+        "name": "required_output: kernel_execve: pid = 2, name = \"hello\".",
+        "passed": true
+      },
+      {
+        "name": "required_output: all user-mode processes have quit.",
+        "passed": true
+      },
+      {
+        "name": "required_output: init check memory pass.",
+        "passed": true
+      },
+      {
+        "name": "free_page_count_restored",
+        "passed": true,
+        "expected": "one equal before/after pair",
+        "observed": [
+          [
+            "31468",
+            "31468"
+          ]
+        ]
+      },
+      {
+        "name": "program_output: Hello world!!.",
+        "passed": true
+      },
+      {
+        "name": "program_output: I am process 2.",
+        "passed": true
+      },
+      {
+        "name": "program_output: hello pass.",
+        "passed": true
+      },
+      {
+        "name": "no_unexpected_user_fault",
+        "passed": true,
+        "expected": [],
+        "observed": []
+      },
+      {
+        "name": "main_process_exit_status",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "all_process_exit_statuses",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "each_process_exited_once",
+        "passed": true,
+        "expected": "unique PID for each exit observation",
+        "observed": [
+          {
+            "pid": 2,
+            "code": 0
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "observed_exits": [
+      {
+        "pid": 2,
+        "code": 0
+      }
+    ],
+    "observed_faults": [],
+    "user_output_observed": true,
+    "observed_user_lines": [
+      {
+        "pid": 2,
+        "text": "Hello world!!."
+      },
+      {
+        "pid": 2,
+        "text": "I am process 2."
+      },
+      {
+        "pid": 2,
+        "text": "hello pass."
+      }
+    ],
+    "policy": "stride",
+    "iteration": 1,
+    "log": "final-matrix-gcc13-stride-hello-r1.log"
+  },
+  {
+    "program": "schedcheck",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {},
+    "iteration": 1,
+    "log": "final-matrix-gcc13-stride-schedcheck-r1.log"
+  },
+  {
+    "program": "sleeptest",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        3,
+        -9
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {},
+    "iteration": 1,
+    "log": "final-matrix-gcc13-stride-sleeptest-r1.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        31540275
+      ],
+      [
+        6,
+        21117050
+      ],
+      [
+        7,
+        94609550
+      ],
+      [
+        5,
+        63171666
+      ],
+      [
+        3,
+        315084801
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 1,
+          "turnaround_ms": 500,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 51,
+          "turnaround_ms": 81,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 82,
+          "turnaround_ms": 251,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 122,
+          "turnaround_ms": 142,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 142,
+          "turnaround_ms": 232,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 79.6,
+      "mean_turnaround_ms": 241.2,
+      "mean_waiting_ms": 141.2
+    },
+    "iteration": 1,
+    "log": "final-matrix-gcc13-stride-schedbench-r1.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        31543350
+      ],
+      [
+        6,
+        21120125
+      ],
+      [
+        7,
+        94612625
+      ],
+      [
+        5,
+        63173716
+      ],
+      [
+        3,
+        315087875
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 3,
+          "turnaround_ms": 503,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 54,
+          "turnaround_ms": 84,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 84,
+          "turnaround_ms": 253,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 125,
+          "turnaround_ms": 145,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 145,
+          "turnaround_ms": 235,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 82.2,
+      "mean_turnaround_ms": 244.0,
+      "mean_waiting_ms": 144.0
+    },
+    "iteration": 2,
+    "log": "final-matrix-gcc13-stride-schedbench-r2.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        31543350
+      ],
+      [
+        6,
+        21121150
+      ],
+      [
+        7,
+        94612626
+      ],
+      [
+        5,
+        63174741
+      ],
+      [
+        3,
+        315087875
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 3,
+          "turnaround_ms": 503,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 54,
+          "turnaround_ms": 84,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 85,
+          "turnaround_ms": 254,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 126,
+          "turnaround_ms": 146,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 146,
+          "turnaround_ms": 235,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 82.8,
+      "mean_turnaround_ms": 244.4,
+      "mean_waiting_ms": 144.4
+    },
+    "iteration": 3,
+    "log": "final-matrix-gcc13-stride-schedbench-r3.log"
+  },
+  {
+    "program": "hello",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "exit_status_observed": true,
+    "checks": [
+      {
+        "name": "supported_program",
+        "passed": true,
+        "expected": [
+          "badarg",
+          "badsegment",
+          "cowtest",
+          "divzero",
+          "exectest",
+          "exit",
+          "faultread",
+          "faultreadkernel",
+          "forktest",
+          "forktree",
+          "hello",
+          "pgdir",
+          "softint",
+          "spin",
+          "testbss",
+          "waitkill",
+          "yield"
+        ],
+        "observed": "hello"
+      },
+      {
+        "name": "qemu_exit_code",
+        "passed": true,
+        "expected": 0,
+        "observed": 0
+      },
+      {
+        "name": "no_timeout",
+        "passed": true,
+        "expected": false,
+        "observed": false
+      },
+      {
+        "name": "no_kernel_or_user_panic",
+        "passed": true
+      },
+      {
+        "name": "per_process_user_output_observed",
+        "passed": true
+      },
+      {
+        "name": "required_output: kernel_execve: pid = 2, name = \"hello\".",
+        "passed": true
+      },
+      {
+        "name": "required_output: all user-mode processes have quit.",
+        "passed": true
+      },
+      {
+        "name": "required_output: init check memory pass.",
+        "passed": true
+      },
+      {
+        "name": "free_page_count_restored",
+        "passed": true,
+        "expected": "one equal before/after pair",
+        "observed": [
+          [
+            "31468",
+            "31468"
+          ]
+        ]
+      },
+      {
+        "name": "program_output: Hello world!!.",
+        "passed": true
+      },
+      {
+        "name": "program_output: I am process 2.",
+        "passed": true
+      },
+      {
+        "name": "program_output: hello pass.",
+        "passed": true
+      },
+      {
+        "name": "no_unexpected_user_fault",
+        "passed": true,
+        "expected": [],
+        "observed": []
+      },
+      {
+        "name": "main_process_exit_status",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "all_process_exit_statuses",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "each_process_exited_once",
+        "passed": true,
+        "expected": "unique PID for each exit observation",
+        "observed": [
+          {
+            "pid": 2,
+            "code": 0
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "observed_exits": [
+      {
+        "pid": 2,
+        "code": 0
+      }
+    ],
+    "observed_faults": [],
+    "user_output_observed": true,
+    "observed_user_lines": [
+      {
+        "pid": 2,
+        "text": "Hello world!!."
+      },
+      {
+        "pid": 2,
+        "text": "I am process 2."
+      },
+      {
+        "pid": 2,
+        "text": "hello pass."
+      }
+    ],
+    "policy": "fifo",
+    "iteration": 1,
+    "log": "final-matrix-gcc13-fifo-hello-r1.log"
+  },
+  {
+    "program": "schedcheck",
+    "policy": "fifo",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {},
+    "iteration": 1,
+    "log": "final-matrix-gcc13-fifo-schedcheck-r1.log"
+  },
+  {
+    "program": "sleeptest",
+    "policy": "fifo",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        3,
+        -9
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {},
+    "iteration": 1,
+    "log": "final-matrix-gcc13-fifo-sleeptest-r1.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "fifo",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        3,
+        314885126
+      ],
+      [
+        4,
+        31801650
+      ],
+      [
+        5,
+        63320400
+      ],
+      [
+        6,
+        21397900
+      ],
+      [
+        7,
+        94889376
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 6,
+          "turnaround_ms": 305,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 306,
+          "turnaround_ms": 336,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 336,
+          "turnaround_ms": 396,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 396,
+          "turnaround_ms": 416,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 416,
+          "turnaround_ms": 505,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 292.0,
+      "mean_turnaround_ms": 391.6,
+      "mean_waiting_ms": 291.6
+    },
+    "iteration": 1,
+    "log": "final-matrix-gcc13-fifo-schedbench-r1.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "fifo",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        3,
+        314886150
+      ],
+      [
+        4,
+        31802675
+      ],
+      [
+        5,
+        63320401
+      ],
+      [
+        6,
+        21397901
+      ],
+      [
+        7,
+        94890400
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 6,
+          "turnaround_ms": 306,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 307,
+          "turnaround_ms": 337,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 337,
+          "turnaround_ms": 396,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 397,
+          "turnaround_ms": 416,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 416,
+          "turnaround_ms": 506,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 292.6,
+      "mean_turnaround_ms": 392.2,
+      "mean_waiting_ms": 292.2
+    },
+    "iteration": 2,
+    "log": "final-matrix-gcc13-fifo-schedbench-r2.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "fifo",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        3,
+        314883075
+      ],
+      [
+        4,
+        31798575
+      ],
+      [
+        5,
+        63317326
+      ],
+      [
+        6,
+        21394825
+      ],
+      [
+        7,
+        94887325
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 3,
+          "turnaround_ms": 303,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 303,
+          "turnaround_ms": 333,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 334,
+          "turnaround_ms": 393,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 393,
+          "turnaround_ms": 413,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 413,
+          "turnaround_ms": 503,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 289.2,
+      "mean_turnaround_ms": 389.0,
+      "mean_waiting_ms": 289.0
+    },
+    "iteration": 3,
+    "log": "final-matrix-gcc13-fifo-schedbench-r3.log"
+  },
+  {
+    "program": "hello",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "exit_status_observed": true,
+    "checks": [
+      {
+        "name": "supported_program",
+        "passed": true,
+        "expected": [
+          "badarg",
+          "badsegment",
+          "cowtest",
+          "divzero",
+          "exectest",
+          "exit",
+          "faultread",
+          "faultreadkernel",
+          "forktest",
+          "forktree",
+          "hello",
+          "pgdir",
+          "softint",
+          "spin",
+          "testbss",
+          "waitkill",
+          "yield"
+        ],
+        "observed": "hello"
+      },
+      {
+        "name": "qemu_exit_code",
+        "passed": true,
+        "expected": 0,
+        "observed": 0
+      },
+      {
+        "name": "no_timeout",
+        "passed": true,
+        "expected": false,
+        "observed": false
+      },
+      {
+        "name": "no_kernel_or_user_panic",
+        "passed": true
+      },
+      {
+        "name": "per_process_user_output_observed",
+        "passed": true
+      },
+      {
+        "name": "required_output: kernel_execve: pid = 2, name = \"hello\".",
+        "passed": true
+      },
+      {
+        "name": "required_output: all user-mode processes have quit.",
+        "passed": true
+      },
+      {
+        "name": "required_output: init check memory pass.",
+        "passed": true
+      },
+      {
+        "name": "free_page_count_restored",
+        "passed": true,
+        "expected": "one equal before/after pair",
+        "observed": [
+          [
+            "31468",
+            "31468"
+          ]
+        ]
+      },
+      {
+        "name": "program_output: Hello world!!.",
+        "passed": true
+      },
+      {
+        "name": "program_output: I am process 2.",
+        "passed": true
+      },
+      {
+        "name": "program_output: hello pass.",
+        "passed": true
+      },
+      {
+        "name": "no_unexpected_user_fault",
+        "passed": true,
+        "expected": [],
+        "observed": []
+      },
+      {
+        "name": "main_process_exit_status",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "all_process_exit_statuses",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "each_process_exited_once",
+        "passed": true,
+        "expected": "unique PID for each exit observation",
+        "observed": [
+          {
+            "pid": 2,
+            "code": 0
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "observed_exits": [
+      {
+        "pid": 2,
+        "code": 0
+      }
+    ],
+    "observed_faults": [],
+    "user_output_observed": true,
+    "observed_user_lines": [
+      {
+        "pid": 2,
+        "text": "Hello world!!."
+      },
+      {
+        "pid": 2,
+        "text": "I am process 2."
+      },
+      {
+        "pid": 2,
+        "text": "hello pass."
+      }
+    ],
+    "policy": "sjf",
+    "iteration": 1,
+    "log": "final-matrix-gcc13-sjf-hello-r1.log"
+  },
+  {
+    "program": "schedcheck",
+    "policy": "sjf",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {},
+    "iteration": 1,
+    "log": "final-matrix-gcc13-sjf-schedcheck-r1.log"
+  },
+  {
+    "program": "sleeptest",
+    "policy": "sjf",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        3,
+        -9
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {},
+    "iteration": 1,
+    "log": "final-matrix-gcc13-sjf-sleeptest-r1.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "sjf",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        6,
+        20998150
+      ],
+      [
+        4,
+        31514650
+      ],
+      [
+        5,
+        63033400
+      ],
+      [
+        7,
+        94582900
+      ],
+      [
+        3,
+        315091150
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 206,
+          "turnaround_ms": 506,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 26,
+          "turnaround_ms": 56,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 56,
+          "turnaround_ms": 116,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 6,
+          "turnaround_ms": 26,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 116,
+          "turnaround_ms": 206,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 82.0,
+      "mean_turnaround_ms": 182.0,
+      "mean_waiting_ms": 82.0
+    },
+    "iteration": 1,
+    "log": "final-matrix-gcc13-sjf-schedbench-r1.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "sjf",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        6,
+        20995076
+      ],
+      [
+        4,
+        31512600
+      ],
+      [
+        5,
+        63030326
+      ],
+      [
+        7,
+        94579826
+      ],
+      [
+        3,
+        315088075
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 203,
+          "turnaround_ms": 503,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 24,
+          "turnaround_ms": 54,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 54,
+          "turnaround_ms": 113,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 4,
+          "turnaround_ms": 23,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 114,
+          "turnaround_ms": 203,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 79.8,
+      "mean_turnaround_ms": 179.2,
+      "mean_waiting_ms": 79.2
+    },
+    "iteration": 2,
+    "log": "final-matrix-gcc13-sjf-schedbench-r2.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "sjf",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        6,
+        20993025
+      ],
+      [
+        4,
+        31509525
+      ],
+      [
+        5,
+        63028275
+      ],
+      [
+        7,
+        94576751
+      ],
+      [
+        3,
+        315085001
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 201,
+          "turnaround_ms": 500,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 21,
+          "turnaround_ms": 51,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 51,
+          "turnaround_ms": 111,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 1,
+          "turnaround_ms": 21,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 111,
+          "turnaround_ms": 200,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 77.0,
+      "mean_turnaround_ms": 176.6,
+      "mean_waiting_ms": 76.6
+    },
+    "iteration": 3,
+    "log": "final-matrix-gcc13-sjf-schedbench-r3.log"
+  },
+  {
+    "program": "hello",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "exit_status_observed": true,
+    "checks": [
+      {
+        "name": "supported_program",
+        "passed": true,
+        "expected": [
+          "badarg",
+          "badsegment",
+          "cowtest",
+          "divzero",
+          "exectest",
+          "exit",
+          "faultread",
+          "faultreadkernel",
+          "forktest",
+          "forktree",
+          "hello",
+          "pgdir",
+          "softint",
+          "spin",
+          "testbss",
+          "waitkill",
+          "yield"
+        ],
+        "observed": "hello"
+      },
+      {
+        "name": "qemu_exit_code",
+        "passed": true,
+        "expected": 0,
+        "observed": 0
+      },
+      {
+        "name": "no_timeout",
+        "passed": true,
+        "expected": false,
+        "observed": false
+      },
+      {
+        "name": "no_kernel_or_user_panic",
+        "passed": true
+      },
+      {
+        "name": "per_process_user_output_observed",
+        "passed": true
+      },
+      {
+        "name": "required_output: kernel_execve: pid = 2, name = \"hello\".",
+        "passed": true
+      },
+      {
+        "name": "required_output: all user-mode processes have quit.",
+        "passed": true
+      },
+      {
+        "name": "required_output: init check memory pass.",
+        "passed": true
+      },
+      {
+        "name": "free_page_count_restored",
+        "passed": true,
+        "expected": "one equal before/after pair",
+        "observed": [
+          [
+            "31468",
+            "31468"
+          ]
+        ]
+      },
+      {
+        "name": "program_output: Hello world!!.",
+        "passed": true
+      },
+      {
+        "name": "program_output: I am process 2.",
+        "passed": true
+      },
+      {
+        "name": "program_output: hello pass.",
+        "passed": true
+      },
+      {
+        "name": "no_unexpected_user_fault",
+        "passed": true,
+        "expected": [],
+        "observed": []
+      },
+      {
+        "name": "main_process_exit_status",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "all_process_exit_statuses",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "each_process_exited_once",
+        "passed": true,
+        "expected": "unique PID for each exit observation",
+        "observed": [
+          {
+            "pid": 2,
+            "code": 0
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "observed_exits": [
+      {
+        "pid": 2,
+        "code": 0
+      }
+    ],
+    "observed_faults": [],
+    "user_output_observed": true,
+    "observed_user_lines": [
+      {
+        "pid": 2,
+        "text": "Hello world!!."
+      },
+      {
+        "pid": 2,
+        "text": "I am process 2."
+      },
+      {
+        "pid": 2,
+        "text": "hello pass."
+      }
+    ],
+    "policy": "srtf",
+    "iteration": 1,
+    "log": "final-matrix-gcc13-srtf-hello-r1.log"
+  },
+  {
+    "program": "schedcheck",
+    "policy": "srtf",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {},
+    "iteration": 1,
+    "log": "final-matrix-gcc13-srtf-schedcheck-r1.log"
+  },
+  {
+    "program": "sleeptest",
+    "policy": "srtf",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        3,
+        -9
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {},
+    "iteration": 1,
+    "log": "final-matrix-gcc13-srtf-sleeptest-r1.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "srtf",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        6,
+        20995076
+      ],
+      [
+        4,
+        31512600
+      ],
+      [
+        5,
+        63030326
+      ],
+      [
+        7,
+        94579826
+      ],
+      [
+        3,
+        315087051
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 203,
+          "turnaround_ms": 502,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 24,
+          "turnaround_ms": 54,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 54,
+          "turnaround_ms": 113,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 4,
+          "turnaround_ms": 23,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 114,
+          "turnaround_ms": 203,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 79.8,
+      "mean_turnaround_ms": 179.0,
+      "mean_waiting_ms": 79.0
+    },
+    "iteration": 1,
+    "log": "final-matrix-gcc13-srtf-schedbench-r1.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "srtf",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        6,
+        20995076
+      ],
+      [
+        4,
+        31511576
+      ],
+      [
+        5,
+        63030326
+      ],
+      [
+        7,
+        94579826
+      ],
+      [
+        3,
+        315087051
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 203,
+          "turnaround_ms": 502,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 24,
+          "turnaround_ms": 53,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 54,
+          "turnaround_ms": 113,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 4,
+          "turnaround_ms": 23,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 114,
+          "turnaround_ms": 203,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 79.8,
+      "mean_turnaround_ms": 178.8,
+      "mean_waiting_ms": 78.8
+    },
+    "iteration": 2,
+    "log": "final-matrix-gcc13-srtf-schedbench-r2.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "srtf",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        6,
+        20995075
+      ],
+      [
+        4,
+        31512600
+      ],
+      [
+        5,
+        63031350
+      ],
+      [
+        7,
+        94580850
+      ],
+      [
+        3,
+        315088076
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 204,
+          "turnaround_ms": 503,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 24,
+          "turnaround_ms": 54,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 54,
+          "turnaround_ms": 114,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 3,
+          "turnaround_ms": 23,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 114,
+          "turnaround_ms": 204,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 79.8,
+      "mean_turnaround_ms": 179.6,
+      "mean_waiting_ms": 79.6
+    },
+    "iteration": 3,
+    "log": "final-matrix-gcc13-srtf-schedbench-r3.log"
+  },
+  {
+    "program": "hello",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "exit_status_observed": true,
+    "checks": [
+      {
+        "name": "supported_program",
+        "passed": true,
+        "expected": [
+          "badarg",
+          "badsegment",
+          "cowtest",
+          "divzero",
+          "exectest",
+          "exit",
+          "faultread",
+          "faultreadkernel",
+          "forktest",
+          "forktree",
+          "hello",
+          "pgdir",
+          "softint",
+          "spin",
+          "testbss",
+          "waitkill",
+          "yield"
+        ],
+        "observed": "hello"
+      },
+      {
+        "name": "qemu_exit_code",
+        "passed": true,
+        "expected": 0,
+        "observed": 0
+      },
+      {
+        "name": "no_timeout",
+        "passed": true,
+        "expected": false,
+        "observed": false
+      },
+      {
+        "name": "no_kernel_or_user_panic",
+        "passed": true
+      },
+      {
+        "name": "per_process_user_output_observed",
+        "passed": true
+      },
+      {
+        "name": "required_output: kernel_execve: pid = 2, name = \"hello\".",
+        "passed": true
+      },
+      {
+        "name": "required_output: all user-mode processes have quit.",
+        "passed": true
+      },
+      {
+        "name": "required_output: init check memory pass.",
+        "passed": true
+      },
+      {
+        "name": "free_page_count_restored",
+        "passed": true,
+        "expected": "one equal before/after pair",
+        "observed": [
+          [
+            "31468",
+            "31468"
+          ]
+        ]
+      },
+      {
+        "name": "program_output: Hello world!!.",
+        "passed": true
+      },
+      {
+        "name": "program_output: I am process 2.",
+        "passed": true
+      },
+      {
+        "name": "program_output: hello pass.",
+        "passed": true
+      },
+      {
+        "name": "no_unexpected_user_fault",
+        "passed": true,
+        "expected": [],
+        "observed": []
+      },
+      {
+        "name": "main_process_exit_status",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "all_process_exit_statuses",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "each_process_exited_once",
+        "passed": true,
+        "expected": "unique PID for each exit observation",
+        "observed": [
+          {
+            "pid": 2,
+            "code": 0
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "observed_exits": [
+      {
+        "pid": 2,
+        "code": 0
+      }
+    ],
+    "observed_faults": [],
+    "user_output_observed": true,
+    "observed_user_lines": [
+      {
+        "pid": 2,
+        "text": "Hello world!!."
+      },
+      {
+        "pid": 2,
+        "text": "I am process 2."
+      },
+      {
+        "pid": 2,
+        "text": "hello pass."
+      }
+    ],
+    "policy": "priority",
+    "iteration": 1,
+    "log": "final-matrix-gcc13-priority-hello-r1.log"
+  },
+  {
+    "program": "schedcheck",
+    "policy": "priority",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {},
+    "iteration": 1,
+    "log": "final-matrix-gcc13-priority-schedcheck-r1.log"
+  },
+  {
+    "program": "sleeptest",
+    "policy": "priority",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        3,
+        -9
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {},
+    "iteration": 1,
+    "log": "final-matrix-gcc13-priority-sleeptest-r1.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "priority",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        7,
+        94471176
+      ],
+      [
+        6,
+        21091426
+      ],
+      [
+        5,
+        63095925
+      ],
+      [
+        4,
+        31669425
+      ],
+      [
+        3,
+        315092175
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 207,
+          "turnaround_ms": 507,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 177,
+          "turnaround_ms": 207,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 117,
+          "turnaround_ms": 177,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 98,
+          "turnaround_ms": 117,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 8,
+          "turnaround_ms": 97,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 121.4,
+      "mean_turnaround_ms": 221.0,
+      "mean_waiting_ms": 121.0
+    },
+    "iteration": 1,
+    "log": "final-matrix-gcc13-priority-schedbench-r1.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "priority",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        7,
+        94467076
+      ],
+      [
+        6,
+        21088350
+      ],
+      [
+        5,
+        63091826
+      ],
+      [
+        4,
+        31665326
+      ],
+      [
+        3,
+        315088076
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 204,
+          "turnaround_ms": 503,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 174,
+          "turnaround_ms": 203,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 114,
+          "turnaround_ms": 173,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 94,
+          "turnaround_ms": 114,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 4,
+          "turnaround_ms": 93,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 118.0,
+      "mean_turnaround_ms": 217.2,
+      "mean_waiting_ms": 117.2
+    },
+    "iteration": 2,
+    "log": "final-matrix-gcc13-priority-schedbench-r2.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "priority",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        7,
+        94470150
+      ],
+      [
+        6,
+        21090401
+      ],
+      [
+        5,
+        63094900
+      ],
+      [
+        4,
+        31668400
+      ],
+      [
+        3,
+        315091150
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 206,
+          "turnaround_ms": 506,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 176,
+          "turnaround_ms": 206,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 116,
+          "turnaround_ms": 176,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 97,
+          "turnaround_ms": 116,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 6,
+          "turnaround_ms": 96,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 120.2,
+      "mean_turnaround_ms": 220.0,
+      "mean_waiting_ms": 120.0
+    },
+    "iteration": 3,
+    "log": "final-matrix-gcc13-priority-schedbench-r3.log"
+  },
+  {
+    "program": "hello",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "exit_status_observed": true,
+    "checks": [
+      {
+        "name": "supported_program",
+        "passed": true,
+        "expected": [
+          "badarg",
+          "badsegment",
+          "cowtest",
+          "divzero",
+          "exectest",
+          "exit",
+          "faultread",
+          "faultreadkernel",
+          "forktest",
+          "forktree",
+          "hello",
+          "pgdir",
+          "softint",
+          "spin",
+          "testbss",
+          "waitkill",
+          "yield"
+        ],
+        "observed": "hello"
+      },
+      {
+        "name": "qemu_exit_code",
+        "passed": true,
+        "expected": 0,
+        "observed": 0
+      },
+      {
+        "name": "no_timeout",
+        "passed": true,
+        "expected": false,
+        "observed": false
+      },
+      {
+        "name": "no_kernel_or_user_panic",
+        "passed": true
+      },
+      {
+        "name": "per_process_user_output_observed",
+        "passed": true
+      },
+      {
+        "name": "required_output: kernel_execve: pid = 2, name = \"hello\".",
+        "passed": true
+      },
+      {
+        "name": "required_output: all user-mode processes have quit.",
+        "passed": true
+      },
+      {
+        "name": "required_output: init check memory pass.",
+        "passed": true
+      },
+      {
+        "name": "free_page_count_restored",
+        "passed": true,
+        "expected": "one equal before/after pair",
+        "observed": [
+          [
+            "31468",
+            "31468"
+          ]
+        ]
+      },
+      {
+        "name": "program_output: Hello world!!.",
+        "passed": true
+      },
+      {
+        "name": "program_output: I am process 2.",
+        "passed": true
+      },
+      {
+        "name": "program_output: hello pass.",
+        "passed": true
+      },
+      {
+        "name": "no_unexpected_user_fault",
+        "passed": true,
+        "expected": [],
+        "observed": []
+      },
+      {
+        "name": "main_process_exit_status",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "all_process_exit_statuses",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "each_process_exited_once",
+        "passed": true,
+        "expected": "unique PID for each exit observation",
+        "observed": [
+          {
+            "pid": 2,
+            "code": 0
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "observed_exits": [
+      {
+        "pid": 2,
+        "code": 0
+      }
+    ],
+    "observed_faults": [],
+    "user_output_observed": true,
+    "observed_user_lines": [
+      {
+        "pid": 2,
+        "text": "Hello world!!."
+      },
+      {
+        "pid": 2,
+        "text": "I am process 2."
+      },
+      {
+        "pid": 2,
+        "text": "hello pass."
+      }
+    ],
+    "policy": "mlfq",
+    "iteration": 1,
+    "log": "final-matrix-gcc13-mlfq-hello-r1.log"
+  },
+  {
+    "program": "schedcheck",
+    "policy": "mlfq",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {},
+    "iteration": 1,
+    "log": "final-matrix-gcc13-mlfq-schedcheck-r1.log"
+  },
+  {
+    "program": "sleeptest",
+    "policy": "mlfq",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        3,
+        -9
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {},
+    "iteration": 1,
+    "log": "final-matrix-gcc13-mlfq-sleeptest-r1.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "mlfq",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        31562773
+      ],
+      [
+        6,
+        21097515
+      ],
+      [
+        5,
+        63191072
+      ],
+      [
+        7,
+        94728245
+      ],
+      [
+        3,
+        315095051
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 11,
+          "turnaround_ms": 510,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 21,
+          "turnaround_ms": 103,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 32,
+          "turnaround_ms": 270,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 43,
+          "turnaround_ms": 123,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 53,
+          "turnaround_ms": 348,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 32.0,
+      "mean_turnaround_ms": 270.8,
+      "mean_waiting_ms": 170.8
+    },
+    "iteration": 1,
+    "log": "final-matrix-gcc13-mlfq-schedbench-r1.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "mlfq",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        31560724
+      ],
+      [
+        6,
+        21095464
+      ],
+      [
+        5,
+        63194142
+      ],
+      [
+        7,
+        94732338
+      ],
+      [
+        3,
+        315094026
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 10,
+          "turnaround_ms": 509,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 20,
+          "turnaround_ms": 101,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 30,
+          "turnaround_ms": 273,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 40,
+          "turnaround_ms": 121,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 50,
+          "turnaround_ms": 352,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 30.0,
+      "mean_turnaround_ms": 271.2,
+      "mean_waiting_ms": 171.2
+    },
+    "iteration": 2,
+    "log": "final-matrix-gcc13-mlfq-schedbench-r2.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "mlfq",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        31536135
+      ],
+      [
+        6,
+        21071899
+      ],
+      [
+        5,
+        63087633
+      ],
+      [
+        7,
+        94688294
+      ],
+      [
+        3,
+        315092016
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 48,
+          "turnaround_ms": 507,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 7,
+          "turnaround_ms": 77,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 17,
+          "turnaround_ms": 169,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 27,
+          "turnaround_ms": 98,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 38,
+          "turnaround_ms": 309,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 27.4,
+      "mean_turnaround_ms": 232.0,
+      "mean_waiting_ms": 132.0
+    },
+    "iteration": 3,
+    "log": "final-matrix-gcc13-mlfq-schedbench-r3.log"
+  },
+  {
+    "program": "hello",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "exit_status_observed": true,
+    "checks": [
+      {
+        "name": "supported_program",
+        "passed": true,
+        "expected": [
+          "badarg",
+          "badsegment",
+          "cowtest",
+          "divzero",
+          "exectest",
+          "exit",
+          "faultread",
+          "faultreadkernel",
+          "forktest",
+          "forktree",
+          "hello",
+          "pgdir",
+          "softint",
+          "spin",
+          "testbss",
+          "waitkill",
+          "yield"
+        ],
+        "observed": "hello"
+      },
+      {
+        "name": "qemu_exit_code",
+        "passed": true,
+        "expected": 0,
+        "observed": 0
+      },
+      {
+        "name": "no_timeout",
+        "passed": true,
+        "expected": false,
+        "observed": false
+      },
+      {
+        "name": "no_kernel_or_user_panic",
+        "passed": true
+      },
+      {
+        "name": "per_process_user_output_observed",
+        "passed": true
+      },
+      {
+        "name": "required_output: kernel_execve: pid = 2, name = \"hello\".",
+        "passed": true
+      },
+      {
+        "name": "required_output: all user-mode processes have quit.",
+        "passed": true
+      },
+      {
+        "name": "required_output: init check memory pass.",
+        "passed": true
+      },
+      {
+        "name": "free_page_count_restored",
+        "passed": true,
+        "expected": "one equal before/after pair",
+        "observed": [
+          [
+            "31468",
+            "31468"
+          ]
+        ]
+      },
+      {
+        "name": "program_output: Hello world!!.",
+        "passed": true
+      },
+      {
+        "name": "program_output: I am process 2.",
+        "passed": true
+      },
+      {
+        "name": "program_output: hello pass.",
+        "passed": true
+      },
+      {
+        "name": "no_unexpected_user_fault",
+        "passed": true,
+        "expected": [],
+        "observed": []
+      },
+      {
+        "name": "main_process_exit_status",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "all_process_exit_statuses",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "each_process_exited_once",
+        "passed": true,
+        "expected": "unique PID for each exit observation",
+        "observed": [
+          {
+            "pid": 2,
+            "code": 0
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "observed_exits": [
+      {
+        "pid": 2,
+        "code": 0
+      }
+    ],
+    "observed_faults": [],
+    "user_output_observed": true,
+    "observed_user_lines": [
+      {
+        "pid": 2,
+        "text": "Hello world!!."
+      },
+      {
+        "pid": 2,
+        "text": "I am process 2."
+      },
+      {
+        "pid": 2,
+        "text": "hello pass."
+      }
+    ],
+    "policy": "cfs",
+    "iteration": 1,
+    "log": "final-matrix-gcc13-cfs-hello-r1.log"
+  },
+  {
+    "program": "schedcheck",
+    "policy": "cfs",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {},
+    "iteration": 1,
+    "log": "final-matrix-gcc13-cfs-schedcheck-r1.log"
+  },
+  {
+    "program": "sleeptest",
+    "policy": "cfs",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        3,
+        -9
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {},
+    "iteration": 1,
+    "log": "final-matrix-gcc13-cfs-sleeptest-r1.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "cfs",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        6,
+        21064745
+      ],
+      [
+        4,
+        31591444
+      ],
+      [
+        7,
+        94597171
+      ],
+      [
+        5,
+        65249311
+      ],
+      [
+        3,
+        315097098
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 10,
+          "turnaround_ms": 512,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 20,
+          "turnaround_ms": 131,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 31,
+          "turnaround_ms": 232,
+          "cpu_ms": 62
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 41,
+          "turnaround_ms": 91,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 51,
+          "turnaround_ms": 220,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 30.6,
+      "mean_turnaround_ms": 237.2,
+      "mean_waiting_ms": 136.8
+    },
+    "iteration": 1,
+    "log": "final-matrix-gcc13-cfs-schedbench-r1.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "cfs",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        6,
+        21056545
+      ],
+      [
+        4,
+        31584269
+      ],
+      [
+        7,
+        94600236
+      ],
+      [
+        5,
+        63152151
+      ],
+      [
+        3,
+        315086851
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 3,
+          "turnaround_ms": 502,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 13,
+          "turnaround_ms": 124,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 23,
+          "turnaround_ms": 232,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 33,
+          "turnaround_ms": 83,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 44,
+          "turnaround_ms": 223,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 23.2,
+      "mean_turnaround_ms": 232.8,
+      "mean_waiting_ms": 132.8
+    },
+    "iteration": 2,
+    "log": "final-matrix-gcc13-cfs-schedbench-r2.log"
+  },
+  {
+    "program": "schedbench",
+    "policy": "cfs",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        6,
+        21059618
+      ],
+      [
+        4,
+        31586318
+      ],
+      [
+        7,
+        94601260
+      ],
+      [
+        5,
+        63154200
+      ],
+      [
+        3,
+        315086851
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "jobs": [
+        {
+          "job": 0,
+          "burst_ms": 300,
+          "response_ms": 3,
+          "turnaround_ms": 502,
+          "cpu_ms": 300
+        },
+        {
+          "job": 1,
+          "burst_ms": 30,
+          "response_ms": 14,
+          "turnaround_ms": 126,
+          "cpu_ms": 30
+        },
+        {
+          "job": 2,
+          "burst_ms": 60,
+          "response_ms": 24,
+          "turnaround_ms": 234,
+          "cpu_ms": 60
+        },
+        {
+          "job": 3,
+          "burst_ms": 20,
+          "response_ms": 34,
+          "turnaround_ms": 86,
+          "cpu_ms": 20
+        },
+        {
+          "job": 4,
+          "burst_ms": 90,
+          "response_ms": 44,
+          "turnaround_ms": 224,
+          "cpu_ms": 90
+        }
+      ],
+      "mean_response_ms": 23.8,
+      "mean_turnaround_ms": 234.4,
+      "mean_waiting_ms": 134.4
+    },
+    "iteration": 3,
+    "log": "final-matrix-gcc13-cfs-schedbench-r3.log"
+  },
+  {
+    "program": "fairbench",
+    "policy": "rr",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        6,
+        392
+      ],
+      [
+        7,
+        358
+      ],
+      [
+        3,
+        419
+      ],
+      [
+        4,
+        411
+      ],
+      [
+        5,
+        413
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        419,
+        411,
+        413,
+        392,
+        358
+      ],
+      "unit": "cpu_ms",
+      "observed_shares": [
+        0.21023582538886101,
+        0.20622177621675866,
+        0.20722528850978425,
+        0.19668840943301555,
+        0.17962870045158053
+      ],
+      "ideal_shares": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "max_share_error": 0.020371299548419486
+    },
+    "iteration": 1,
+    "log": "final-matrix-gcc13-rr-fairbench-r1.log"
+  },
+  {
+    "program": "fairbench",
+    "policy": "rr",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        6,
+        409
+      ],
+      [
+        7,
+        355
+      ],
+      [
+        3,
+        412
+      ],
+      [
+        4,
+        411
+      ],
+      [
+        5,
+        406
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        412,
+        411,
+        406,
+        409,
+        355
+      ],
+      "unit": "cpu_ms",
+      "observed_shares": [
+        0.20672353236327146,
+        0.20622177621675866,
+        0.2037129954841947,
+        0.20521826392373307,
+        0.17812343201204214
+      ],
+      "ideal_shares": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "max_share_error": 0.021876567987957868
+    },
+    "iteration": 2,
+    "log": "final-matrix-gcc13-rr-fairbench-r2.log"
+  },
+  {
+    "program": "fairbench",
+    "policy": "rr",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        3,
+        371
+      ],
+      [
+        4,
+        405
+      ],
+      [
+        5,
+        406
+      ],
+      [
+        6,
+        405
+      ],
+      [
+        7,
+        410
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        371,
+        405,
+        406,
+        405,
+        410
+      ],
+      "unit": "cpu_ms",
+      "observed_shares": [
+        0.18577866800200302,
+        0.2028042063094642,
+        0.20330495743615423,
+        0.2028042063094642,
+        0.20530796194291437
+      ],
+      "ideal_shares": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "max_share_error": 0.014221331997996994
+    },
+    "iteration": 3,
+    "log": "final-matrix-gcc13-rr-fairbench-r3.log"
+  },
+  {
+    "program": "priority",
+    "policy": "rr",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        7,
+        924000
+      ],
+      [
+        3,
+        1016000
+      ],
+      [
+        4,
+        1072000
+      ],
+      [
+        5,
+        1084000
+      ],
+      [
+        6,
+        1072000
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        1016000,
+        1072000,
+        1084000,
+        1072000,
+        924000
+      ],
+      "unit": "iterations",
+      "observed_shares": [
+        0.19659442724458204,
+        0.20743034055727555,
+        0.20975232198142416,
+        0.20743034055727555,
+        0.17879256965944273
+      ],
+      "ideal_shares": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "max_share_error": 0.021207430340557276
+    },
+    "iteration": 1,
+    "log": "final-matrix-gcc13-rr-priority-r1.log"
+  },
+  {
+    "program": "priority",
+    "policy": "rr",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        7,
+        956000
+      ],
+      [
+        3,
+        1040000
+      ],
+      [
+        4,
+        1048000
+      ],
+      [
+        5,
+        1044000
+      ],
+      [
+        6,
+        1048000
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        1040000,
+        1048000,
+        1044000,
+        1048000,
+        956000
+      ],
+      "unit": "iterations",
+      "observed_shares": [
+        0.20249221183800623,
+        0.20404984423676012,
+        0.20327102803738317,
+        0.20404984423676012,
+        0.18613707165109034
+      ],
+      "ideal_shares": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "max_share_error": 0.013862928348909676
+    },
+    "iteration": 2,
+    "log": "final-matrix-gcc13-rr-priority-r2.log"
+  },
+  {
+    "program": "priority",
+    "policy": "rr",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        7,
+        972000
+      ],
+      [
+        3,
+        1052000
+      ],
+      [
+        4,
+        1048000
+      ],
+      [
+        5,
+        1040000
+      ],
+      [
+        6,
+        1060000
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        1052000,
+        1048000,
+        1040000,
+        1060000,
+        972000
+      ],
+      "unit": "iterations",
+      "observed_shares": [
+        0.2034029389017788,
+        0.2026295436968291,
+        0.20108275328692962,
+        0.20494972931167826,
+        0.18793503480278423
+      ],
+      "ideal_shares": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "max_share_error": 0.012064965197215782
+    },
+    "iteration": 3,
+    "log": "final-matrix-gcc13-rr-priority-r3.log"
+  },
+  {
+    "program": "yieldbench",
+    "policy": "rr",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        1957
+      ],
+      [
+        3,
+        40
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "service_ms": [
+        40,
+        1957
+      ],
+      "yielding_share": 0.020030045067601403
+    },
+    "iteration": 1,
+    "log": "final-matrix-gcc13-rr-yieldbench-r1.log"
+  },
+  {
+    "program": "yieldbench",
+    "policy": "rr",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        1957
+      ],
+      [
+        3,
+        40
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "service_ms": [
+        40,
+        1957
+      ],
+      "yielding_share": 0.020030045067601403
+    },
+    "iteration": 2,
+    "log": "final-matrix-gcc13-rr-yieldbench-r2.log"
+  },
+  {
+    "program": "yieldbench",
+    "policy": "rr",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        1960
+      ],
+      [
+        3,
+        37
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "service_ms": [
+        37,
+        1960
+      ],
+      "yielding_share": 0.018527791687531298
+    },
+    "iteration": 3,
+    "log": "final-matrix-gcc13-rr-yieldbench-r3.log"
+  },
+  {
+    "program": "cowtest",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "exit_status_observed": true,
+    "checks": [
+      {
+        "name": "supported_program",
+        "passed": true,
+        "expected": [
+          "badarg",
+          "badsegment",
+          "cowtest",
+          "divzero",
+          "exectest",
+          "exit",
+          "faultread",
+          "faultreadkernel",
+          "forktest",
+          "forktree",
+          "hello",
+          "pgdir",
+          "softint",
+          "spin",
+          "testbss",
+          "waitkill",
+          "yield"
+        ],
+        "observed": "cowtest"
+      },
+      {
+        "name": "qemu_exit_code",
+        "passed": true,
+        "expected": 0,
+        "observed": 0
+      },
+      {
+        "name": "no_timeout",
+        "passed": true,
+        "expected": false,
+        "observed": false
+      },
+      {
+        "name": "no_kernel_or_user_panic",
+        "passed": true
+      },
+      {
+        "name": "per_process_user_output_observed",
+        "passed": true
+      },
+      {
+        "name": "required_output: kernel_execve: pid = 2, name = \"cowtest\".",
+        "passed": true
+      },
+      {
+        "name": "required_output: all user-mode processes have quit.",
+        "passed": true
+      },
+      {
+        "name": "required_output: init check memory pass.",
+        "passed": true
+      },
+      {
+        "name": "free_page_count_restored",
+        "passed": true,
+        "expected": "one equal before/after pair",
+        "observed": [
+          [
+            "31468",
+            "31468"
+          ]
+        ]
+      },
+      {
+        "name": "program_output: cowtest pass: nested fork, kernel copyout, isolation, readonly protection.",
+        "passed": true
+      },
+      {
+        "name": "readonly_child_store_fault",
+        "passed": true,
+        "expected": "one child store page fault (cause=15)",
+        "observed": [
+          {
+            "pid": 5,
+            "cause": 15,
+            "address": 8391944
+          }
+        ]
+      },
+      {
+        "name": "main_process_exit_status",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "all_process_exit_statuses",
+        "passed": true,
+        "expected": [
+          -9,
+          0,
+          17,
+          23
+        ],
+        "observed": [
+          -9,
+          0,
+          17,
+          23
+        ]
+      },
+      {
+        "name": "each_process_exited_once",
+        "passed": true,
+        "expected": "unique PID for each exit observation",
+        "observed": [
+          {
+            "pid": 4,
+            "code": 17
+          },
+          {
+            "pid": 3,
+            "code": 23
+          },
+          {
+            "pid": 5,
+            "code": -9
+          },
+          {
+            "pid": 2,
+            "code": 0
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "observed_exits": [
+      {
+        "pid": 4,
+        "code": 17
+      },
+      {
+        "pid": 3,
+        "code": 23
+      },
+      {
+        "pid": 5,
+        "code": -9
+      },
+      {
+        "pid": 2,
+        "code": 0
+      }
+    ],
+    "observed_faults": [
+      {
+        "pid": 5,
+        "cause": 15,
+        "address": 8391944
+      }
+    ],
+    "user_output_observed": true,
+    "observed_user_lines": [
+      {
+        "pid": 2,
+        "text": "cowtest pass: nested fork, kernel copyout, isolation, readonly protection."
+      }
+    ],
+    "policy": "rr",
+    "iteration": 1,
+    "log": "final-matrix-gcc13-rr-cowtest-r1.log"
+  },
+  {
+    "program": "forktree",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "exit_status_observed": true,
+    "checks": [
+      {
+        "name": "supported_program",
+        "passed": true,
+        "expected": [
+          "badarg",
+          "badsegment",
+          "cowtest",
+          "divzero",
+          "exectest",
+          "exit",
+          "faultread",
+          "faultreadkernel",
+          "forktest",
+          "forktree",
+          "hello",
+          "pgdir",
+          "softint",
+          "spin",
+          "testbss",
+          "waitkill",
+          "yield"
+        ],
+        "observed": "forktree"
+      },
+      {
+        "name": "qemu_exit_code",
+        "passed": true,
+        "expected": 0,
+        "observed": 0
+      },
+      {
+        "name": "no_timeout",
+        "passed": true,
+        "expected": false,
+        "observed": false
+      },
+      {
+        "name": "no_kernel_or_user_panic",
+        "passed": true
+      },
+      {
+        "name": "required_output: kernel_execve: pid = 2, name = \"forktree\".",
+        "passed": true
+      },
+      {
+        "name": "required_output: all user-mode processes have quit.",
+        "passed": true
+      },
+      {
+        "name": "required_output: init check memory pass.",
+        "passed": true
+      },
+      {
+        "name": "free_page_count_restored",
+        "passed": true,
+        "expected": "one equal before/after pair",
+        "observed": [
+          [
+            "31468",
+            "31468"
+          ]
+        ]
+      },
+      {
+        "name": "all_31_forktree_branches_once",
+        "passed": true,
+        "expected": [
+          "",
+          "0",
+          "00",
+          "000",
+          "0000",
+          "0001",
+          "001",
+          "0010",
+          "0011",
+          "01",
+          "010",
+          "0100",
+          "0101",
+          "011",
+          "0110",
+          "0111",
+          "1",
+          "10",
+          "100",
+          "1000",
+          "1001",
+          "101",
+          "1010",
+          "1011",
+          "11",
+          "110",
+          "1100",
+          "1101",
+          "111",
+          "1110",
+          "1111"
+        ],
+        "observed": [
+          "",
+          "0",
+          "00",
+          "000",
+          "0000",
+          "0001",
+          "001",
+          "0010",
+          "0011",
+          "01",
+          "010",
+          "0100",
+          "0101",
+          "011",
+          "0110",
+          "0111",
+          "1",
+          "10",
+          "100",
+          "1000",
+          "1001",
+          "101",
+          "1010",
+          "1011",
+          "11",
+          "110",
+          "1100",
+          "1101",
+          "111",
+          "1110",
+          "1111"
+        ]
+      },
+      {
+        "name": "no_unexpected_user_fault",
+        "passed": true,
+        "expected": [],
+        "observed": []
+      },
+      {
+        "name": "main_process_exit_status",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "all_process_exit_statuses",
+        "passed": true,
+        "expected": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "observed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "each_process_exited_once",
+        "passed": true,
+        "expected": "unique PID for each exit observation",
+        "observed": [
+          {
+            "pid": 2,
+            "code": 0
+          },
+          {
+            "pid": 3,
+            "code": 0
+          },
+          {
+            "pid": 4,
+            "code": 0
+          },
+          {
+            "pid": 5,
+            "code": 0
+          },
+          {
+            "pid": 6,
+            "code": 0
+          },
+          {
+            "pid": 7,
+            "code": 0
+          },
+          {
+            "pid": 8,
+            "code": 0
+          },
+          {
+            "pid": 9,
+            "code": 0
+          },
+          {
+            "pid": 10,
+            "code": 0
+          },
+          {
+            "pid": 11,
+            "code": 0
+          },
+          {
+            "pid": 12,
+            "code": 0
+          },
+          {
+            "pid": 13,
+            "code": 0
+          },
+          {
+            "pid": 14,
+            "code": 0
+          },
+          {
+            "pid": 15,
+            "code": 0
+          },
+          {
+            "pid": 16,
+            "code": 0
+          },
+          {
+            "pid": 17,
+            "code": 0
+          },
+          {
+            "pid": 18,
+            "code": 0
+          },
+          {
+            "pid": 19,
+            "code": 0
+          },
+          {
+            "pid": 20,
+            "code": 0
+          },
+          {
+            "pid": 21,
+            "code": 0
+          },
+          {
+            "pid": 22,
+            "code": 0
+          },
+          {
+            "pid": 23,
+            "code": 0
+          },
+          {
+            "pid": 24,
+            "code": 0
+          },
+          {
+            "pid": 25,
+            "code": 0
+          },
+          {
+            "pid": 26,
+            "code": 0
+          },
+          {
+            "pid": 27,
+            "code": 0
+          },
+          {
+            "pid": 28,
+            "code": 0
+          },
+          {
+            "pid": 29,
+            "code": 0
+          },
+          {
+            "pid": 30,
+            "code": 0
+          },
+          {
+            "pid": 31,
+            "code": 0
+          },
+          {
+            "pid": 32,
+            "code": 0
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "observed_exits": [
+      {
+        "pid": 2,
+        "code": 0
+      },
+      {
+        "pid": 3,
+        "code": 0
+      },
+      {
+        "pid": 4,
+        "code": 0
+      },
+      {
+        "pid": 5,
+        "code": 0
+      },
+      {
+        "pid": 6,
+        "code": 0
+      },
+      {
+        "pid": 7,
+        "code": 0
+      },
+      {
+        "pid": 8,
+        "code": 0
+      },
+      {
+        "pid": 9,
+        "code": 0
+      },
+      {
+        "pid": 10,
+        "code": 0
+      },
+      {
+        "pid": 11,
+        "code": 0
+      },
+      {
+        "pid": 12,
+        "code": 0
+      },
+      {
+        "pid": 13,
+        "code": 0
+      },
+      {
+        "pid": 14,
+        "code": 0
+      },
+      {
+        "pid": 15,
+        "code": 0
+      },
+      {
+        "pid": 16,
+        "code": 0
+      },
+      {
+        "pid": 17,
+        "code": 0
+      },
+      {
+        "pid": 18,
+        "code": 0
+      },
+      {
+        "pid": 19,
+        "code": 0
+      },
+      {
+        "pid": 20,
+        "code": 0
+      },
+      {
+        "pid": 21,
+        "code": 0
+      },
+      {
+        "pid": 22,
+        "code": 0
+      },
+      {
+        "pid": 23,
+        "code": 0
+      },
+      {
+        "pid": 24,
+        "code": 0
+      },
+      {
+        "pid": 25,
+        "code": 0
+      },
+      {
+        "pid": 26,
+        "code": 0
+      },
+      {
+        "pid": 27,
+        "code": 0
+      },
+      {
+        "pid": 28,
+        "code": 0
+      },
+      {
+        "pid": 29,
+        "code": 0
+      },
+      {
+        "pid": 30,
+        "code": 0
+      },
+      {
+        "pid": 31,
+        "code": 0
+      },
+      {
+        "pid": 32,
+        "code": 0
+      }
+    ],
+    "observed_faults": [],
+    "user_output_observed": true,
+    "observed_user_lines": [
+      {
+        "pid": 2,
+        "text": "0002: I am ''"
+      },
+      {
+        "pid": 3,
+        "text": "0003: I am '0'"
+      },
+      {
+        "pid": 4,
+        "text": "0004: I am '1'"
+      },
+      {
+        "pid": 5,
+        "text": "0005: I am '00'"
+      },
+      {
+        "pid": 6,
+        "text": "0006: I am '01'"
+      },
+      {
+        "pid": 7,
+        "text": "0007: I am '10'"
+      },
+      {
+        "pid": 8,
+        "text": "0008: I am '11'"
+      },
+      {
+        "pid": 9,
+        "text": "0009: I am '000'"
+      },
+      {
+        "pid": 10,
+        "text": "000a: I am '001'"
+      },
+      {
+        "pid": 11,
+        "text": "000b: I am '010'"
+      },
+      {
+        "pid": 12,
+        "text": "000c: I am '011'"
+      },
+      {
+        "pid": 13,
+        "text": "000d: I am '100'"
+      },
+      {
+        "pid": 14,
+        "text": "000e: I am '101'"
+      },
+      {
+        "pid": 15,
+        "text": "000f: I am '110'"
+      },
+      {
+        "pid": 16,
+        "text": "0010: I am '111'"
+      },
+      {
+        "pid": 17,
+        "text": "0011: I am '0000'"
+      },
+      {
+        "pid": 18,
+        "text": "0012: I am '0001'"
+      },
+      {
+        "pid": 19,
+        "text": "0013: I am '0010'"
+      },
+      {
+        "pid": 20,
+        "text": "0014: I am '0011'"
+      },
+      {
+        "pid": 21,
+        "text": "0015: I am '0100'"
+      },
+      {
+        "pid": 22,
+        "text": "0016: I am '0101'"
+      },
+      {
+        "pid": 23,
+        "text": "0017: I am '0110'"
+      },
+      {
+        "pid": 24,
+        "text": "0018: I am '0111'"
+      },
+      {
+        "pid": 25,
+        "text": "0019: I am '1000'"
+      },
+      {
+        "pid": 26,
+        "text": "001a: I am '1001'"
+      },
+      {
+        "pid": 27,
+        "text": "001b: I am '1010'"
+      },
+      {
+        "pid": 28,
+        "text": "001c: I am '1011'"
+      },
+      {
+        "pid": 29,
+        "text": "001d: I am '1100'"
+      },
+      {
+        "pid": 30,
+        "text": "001e: I am '1101'"
+      },
+      {
+        "pid": 31,
+        "text": "001f: I am '1110'"
+      },
+      {
+        "pid": 32,
+        "text": "0020: I am '1111'"
+      }
+    ],
+    "policy": "rr",
+    "iteration": 1,
+    "log": "final-matrix-gcc13-rr-forktree-r1.log"
+  },
+  {
+    "program": "fairbench",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        5,
+        413
+      ],
+      [
+        7,
+        626
+      ],
+      [
+        6,
+        520
+      ],
+      [
+        4,
+        279
+      ],
+      [
+        3,
+        153
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        153,
+        279,
+        413,
+        520,
+        626
+      ],
+      "unit": "cpu_ms",
+      "observed_shares": [
+        0.07684580612757408,
+        0.1401305876443998,
+        0.2074334505273732,
+        0.26117528879959817,
+        0.31441486690105475
+      ],
+      "ideal_shares": [
+        0.06666666666666667,
+        0.13333333333333333,
+        0.2,
+        0.26666666666666666,
+        0.3333333333333333
+      ],
+      "max_share_error": 0.01891846643227857
+    },
+    "iteration": 1,
+    "log": "final-matrix-gcc13-stride-fairbench-r1.log"
+  },
+  {
+    "program": "fairbench",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        7,
+        641
+      ],
+      [
+        6,
+        519
+      ],
+      [
+        4,
+        264
+      ],
+      [
+        5,
+        410
+      ],
+      [
+        3,
+        158
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        158,
+        264,
+        410,
+        519,
+        641
+      ],
+      "unit": "cpu_ms",
+      "observed_shares": [
+        0.07931726907630522,
+        0.13253012048192772,
+        0.20582329317269077,
+        0.2605421686746988,
+        0.3217871485943775
+      ],
+      "ideal_shares": [
+        0.06666666666666667,
+        0.13333333333333333,
+        0.2,
+        0.26666666666666666,
+        0.3333333333333333
+      ],
+      "max_share_error": 0.012650602409638556
+    },
+    "iteration": 2,
+    "log": "final-matrix-gcc13-stride-fairbench-r2.log"
+  },
+  {
+    "program": "fairbench",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        7,
+        660
+      ],
+      [
+        6,
+        491
+      ],
+      [
+        5,
+        416
+      ],
+      [
+        4,
+        276
+      ],
+      [
+        3,
+        149
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        149,
+        276,
+        416,
+        491,
+        660
+      ],
+      "unit": "cpu_ms",
+      "observed_shares": [
+        0.0747991967871486,
+        0.13855421686746988,
+        0.20883534136546184,
+        0.2464859437751004,
+        0.3313253012048193
+      ],
+      "ideal_shares": [
+        0.06666666666666667,
+        0.13333333333333333,
+        0.2,
+        0.26666666666666666,
+        0.3333333333333333
+      ],
+      "max_share_error": 0.02018072289156625
+    },
+    "iteration": 3,
+    "log": "final-matrix-gcc13-stride-fairbench-r3.log"
+  },
+  {
+    "program": "priority",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        6,
+        792000
+      ],
+      [
+        5,
+        624000
+      ],
+      [
+        7,
+        1024000
+      ],
+      [
+        4,
+        472000
+      ],
+      [
+        3,
+        308000
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        308000,
+        472000,
+        624000,
+        792000,
+        1024000
+      ],
+      "unit": "iterations",
+      "observed_shares": [
+        0.09565217391304348,
+        0.14658385093167703,
+        0.1937888198757764,
+        0.24596273291925466,
+        0.31801242236024846
+      ],
+      "ideal_shares": [
+        0.06666666666666667,
+        0.13333333333333333,
+        0.2,
+        0.26666666666666666,
+        0.3333333333333333
+      ],
+      "max_share_error": 0.028985507246376815
+    },
+    "iteration": 1,
+    "log": "final-matrix-gcc13-stride-priority-r1.log"
+  },
+  {
+    "program": "priority",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        5,
+        796000
+      ],
+      [
+        7,
+        1228000
+      ],
+      [
+        6,
+        968000
+      ],
+      [
+        4,
+        564000
+      ],
+      [
+        3,
+        304000
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        304000,
+        564000,
+        796000,
+        968000,
+        1228000
+      ],
+      "unit": "iterations",
+      "observed_shares": [
+        0.07875647668393783,
+        0.1461139896373057,
+        0.20621761658031088,
+        0.25077720207253884,
+        0.31813471502590673
+      ],
+      "ideal_shares": [
+        0.06666666666666667,
+        0.13333333333333333,
+        0.2,
+        0.26666666666666666,
+        0.3333333333333333
+      ],
+      "max_share_error": 0.015889464594127822
+    },
+    "iteration": 2,
+    "log": "final-matrix-gcc13-stride-priority-r2.log"
+  },
+  {
+    "program": "priority",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        7,
+        1520000
+      ],
+      [
+        6,
+        1216000
+      ],
+      [
+        4,
+        592000
+      ],
+      [
+        5,
+        1008000
+      ],
+      [
+        3,
+        340000
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        340000,
+        592000,
+        1008000,
+        1216000,
+        1520000
+      ],
+      "unit": "iterations",
+      "observed_shares": [
+        0.07271171941830624,
+        0.12660393498716851,
+        0.2155688622754491,
+        0.2600513259195894,
+        0.32506415739948674
+      ],
+      "ideal_shares": [
+        0.06666666666666667,
+        0.13333333333333333,
+        0.2,
+        0.26666666666666666,
+        0.3333333333333333
+      ],
+      "max_share_error": 0.015568862275449097
+    },
+    "iteration": 3,
+    "log": "final-matrix-gcc13-stride-priority-r3.log"
+  },
+  {
+    "program": "yieldbench",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        1955
+      ],
+      [
+        3,
+        42
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "service_ms": [
+        42,
+        1955
+      ],
+      "yielding_share": 0.02103154732098147
+    },
+    "iteration": 1,
+    "log": "final-matrix-gcc13-stride-yieldbench-r1.log"
+  },
+  {
+    "program": "yieldbench",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        1953
+      ],
+      [
+        3,
+        45
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "service_ms": [
+        45,
+        1953
+      ],
+      "yielding_share": 0.02252252252252252
+    },
+    "iteration": 2,
+    "log": "final-matrix-gcc13-stride-yieldbench-r2.log"
+  },
+  {
+    "program": "yieldbench",
+    "policy": "stride",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        1944
+      ],
+      [
+        3,
+        42
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "service_ms": [
+        42,
+        1944
+      ],
+      "yielding_share": 0.021148036253776436
+    },
+    "iteration": 3,
+    "log": "final-matrix-gcc13-stride-yieldbench-r3.log"
+  },
+  {
+    "program": "cowtest",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "exit_status_observed": true,
+    "checks": [
+      {
+        "name": "supported_program",
+        "passed": true,
+        "expected": [
+          "badarg",
+          "badsegment",
+          "cowtest",
+          "divzero",
+          "exectest",
+          "exit",
+          "faultread",
+          "faultreadkernel",
+          "forktest",
+          "forktree",
+          "hello",
+          "pgdir",
+          "softint",
+          "spin",
+          "testbss",
+          "waitkill",
+          "yield"
+        ],
+        "observed": "cowtest"
+      },
+      {
+        "name": "qemu_exit_code",
+        "passed": true,
+        "expected": 0,
+        "observed": 0
+      },
+      {
+        "name": "no_timeout",
+        "passed": true,
+        "expected": false,
+        "observed": false
+      },
+      {
+        "name": "no_kernel_or_user_panic",
+        "passed": true
+      },
+      {
+        "name": "per_process_user_output_observed",
+        "passed": true
+      },
+      {
+        "name": "required_output: kernel_execve: pid = 2, name = \"cowtest\".",
+        "passed": true
+      },
+      {
+        "name": "required_output: all user-mode processes have quit.",
+        "passed": true
+      },
+      {
+        "name": "required_output: init check memory pass.",
+        "passed": true
+      },
+      {
+        "name": "free_page_count_restored",
+        "passed": true,
+        "expected": "one equal before/after pair",
+        "observed": [
+          [
+            "31468",
+            "31468"
+          ]
+        ]
+      },
+      {
+        "name": "program_output: cowtest pass: nested fork, kernel copyout, isolation, readonly protection.",
+        "passed": true
+      },
+      {
+        "name": "readonly_child_store_fault",
+        "passed": true,
+        "expected": "one child store page fault (cause=15)",
+        "observed": [
+          {
+            "pid": 5,
+            "cause": 15,
+            "address": 8391944
+          }
+        ]
+      },
+      {
+        "name": "main_process_exit_status",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "all_process_exit_statuses",
+        "passed": true,
+        "expected": [
+          -9,
+          0,
+          17,
+          23
+        ],
+        "observed": [
+          -9,
+          0,
+          17,
+          23
+        ]
+      },
+      {
+        "name": "each_process_exited_once",
+        "passed": true,
+        "expected": "unique PID for each exit observation",
+        "observed": [
+          {
+            "pid": 4,
+            "code": 17
+          },
+          {
+            "pid": 3,
+            "code": 23
+          },
+          {
+            "pid": 5,
+            "code": -9
+          },
+          {
+            "pid": 2,
+            "code": 0
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "observed_exits": [
+      {
+        "pid": 4,
+        "code": 17
+      },
+      {
+        "pid": 3,
+        "code": 23
+      },
+      {
+        "pid": 5,
+        "code": -9
+      },
+      {
+        "pid": 2,
+        "code": 0
+      }
+    ],
+    "observed_faults": [
+      {
+        "pid": 5,
+        "cause": 15,
+        "address": 8391944
+      }
+    ],
+    "user_output_observed": true,
+    "observed_user_lines": [
+      {
+        "pid": 2,
+        "text": "cowtest pass: nested fork, kernel copyout, isolation, readonly protection."
+      }
+    ],
+    "policy": "stride",
+    "iteration": 1,
+    "log": "final-matrix-gcc13-stride-cowtest-r1.log"
+  },
+  {
+    "program": "forktree",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "exit_status_observed": true,
+    "checks": [
+      {
+        "name": "supported_program",
+        "passed": true,
+        "expected": [
+          "badarg",
+          "badsegment",
+          "cowtest",
+          "divzero",
+          "exectest",
+          "exit",
+          "faultread",
+          "faultreadkernel",
+          "forktest",
+          "forktree",
+          "hello",
+          "pgdir",
+          "softint",
+          "spin",
+          "testbss",
+          "waitkill",
+          "yield"
+        ],
+        "observed": "forktree"
+      },
+      {
+        "name": "qemu_exit_code",
+        "passed": true,
+        "expected": 0,
+        "observed": 0
+      },
+      {
+        "name": "no_timeout",
+        "passed": true,
+        "expected": false,
+        "observed": false
+      },
+      {
+        "name": "no_kernel_or_user_panic",
+        "passed": true
+      },
+      {
+        "name": "required_output: kernel_execve: pid = 2, name = \"forktree\".",
+        "passed": true
+      },
+      {
+        "name": "required_output: all user-mode processes have quit.",
+        "passed": true
+      },
+      {
+        "name": "required_output: init check memory pass.",
+        "passed": true
+      },
+      {
+        "name": "free_page_count_restored",
+        "passed": true,
+        "expected": "one equal before/after pair",
+        "observed": [
+          [
+            "31468",
+            "31468"
+          ]
+        ]
+      },
+      {
+        "name": "all_31_forktree_branches_once",
+        "passed": true,
+        "expected": [
+          "",
+          "0",
+          "00",
+          "000",
+          "0000",
+          "0001",
+          "001",
+          "0010",
+          "0011",
+          "01",
+          "010",
+          "0100",
+          "0101",
+          "011",
+          "0110",
+          "0111",
+          "1",
+          "10",
+          "100",
+          "1000",
+          "1001",
+          "101",
+          "1010",
+          "1011",
+          "11",
+          "110",
+          "1100",
+          "1101",
+          "111",
+          "1110",
+          "1111"
+        ],
+        "observed": [
+          "",
+          "0",
+          "00",
+          "000",
+          "0000",
+          "0001",
+          "001",
+          "0010",
+          "0011",
+          "01",
+          "010",
+          "0100",
+          "0101",
+          "011",
+          "0110",
+          "0111",
+          "1",
+          "10",
+          "100",
+          "1000",
+          "1001",
+          "101",
+          "1010",
+          "1011",
+          "11",
+          "110",
+          "1100",
+          "1101",
+          "111",
+          "1110",
+          "1111"
+        ]
+      },
+      {
+        "name": "no_unexpected_user_fault",
+        "passed": true,
+        "expected": [],
+        "observed": []
+      },
+      {
+        "name": "main_process_exit_status",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "all_process_exit_statuses",
+        "passed": true,
+        "expected": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "observed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "each_process_exited_once",
+        "passed": true,
+        "expected": "unique PID for each exit observation",
+        "observed": [
+          {
+            "pid": 2,
+            "code": 0
+          },
+          {
+            "pid": 3,
+            "code": 0
+          },
+          {
+            "pid": 4,
+            "code": 0
+          },
+          {
+            "pid": 5,
+            "code": 0
+          },
+          {
+            "pid": 6,
+            "code": 0
+          },
+          {
+            "pid": 7,
+            "code": 0
+          },
+          {
+            "pid": 8,
+            "code": 0
+          },
+          {
+            "pid": 9,
+            "code": 0
+          },
+          {
+            "pid": 10,
+            "code": 0
+          },
+          {
+            "pid": 11,
+            "code": 0
+          },
+          {
+            "pid": 12,
+            "code": 0
+          },
+          {
+            "pid": 13,
+            "code": 0
+          },
+          {
+            "pid": 14,
+            "code": 0
+          },
+          {
+            "pid": 15,
+            "code": 0
+          },
+          {
+            "pid": 16,
+            "code": 0
+          },
+          {
+            "pid": 17,
+            "code": 0
+          },
+          {
+            "pid": 18,
+            "code": 0
+          },
+          {
+            "pid": 19,
+            "code": 0
+          },
+          {
+            "pid": 20,
+            "code": 0
+          },
+          {
+            "pid": 21,
+            "code": 0
+          },
+          {
+            "pid": 22,
+            "code": 0
+          },
+          {
+            "pid": 23,
+            "code": 0
+          },
+          {
+            "pid": 24,
+            "code": 0
+          },
+          {
+            "pid": 25,
+            "code": 0
+          },
+          {
+            "pid": 26,
+            "code": 0
+          },
+          {
+            "pid": 27,
+            "code": 0
+          },
+          {
+            "pid": 28,
+            "code": 0
+          },
+          {
+            "pid": 29,
+            "code": 0
+          },
+          {
+            "pid": 30,
+            "code": 0
+          },
+          {
+            "pid": 31,
+            "code": 0
+          },
+          {
+            "pid": 32,
+            "code": 0
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "observed_exits": [
+      {
+        "pid": 2,
+        "code": 0
+      },
+      {
+        "pid": 3,
+        "code": 0
+      },
+      {
+        "pid": 4,
+        "code": 0
+      },
+      {
+        "pid": 5,
+        "code": 0
+      },
+      {
+        "pid": 6,
+        "code": 0
+      },
+      {
+        "pid": 7,
+        "code": 0
+      },
+      {
+        "pid": 8,
+        "code": 0
+      },
+      {
+        "pid": 9,
+        "code": 0
+      },
+      {
+        "pid": 10,
+        "code": 0
+      },
+      {
+        "pid": 11,
+        "code": 0
+      },
+      {
+        "pid": 12,
+        "code": 0
+      },
+      {
+        "pid": 13,
+        "code": 0
+      },
+      {
+        "pid": 14,
+        "code": 0
+      },
+      {
+        "pid": 15,
+        "code": 0
+      },
+      {
+        "pid": 16,
+        "code": 0
+      },
+      {
+        "pid": 17,
+        "code": 0
+      },
+      {
+        "pid": 18,
+        "code": 0
+      },
+      {
+        "pid": 19,
+        "code": 0
+      },
+      {
+        "pid": 20,
+        "code": 0
+      },
+      {
+        "pid": 21,
+        "code": 0
+      },
+      {
+        "pid": 22,
+        "code": 0
+      },
+      {
+        "pid": 23,
+        "code": 0
+      },
+      {
+        "pid": 24,
+        "code": 0
+      },
+      {
+        "pid": 25,
+        "code": 0
+      },
+      {
+        "pid": 26,
+        "code": 0
+      },
+      {
+        "pid": 27,
+        "code": 0
+      },
+      {
+        "pid": 28,
+        "code": 0
+      },
+      {
+        "pid": 29,
+        "code": 0
+      },
+      {
+        "pid": 30,
+        "code": 0
+      },
+      {
+        "pid": 31,
+        "code": 0
+      },
+      {
+        "pid": 32,
+        "code": 0
+      }
+    ],
+    "observed_faults": [],
+    "user_output_observed": true,
+    "observed_user_lines": [
+      {
+        "pid": 2,
+        "text": "0002: I am ''"
+      },
+      {
+        "pid": 3,
+        "text": "0003: I am '0'"
+      },
+      {
+        "pid": 4,
+        "text": "0004: I am '1'"
+      },
+      {
+        "pid": 5,
+        "text": "0005: I am '00'"
+      },
+      {
+        "pid": 6,
+        "text": "0006: I am '01'"
+      },
+      {
+        "pid": 7,
+        "text": "0007: I am '10'"
+      },
+      {
+        "pid": 8,
+        "text": "0008: I am '11'"
+      },
+      {
+        "pid": 9,
+        "text": "0009: I am '000'"
+      },
+      {
+        "pid": 10,
+        "text": "000a: I am '001'"
+      },
+      {
+        "pid": 11,
+        "text": "000b: I am '010'"
+      },
+      {
+        "pid": 12,
+        "text": "000c: I am '011'"
+      },
+      {
+        "pid": 13,
+        "text": "000d: I am '100'"
+      },
+      {
+        "pid": 14,
+        "text": "000e: I am '101'"
+      },
+      {
+        "pid": 15,
+        "text": "000f: I am '110'"
+      },
+      {
+        "pid": 16,
+        "text": "0010: I am '111'"
+      },
+      {
+        "pid": 17,
+        "text": "0011: I am '0000'"
+      },
+      {
+        "pid": 18,
+        "text": "0012: I am '0001'"
+      },
+      {
+        "pid": 19,
+        "text": "0013: I am '0010'"
+      },
+      {
+        "pid": 20,
+        "text": "0014: I am '0011'"
+      },
+      {
+        "pid": 21,
+        "text": "0015: I am '0100'"
+      },
+      {
+        "pid": 22,
+        "text": "0016: I am '0101'"
+      },
+      {
+        "pid": 23,
+        "text": "0017: I am '0110'"
+      },
+      {
+        "pid": 24,
+        "text": "0018: I am '0111'"
+      },
+      {
+        "pid": 25,
+        "text": "0019: I am '1000'"
+      },
+      {
+        "pid": 26,
+        "text": "001a: I am '1001'"
+      },
+      {
+        "pid": 27,
+        "text": "001b: I am '1010'"
+      },
+      {
+        "pid": 28,
+        "text": "001c: I am '1011'"
+      },
+      {
+        "pid": 29,
+        "text": "001d: I am '1100'"
+      },
+      {
+        "pid": 30,
+        "text": "001e: I am '1101'"
+      },
+      {
+        "pid": 31,
+        "text": "001f: I am '1110'"
+      },
+      {
+        "pid": 32,
+        "text": "0020: I am '1111'"
+      }
+    ],
+    "policy": "stride",
+    "iteration": 1,
+    "log": "final-matrix-gcc13-stride-forktree-r1.log"
+  },
+  {
+    "program": "fairbench",
+    "policy": "cfs",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        6,
+        526
+      ],
+      [
+        4,
+        262
+      ],
+      [
+        7,
+        660
+      ],
+      [
+        5,
+        403
+      ],
+      [
+        3,
+        138
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        138,
+        262,
+        403,
+        526,
+        660
+      ],
+      "unit": "cpu_ms",
+      "observed_shares": [
+        0.0693815987933635,
+        0.13172448466566114,
+        0.20261437908496732,
+        0.2644544997486174,
+        0.33182503770739064
+      ],
+      "ideal_shares": [
+        0.06666666666666667,
+        0.13333333333333333,
+        0.2,
+        0.26666666666666666,
+        0.3333333333333333
+      ],
+      "max_share_error": 0.002714932126696837
+    },
+    "iteration": 1,
+    "log": "final-matrix-gcc13-cfs-fairbench-r1.log"
+  },
+  {
+    "program": "fairbench",
+    "policy": "cfs",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        6,
+        537
+      ],
+      [
+        3,
+        132
+      ],
+      [
+        5,
+        397
+      ],
+      [
+        7,
+        663
+      ],
+      [
+        4,
+        265
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        132,
+        265,
+        397,
+        537,
+        663
+      ],
+      "unit": "cpu_ms",
+      "observed_shares": [
+        0.06619859578736209,
+        0.1328986960882648,
+        0.1990972918756269,
+        0.26930792377131396,
+        0.3324974924774323
+      ],
+      "ideal_shares": [
+        0.06666666666666667,
+        0.13333333333333333,
+        0.2,
+        0.26666666666666666,
+        0.3333333333333333
+      ],
+      "max_share_error": 0.002641257104647299
+    },
+    "iteration": 2,
+    "log": "final-matrix-gcc13-cfs-fairbench-r2.log"
+  },
+  {
+    "program": "fairbench",
+    "policy": "cfs",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        6,
+        527
+      ],
+      [
+        5,
+        395
+      ],
+      [
+        3,
+        132
+      ],
+      [
+        7,
+        670
+      ],
+      [
+        4,
+        273
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        132,
+        273,
+        395,
+        527,
+        670
+      ],
+      "unit": "cpu_ms",
+      "observed_shares": [
+        0.06609914872308463,
+        0.13670505758637957,
+        0.19779669504256384,
+        0.26389584376564845,
+        0.33550325488232347
+      ],
+      "ideal_shares": [
+        0.06666666666666667,
+        0.13333333333333333,
+        0.2,
+        0.26666666666666666,
+        0.3333333333333333
+      ],
+      "max_share_error": 0.0033717242530462432
+    },
+    "iteration": 3,
+    "log": "final-matrix-gcc13-cfs-fairbench-r3.log"
+  },
+  {
+    "program": "priority",
+    "policy": "cfs",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        7,
+        1748000
+      ],
+      [
+        4,
+        684000
+      ],
+      [
+        5,
+        1032000
+      ],
+      [
+        6,
+        1368000
+      ],
+      [
+        3,
+        352000
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        352000,
+        684000,
+        1032000,
+        1368000,
+        1748000
+      ],
+      "unit": "iterations",
+      "observed_shares": [
+        0.06790123456790123,
+        0.13194444444444445,
+        0.19907407407407407,
+        0.2638888888888889,
+        0.33719135802469136
+      ],
+      "ideal_shares": [
+        0.06666666666666667,
+        0.13333333333333333,
+        0.2,
+        0.26666666666666666,
+        0.3333333333333333
+      ],
+      "max_share_error": 0.003858024691358042
+    },
+    "iteration": 1,
+    "log": "final-matrix-gcc13-cfs-priority-r1.log"
+  },
+  {
+    "program": "priority",
+    "policy": "cfs",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        7,
+        1752000
+      ],
+      [
+        3,
+        352000
+      ],
+      [
+        6,
+        1416000
+      ],
+      [
+        5,
+        1076000
+      ],
+      [
+        4,
+        740000
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        352000,
+        740000,
+        1076000,
+        1416000,
+        1752000
+      ],
+      "unit": "iterations",
+      "observed_shares": [
+        0.06596701649175413,
+        0.1386806596701649,
+        0.20164917541229385,
+        0.2653673163418291,
+        0.328335832083958
+      ],
+      "ideal_shares": [
+        0.06666666666666667,
+        0.13333333333333333,
+        0.2,
+        0.26666666666666666,
+        0.3333333333333333
+      ],
+      "max_share_error": 0.005347326336831576
+    },
+    "iteration": 2,
+    "log": "final-matrix-gcc13-cfs-priority-r2.log"
+  },
+  {
+    "program": "priority",
+    "policy": "cfs",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        6,
+        1376000
+      ],
+      [
+        3,
+        352000
+      ],
+      [
+        5,
+        1048000
+      ],
+      [
+        7,
+        1776000
+      ],
+      [
+        4,
+        724000
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        352000,
+        724000,
+        1048000,
+        1376000,
+        1776000
+      ],
+      "unit": "iterations",
+      "observed_shares": [
+        0.0667172100075815,
+        0.1372251705837756,
+        0.19863532979529946,
+        0.2608036391205459,
+        0.3366186504927976
+      ],
+      "ideal_shares": [
+        0.06666666666666667,
+        0.13333333333333333,
+        0.2,
+        0.26666666666666666,
+        0.3333333333333333
+      ],
+      "max_share_error": 0.00586302754612078
+    },
+    "iteration": 3,
+    "log": "final-matrix-gcc13-cfs-priority-r3.log"
+  },
+  {
+    "program": "yieldbench",
+    "policy": "cfs",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        4,
+        1000
+      ],
+      [
+        3,
+        989
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "service_ms": [
+        989,
+        1000
+      ],
+      "yielding_share": 0.4972347913524384
+    },
+    "iteration": 1,
+    "log": "final-matrix-gcc13-cfs-yieldbench-r1.log"
+  },
+  {
+    "program": "yieldbench",
+    "policy": "cfs",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        3,
+        992
+      ],
+      [
+        4,
+        1002
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "service_ms": [
+        992,
+        1002
+      ],
+      "yielding_share": 0.4974924774322969
+    },
+    "iteration": 2,
+    "log": "final-matrix-gcc13-cfs-yieldbench-r2.log"
+  },
+  {
+    "program": "yieldbench",
+    "policy": "cfs",
+    "passed": true,
+    "failures": [],
+    "exit_code": 0,
+    "timeout": false,
+    "observed_exits": [
+      [
+        3,
+        986
+      ],
+      [
+        4,
+        1002
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "metrics": {
+      "service_ms": [
+        986,
+        1002
+      ],
+      "yielding_share": 0.4959758551307847
+    },
+    "iteration": 3,
+    "log": "final-matrix-gcc13-cfs-yieldbench-r3.log"
+  },
+  {
+    "program": "cowtest",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "exit_status_observed": true,
+    "checks": [
+      {
+        "name": "supported_program",
+        "passed": true,
+        "expected": [
+          "badarg",
+          "badsegment",
+          "cowtest",
+          "divzero",
+          "exectest",
+          "exit",
+          "faultread",
+          "faultreadkernel",
+          "forktest",
+          "forktree",
+          "hello",
+          "pgdir",
+          "softint",
+          "spin",
+          "testbss",
+          "waitkill",
+          "yield"
+        ],
+        "observed": "cowtest"
+      },
+      {
+        "name": "qemu_exit_code",
+        "passed": true,
+        "expected": 0,
+        "observed": 0
+      },
+      {
+        "name": "no_timeout",
+        "passed": true,
+        "expected": false,
+        "observed": false
+      },
+      {
+        "name": "no_kernel_or_user_panic",
+        "passed": true
+      },
+      {
+        "name": "per_process_user_output_observed",
+        "passed": true
+      },
+      {
+        "name": "required_output: kernel_execve: pid = 2, name = \"cowtest\".",
+        "passed": true
+      },
+      {
+        "name": "required_output: all user-mode processes have quit.",
+        "passed": true
+      },
+      {
+        "name": "required_output: init check memory pass.",
+        "passed": true
+      },
+      {
+        "name": "free_page_count_restored",
+        "passed": true,
+        "expected": "one equal before/after pair",
+        "observed": [
+          [
+            "31468",
+            "31468"
+          ]
+        ]
+      },
+      {
+        "name": "program_output: cowtest pass: nested fork, kernel copyout, isolation, readonly protection.",
+        "passed": true
+      },
+      {
+        "name": "readonly_child_store_fault",
+        "passed": true,
+        "expected": "one child store page fault (cause=15)",
+        "observed": [
+          {
+            "pid": 5,
+            "cause": 15,
+            "address": 8391944
+          }
+        ]
+      },
+      {
+        "name": "main_process_exit_status",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "all_process_exit_statuses",
+        "passed": true,
+        "expected": [
+          -9,
+          0,
+          17,
+          23
+        ],
+        "observed": [
+          -9,
+          0,
+          17,
+          23
+        ]
+      },
+      {
+        "name": "each_process_exited_once",
+        "passed": true,
+        "expected": "unique PID for each exit observation",
+        "observed": [
+          {
+            "pid": 4,
+            "code": 17
+          },
+          {
+            "pid": 3,
+            "code": 23
+          },
+          {
+            "pid": 5,
+            "code": -9
+          },
+          {
+            "pid": 2,
+            "code": 0
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "observed_exits": [
+      {
+        "pid": 4,
+        "code": 17
+      },
+      {
+        "pid": 3,
+        "code": 23
+      },
+      {
+        "pid": 5,
+        "code": -9
+      },
+      {
+        "pid": 2,
+        "code": 0
+      }
+    ],
+    "observed_faults": [
+      {
+        "pid": 5,
+        "cause": 15,
+        "address": 8391944
+      }
+    ],
+    "user_output_observed": true,
+    "observed_user_lines": [
+      {
+        "pid": 2,
+        "text": "cowtest pass: nested fork, kernel copyout, isolation, readonly protection."
+      }
+    ],
+    "policy": "cfs",
+    "iteration": 1,
+    "log": "final-matrix-gcc13-cfs-cowtest-r1.log"
+  },
+  {
+    "program": "forktree",
+    "passed": true,
+    "exit_code": 0,
+    "timeout": false,
+    "exit_status_observed": true,
+    "checks": [
+      {
+        "name": "supported_program",
+        "passed": true,
+        "expected": [
+          "badarg",
+          "badsegment",
+          "cowtest",
+          "divzero",
+          "exectest",
+          "exit",
+          "faultread",
+          "faultreadkernel",
+          "forktest",
+          "forktree",
+          "hello",
+          "pgdir",
+          "softint",
+          "spin",
+          "testbss",
+          "waitkill",
+          "yield"
+        ],
+        "observed": "forktree"
+      },
+      {
+        "name": "qemu_exit_code",
+        "passed": true,
+        "expected": 0,
+        "observed": 0
+      },
+      {
+        "name": "no_timeout",
+        "passed": true,
+        "expected": false,
+        "observed": false
+      },
+      {
+        "name": "no_kernel_or_user_panic",
+        "passed": true
+      },
+      {
+        "name": "required_output: kernel_execve: pid = 2, name = \"forktree\".",
+        "passed": true
+      },
+      {
+        "name": "required_output: all user-mode processes have quit.",
+        "passed": true
+      },
+      {
+        "name": "required_output: init check memory pass.",
+        "passed": true
+      },
+      {
+        "name": "free_page_count_restored",
+        "passed": true,
+        "expected": "one equal before/after pair",
+        "observed": [
+          [
+            "31468",
+            "31468"
+          ]
+        ]
+      },
+      {
+        "name": "all_31_forktree_branches_once",
+        "passed": true,
+        "expected": [
+          "",
+          "0",
+          "00",
+          "000",
+          "0000",
+          "0001",
+          "001",
+          "0010",
+          "0011",
+          "01",
+          "010",
+          "0100",
+          "0101",
+          "011",
+          "0110",
+          "0111",
+          "1",
+          "10",
+          "100",
+          "1000",
+          "1001",
+          "101",
+          "1010",
+          "1011",
+          "11",
+          "110",
+          "1100",
+          "1101",
+          "111",
+          "1110",
+          "1111"
+        ],
+        "observed": [
+          "",
+          "0",
+          "00",
+          "000",
+          "0000",
+          "0001",
+          "001",
+          "0010",
+          "0011",
+          "01",
+          "010",
+          "0100",
+          "0101",
+          "011",
+          "0110",
+          "0111",
+          "1",
+          "10",
+          "100",
+          "1000",
+          "1001",
+          "101",
+          "1010",
+          "1011",
+          "11",
+          "110",
+          "1100",
+          "1101",
+          "111",
+          "1110",
+          "1111"
+        ]
+      },
+      {
+        "name": "no_unexpected_user_fault",
+        "passed": true,
+        "expected": [],
+        "observed": []
+      },
+      {
+        "name": "main_process_exit_status",
+        "passed": true,
+        "expected": [
+          0
+        ],
+        "observed": [
+          0
+        ]
+      },
+      {
+        "name": "all_process_exit_statuses",
+        "passed": true,
+        "expected": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "observed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "each_process_exited_once",
+        "passed": true,
+        "expected": "unique PID for each exit observation",
+        "observed": [
+          {
+            "pid": 2,
+            "code": 0
+          },
+          {
+            "pid": 17,
+            "code": 0
+          },
+          {
+            "pid": 19,
+            "code": 0
+          },
+          {
+            "pid": 18,
+            "code": 0
+          },
+          {
+            "pid": 23,
+            "code": 0
+          },
+          {
+            "pid": 22,
+            "code": 0
+          },
+          {
+            "pid": 21,
+            "code": 0
+          },
+          {
+            "pid": 20,
+            "code": 0
+          },
+          {
+            "pid": 29,
+            "code": 0
+          },
+          {
+            "pid": 24,
+            "code": 0
+          },
+          {
+            "pid": 28,
+            "code": 0
+          },
+          {
+            "pid": 27,
+            "code": 0
+          },
+          {
+            "pid": 26,
+            "code": 0
+          },
+          {
+            "pid": 11,
+            "code": 0
+          },
+          {
+            "pid": 25,
+            "code": 0
+          },
+          {
+            "pid": 15,
+            "code": 0
+          },
+          {
+            "pid": 14,
+            "code": 0
+          },
+          {
+            "pid": 7,
+            "code": 0
+          },
+          {
+            "pid": 9,
+            "code": 0
+          },
+          {
+            "pid": 10,
+            "code": 0
+          },
+          {
+            "pid": 13,
+            "code": 0
+          },
+          {
+            "pid": 6,
+            "code": 0
+          },
+          {
+            "pid": 8,
+            "code": 0
+          },
+          {
+            "pid": 30,
+            "code": 0
+          },
+          {
+            "pid": 31,
+            "code": 0
+          },
+          {
+            "pid": 32,
+            "code": 0
+          },
+          {
+            "pid": 12,
+            "code": 0
+          },
+          {
+            "pid": 16,
+            "code": 0
+          },
+          {
+            "pid": 4,
+            "code": 0
+          },
+          {
+            "pid": 3,
+            "code": 0
+          },
+          {
+            "pid": 5,
+            "code": 0
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "observed_exits": [
+      {
+        "pid": 2,
+        "code": 0
+      },
+      {
+        "pid": 17,
+        "code": 0
+      },
+      {
+        "pid": 19,
+        "code": 0
+      },
+      {
+        "pid": 18,
+        "code": 0
+      },
+      {
+        "pid": 23,
+        "code": 0
+      },
+      {
+        "pid": 22,
+        "code": 0
+      },
+      {
+        "pid": 21,
+        "code": 0
+      },
+      {
+        "pid": 20,
+        "code": 0
+      },
+      {
+        "pid": 29,
+        "code": 0
+      },
+      {
+        "pid": 24,
+        "code": 0
+      },
+      {
+        "pid": 28,
+        "code": 0
+      },
+      {
+        "pid": 27,
+        "code": 0
+      },
+      {
+        "pid": 26,
+        "code": 0
+      },
+      {
+        "pid": 11,
+        "code": 0
+      },
+      {
+        "pid": 25,
+        "code": 0
+      },
+      {
+        "pid": 15,
+        "code": 0
+      },
+      {
+        "pid": 14,
+        "code": 0
+      },
+      {
+        "pid": 7,
+        "code": 0
+      },
+      {
+        "pid": 9,
+        "code": 0
+      },
+      {
+        "pid": 10,
+        "code": 0
+      },
+      {
+        "pid": 13,
+        "code": 0
+      },
+      {
+        "pid": 6,
+        "code": 0
+      },
+      {
+        "pid": 8,
+        "code": 0
+      },
+      {
+        "pid": 30,
+        "code": 0
+      },
+      {
+        "pid": 31,
+        "code": 0
+      },
+      {
+        "pid": 32,
+        "code": 0
+      },
+      {
+        "pid": 12,
+        "code": 0
+      },
+      {
+        "pid": 16,
+        "code": 0
+      },
+      {
+        "pid": 4,
+        "code": 0
+      },
+      {
+        "pid": 3,
+        "code": 0
+      },
+      {
+        "pid": 5,
+        "code": 0
+      }
+    ],
+    "observed_faults": [],
+    "user_output_observed": true,
+    "observed_user_lines": [
+      {
+        "pid": 2,
+        "text": "0002: I am ''"
+      },
+      {
+        "pid": 3,
+        "text": "0003: I am '0'"
+      },
+      {
+        "pid": 4,
+        "text": "0004: I am '1'"
+      },
+      {
+        "pid": 5,
+        "text": "0005: I am '00'"
+      },
+      {
+        "pid": 6,
+        "text": "0006: I am '01'"
+      },
+      {
+        "pid": 7,
+        "text": "0007: I am '10'"
+      },
+      {
+        "pid": 8,
+        "text": "0008: I am '11'"
+      },
+      {
+        "pid": 9,
+        "text": "0009: I am '000'"
+      },
+      {
+        "pid": 10,
+        "text": "000a: I am '001'"
+      },
+      {
+        "pid": 11,
+        "text": "000b: I am '010'"
+      },
+      {
+        "pid": 12,
+        "text": "000c: I am '011'"
+      },
+      {
+        "pid": 13,
+        "text": "000d: I am '100'"
+      },
+      {
+        "pid": 14,
+        "text": "000e: I am '101'"
+      },
+      {
+        "pid": 15,
+        "text": "000f: I am '110'"
+      },
+      {
+        "pid": 16,
+        "text": "0010: I am '111'"
+      },
+      {
+        "pid": 17,
+        "text": "0011: I am '0000'"
+      },
+      {
+        "pid": 18,
+        "text": "0012: I am '0001'"
+      },
+      {
+        "pid": 19,
+        "text": "0013: I am '0010'"
+      },
+      {
+        "pid": 20,
+        "text": "0014: I am '0011'"
+      },
+      {
+        "pid": 21,
+        "text": "0015: I am '0100'"
+      },
+      {
+        "pid": 22,
+        "text": "0016: I am '0101'"
+      },
+      {
+        "pid": 23,
+        "text": "0017: I am '0110'"
+      },
+      {
+        "pid": 24,
+        "text": "0018: I am '0111'"
+      },
+      {
+        "pid": 25,
+        "text": "0019: I am '1000'"
+      },
+      {
+        "pid": 26,
+        "text": "001a: I am '1001'"
+      },
+      {
+        "pid": 27,
+        "text": "001b: I am '1010'"
+      },
+      {
+        "pid": 28,
+        "text": "001c: I am '1011'"
+      },
+      {
+        "pid": 29,
+        "text": "001d: I am '1100'"
+      },
+      {
+        "pid": 30,
+        "text": "001e: I am '1101'"
+      },
+      {
+        "pid": 31,
+        "text": "001f: I am '1110'"
+      },
+      {
+        "pid": 32,
+        "text": "0020: I am '1111'"
+      }
+    ],
+    "policy": "cfs",
+    "iteration": 1,
+    "log": "final-matrix-gcc13-cfs-forktree-r1.log"
+  }
+]

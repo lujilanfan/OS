@@ -1,0 +1,11 @@
+[Test RR Scheduler] PASS
+[Test Stride Scheduler] PASS
+RR: empty/order/arbitrary removal/ownership/slice boundaries PASS
+Stride: wrap/zero priority/nonzero step PASS
+stride weight=1 dispatches=1000
+stride weight=2 dispatches=2000
+stride weight=3 dispatches=3000
+stride weight=4 dispatches=4000
+stride weight=5 dispatches=5000
+Stride: weighted allocations across repeated uint32 wrap PASS
+RR/Stride host tests PASS

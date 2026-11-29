@@ -1,0 +1,80 @@
+rr-hello-r1: PASS
+rr-schedcheck-r1: PASS
+rr-sleeptest-r1: PASS
+rr-schedbench-r1: PASS
+rr-schedbench-r2: PASS
+rr-schedbench-r3: PASS
+stride-hello-r1: PASS
+stride-schedcheck-r1: PASS
+stride-sleeptest-r1: PASS
+stride-schedbench-r1: PASS
+stride-schedbench-r2: PASS
+stride-schedbench-r3: PASS
+fifo-hello-r1: PASS
+fifo-schedcheck-r1: PASS
+fifo-sleeptest-r1: PASS
+fifo-schedbench-r1: PASS
+fifo-schedbench-r2: PASS
+fifo-schedbench-r3: PASS
+sjf-hello-r1: PASS
+sjf-schedcheck-r1: PASS
+sjf-sleeptest-r1: PASS
+sjf-schedbench-r1: PASS
+sjf-schedbench-r2: PASS
+sjf-schedbench-r3: PASS
+srtf-hello-r1: PASS
+srtf-schedcheck-r1: PASS
+srtf-sleeptest-r1: PASS
+srtf-schedbench-r1: PASS
+srtf-schedbench-r2: PASS
+srtf-schedbench-r3: PASS
+priority-hello-r1: PASS
+priority-schedcheck-r1: PASS
+priority-sleeptest-r1: PASS
+priority-schedbench-r1: PASS
+priority-schedbench-r2: PASS
+priority-schedbench-r3: PASS
+mlfq-hello-r1: PASS
+mlfq-schedcheck-r1: PASS
+mlfq-sleeptest-r1: PASS
+mlfq-schedbench-r1: PASS
+mlfq-schedbench-r2: PASS
+mlfq-schedbench-r3: PASS
+cfs-hello-r1: PASS
+cfs-schedcheck-r1: PASS
+cfs-sleeptest-r1: PASS
+cfs-schedbench-r1: PASS
+cfs-schedbench-r2: PASS
+cfs-schedbench-r3: PASS
+rr-fairbench-r1: PASS
+rr-fairbench-r2: PASS
+rr-fairbench-r3: PASS
+rr-priority-r1: PASS
+rr-priority-r2: PASS
+rr-priority-r3: PASS
+rr-yieldbench-r1: PASS
+rr-yieldbench-r2: PASS
+rr-yieldbench-r3: PASS
+rr-cowtest-r1: PASS
+rr-forktree-r1: PASS
+stride-fairbench-r1: PASS
+stride-fairbench-r2: PASS
+stride-fairbench-r3: PASS
+stride-priority-r1: PASS
+stride-priority-r2: PASS
+stride-priority-r3: PASS
+Traceback (most recent call last):
+  File "/mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/verify_lab6.py", line 222, in <module>
+    if __name__=='__main__': raise SystemExit(main())
+                                              ^^^^^^
+  File "/mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/verify_lab6.py", line 216, in main
+    save()
+  File "/mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/code/tools/verify_lab6.py", line 162, in save
+    summary_path.write_text(json.dumps(results,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab6/report/evidence/final-matrix-gcc13-summary.json'

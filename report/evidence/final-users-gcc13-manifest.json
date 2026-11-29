@@ -1,0 +1,542 @@
+{
+  "started_at_utc": "2026-11-28T20:35:39.241272+00:00",
+  "source_sha256": {
+    "CMakeLists.txt": "b03fd8ee5af66eb687312c26f6cc2090f2026c8532070868fdae026c9fc914e7",
+    "Makefile": "2f48fe9ed88fd711bfe087650949eb2e950cc998c7b8fc172f661ffd883d6bf8",
+    "kern/debug/Makefile": "e15668ca416c591d640b13eeaeacf15459c126cfa508a865e0cb8cc40347b8c2",
+    "kern/debug/assert.h": "f0ef76dc9bf6da3e7b4dcb993f43a615b2d962b662a06c054ed56c555ab6374f",
+    "kern/debug/kdebug.c": "2e647a9fe174bf9602f680653175199c82a8004294338c249d674a46890fbd27",
+    "kern/debug/kdebug.h": "629b2ac24b4acc582f331fe22f50d435d4f4d48622120223912fd43f176d80bd",
+    "kern/debug/kmonitor.c": "a2912dcfa2bb020a966ede184400756965e5b118c8c486b16ba4344e23579b44",
+    "kern/debug/kmonitor.h": "a5e9f06f521962fb0d54196e600fe0119e4b121843149110559906a9725c8ed8",
+    "kern/debug/panic.c": "cbd4b6737e98f73c14d78edb9600982f050bdef5ae0e17d2b1597cd8d5a4b337",
+    "kern/debug/stab.h": "1f69b6f76266e2c459b23ac64ca01a77b379e82aea4503f00d8fb19ebb2a3051",
+    "kern/driver/clock.c": "85efde8331785e7ad96b1875b604f79a7fa292a27bb9cba3445b17aff1ef9d9b",
+    "kern/driver/clock.h": "44331de6dd5f9f9a74ba251d291616ecd760638d3068c3b62ea71b15b12a3885",
+    "kern/driver/console.c": "fde1e21f57c65ecd5f31713608fa27731500231c01bdb94d10409afd943c5c38",
+    "kern/driver/console.h": "297d01ad8a2430ae28d42fdc4f644b5ee5cea48db681632e0f8fb27c08409d60",
+    "kern/driver/dtb.c": "a76991a09b802005412d806a3b64d75eaf114246399c84d610dc90df05bd6eae",
+    "kern/driver/dtb.h": "7ecf0e83ba27ce80409bb46c532f278da775731777ff5cb00d7d1c66e17cb2d0",
+    "kern/driver/intr.c": "f9319a63bdc6fc89bf908bb0547055f742e04b8b584e197f67d73d26916d379a",
+    "kern/driver/intr.h": "8fb7063259c1b89195fe218af79731d77013212176bb7fbd245493f034f624de",
+    "kern/driver/kbdreg.h": "7cb8706e7265d85898e8854198621cbf090fddbccee306dffe2475903bacd4dc",
+    "kern/driver/picirq.c": "811e06df8fa8fb707dcef6a8232c04c872df17c55fe8205748216742750a5fe3",
+    "kern/driver/picirq.h": "c9b8f670e49a5aa8fce291135e0bdb1426672192986cba64361354c584ef8a96",
+    "kern/init/entry.S": "869f917336b6277dc7bf1bb07ffbfb920f1c8ee951565e6d237732d4212e501e",
+    "kern/init/init.c": "d3f9b728fb130e1f52b88c6e4e532311c3409122c0b00bb1c91e17cb5a441fc1",
+    "kern/libs/readline.c": "8cc67cd1ee0a33945f03f0d946b6fa341f1dc42f6adaad23cf2404b0bf14bf06",
+    "kern/libs/stdio.c": "7236f93e8ecb66b5ea7ebdeb0e0678233572e53696add2819335f0713280aae7",
+    "kern/mm/best_fit_pmm.c": "ac4da905744f7678ea8c5fb74c0beb131b82f202399569c42840660af9d1fb6e",
+    "kern/mm/best_fit_pmm.h": "7a6ba6aaf9a3a06a359db49f2b178e96351049c07105a437aa890f2ced9205d8",
+    "kern/mm/default_pmm.c": "19e2754621f8ed3526680a08c9d8f686674edd2cff148986bc4635aaf99398b1",
+    "kern/mm/default_pmm.h": "e811b6a142e73cf3cde0c9bffb06ff47980b822653a34ec038f94eeac95c10ea",
+    "kern/mm/kmalloc.c": "d5a1f005d8f3e77a8ad1e0ec28866cdd2ef47eadd89ce27e5eff17164d651dd3",
+    "kern/mm/kmalloc.h": "4b24288a920f9429ebca07518f30a51848d66876f23deee64ea88b1e19fa4c2c",
+    "kern/mm/memlayout.h": "b2b8673b34a8a821067af0adb3bd62713aae1b154bfd75397b99f6d831cadcb3",
+    "kern/mm/mmu.h": "017f15a85ae619dc1c4c1cd62a2f9386c55ef8c10c82a19b93efb5a8237b9804",
+    "kern/mm/pmm.c": "1c0b21e721a14189ef99bb4de9e925e87171f63b82aec10cec72eba2739c2d03",
+    "kern/mm/pmm.h": "d604b9af3305b9b7f99aa4cdd2c9ce8a9926004870196f73b101d6aaf0104667",
+    "kern/mm/vmm.c": "889a66da89869d7471d9934b6afd16cd708d70ccfb16eada82936d0ca8e62909",
+    "kern/mm/vmm.h": "5c2802590b9815abc1ca44e1ff865e8caa1cc4820a21120b1eea42fcc582bd5d",
+    "kern/process/entry.S": "953cb8177ee9503c3c27a77998c3bb8adf986472b78f050eab1ae76cb6eb3430",
+    "kern/process/proc.c": "a8a923cccb4fdcbe8c354fa54342d750327449dd9b6b58058e3d7af177abf0f5",
+    "kern/process/proc.h": "75d7f09b5cce0441a0fc59b826d19509eebdbd6197605744aced28571de87379",
+    "kern/process/switch.S": "dcc619aeeae38cd4b5d6757c0cfb2c87a61a99d52c564f6ad9211b5668a55302",
+    "kern/process/tools/boot.ld": "d42ba7abd94e9bd67879fe6d25165a39b829594d9fe74cadedce359bf4fe2474",
+    "kern/process/tools/function.mk": "9ad77549eddd0e758d25c6ae79ad70aec6a374526548eee0bbbb2f4586bdf8c6",
+    "kern/process/tools/gdbinit": "a0825abc90b386b28e27268558f5be6c66ec8c35a54ab83b538ad0cb7154262e",
+    "kern/process/tools/grade.sh": "891a6ecef67f6d38c3d78411cb8a0fd4ca78d6a97e0987ac5d994660875c7bae",
+    "kern/process/tools/inject.py": "5d0b80ded3fbe59264e9fd55747f376da4ab4a621c250409ac2c677e82395db0",
+    "kern/process/tools/kernel.ld": "28269eb67ed1fd58b333e5f56d5de927b86903b3364f549f097b780710cac6c8",
+    "kern/process/tools/sign.c": "e0224260adec04f09820909279c9c60299220778f27355113cab862f0a370544",
+    "kern/process/tools/test_lab6.c": "c50cca13940c80ef9d8c09c122da395a317d4d39d7fff526f4468eafb341a19f",
+    "kern/process/tools/test_lab6.h": "ac61bb8f97b638b9fdc7c183b21f0f2dc7186d18272d998ac512e36729367c8c",
+    "kern/process/tools/user.ld": "246a8109687dd4e4f0bafb1015443b97d44e771a7203903f92aff95dc59e9ef3",
+    "kern/process/tools/vector.c": "0dca823bd9922bfb98b64dce4b6f157ec881b62c545f152c0e5ec1dbd86e26dc",
+    "kern/schedule/default_sched.c": "061431a5e5673df7863f4815b637c42b7742f46325e0e8f47b43cd3e7525f45e",
+    "kern/schedule/default_sched.h": "a391ff4cff330ae5c204e282d8855b273e7b941ffb977152c668a1871c98ef45",
+    "kern/schedule/default_sched_stride.c": "807ca37c8ba325d36e131592a3145017bf23d343155cf0145fce63ae52053305",
+    "kern/schedule/sched.c": "2bf39af1453a3a01712a6f15f6b063e8c3b47bb92391b537cd2dfa1ea277c4fd",
+    "kern/schedule/sched.h": "64bfe5c355aa69d66600ccbd8268e2f520192a6ccf178841a63720c6c076b0b0",
+    "kern/schedule/sched_basic.c": "c43df762c89d1d3d21d446f798275c8a077e187b09384fe0e1a2cf5f9c211fe6",
+    "kern/schedule/sched_cfs.c": "f09e3977acfc5f312516153d5c621679a94889d2c30c80e4190cc256811ab893",
+    "kern/sync/sync.h": "8e1862bfbfba19922ff626c6ec0998d813da226ff6cd617df300f3b0a9e8a1dd",
+    "kern/syscall/syscall.c": "979b8d35e4a766567f1bd351996e707b7edb1bf91e5d1616e586c3e6e46e441e",
+    "kern/syscall/syscall.h": "e4f8e6761f2739130ed39e921ceffd9bfe67e9414f7788baea9caf7c781e0535",
+    "kern/trap/trap.c": "ae8450526699d0d1c57c31d95c13cf9755c46f08720c0344ef15df62d604554a",
+    "kern/trap/trap.h": "c7f89185f88eca22392407846977457c18b7b872fe5c6e99dc53cee9d14adbea",
+    "kern/trap/trapentry.S": "ff3916db5b5b95b031c37bd80494df9db7a9c729075a98c5c2ed3604c812ba0c",
+    "libs/atomic.h": "c12d8e35e5c8366f32712363d5bb601728f421918da64cec8b46cb75c94384dc",
+    "libs/defs.h": "a48e8b230daf651887d5436b1a06778158f346682c19d175cbf7db1068f23765",
+    "libs/elf.h": "a972e7091c725d6ab60964584f0c279a420c4c8eae636f0956a006ed1dd5cba0",
+    "libs/error.h": "231034b18b057ad601964a9c2bdc9e13e04a7163cb8ab2d4d2a4938b53b6fe3d",
+    "libs/hash.c": "074c4ba1cc8b4ae61b9310a6573d2b0f27a1d15a953793b581fa11584e9a4377",
+    "libs/list.h": "c2daece6dfe0e6cff89ad916320990106d4427700dd578cbb0ca13e0872a331b",
+    "libs/printfmt.c": "e6f1fa40536c66339ce535dffa26a24bf9e38f3c26634571b3ac356a572ef578",
+    "libs/rand.c": "321af0ac77d4691e34ee7758fd43628398ba8747e855bb398ca0ee73a839bf3f",
+    "libs/rbtree.c": "5fe9ec220f7fc79b58e090c0c01adb9be19de8b3495cd6ac848b16844108e32d",
+    "libs/rbtree.h": "17c4c0ed52cb94f64025d4dcfb1d9bf18a3a8b26f528aa92e78739d067a72900",
+    "libs/riscv.h": "171427354a9f5abd2d2c1f55082be3a0e065bbc4ec4aa531623bed4b6e076b5e",
+    "libs/sbi.h": "d454c5adb1745a69b18b2ba90ed7478c21c1c8440b0c5dfd61834761e5dd0f77",
+    "libs/skew_heap.h": "9c90b67950740dd4dd951a3897a4da18a49b9c9334195f782df2b585ff24603f",
+    "libs/stdarg.h": "cca84546fd35d8c9ad0a4e59190b3163b008c3415d4257fc77b971601c51bd81",
+    "libs/stdio.h": "1df893f53b31fb501541e78474420f9177792509f3acd4920abd9ddec1f7f489",
+    "libs/stdlib.h": "547d7c4bae5b3a24ad16462f9ad47c335c12b42e64ddfb8e61ca6045e73c20a6",
+    "libs/string.c": "5a6f6f6ff7b0bc17391d4598f24aa00e0260c4d23a29457d4dfc5010e1dde3cf",
+    "libs/string.h": "1f6f31b99bdada9ea68a277f33f77b74ce27efc522eca72514e2df7eaacead82",
+    "libs/unistd.h": "4e5bc688f0cb902a58433ec09f25fccdb353a58674510b79d5b879ef6c341a7f",
+    "tools/bench_schedulers.c": "297a8da9a4147160d422a6f84e4904bb48f271e7878307dca2a8bed0c5b5d1e0",
+    "tools/benchmark_schedulers.py": "35be819fe484d764b61085c9717cb15b08bb4e464e5e74df3ebbe9a1f8975a40",
+    "tools/boot.ld": "0811a0dc858639a4f697ab23ebc9b0414967dc0e8670757c959d29085508a0e4",
+    "tools/function.mk": "90c3500b1a11343d4b53069349d164ec3de7c1df4b899ba244f9eca689307c47",
+    "tools/gdbinit": "a0825abc90b386b28e27268558f5be6c66ec8c35a54ab83b538ad0cb7154262e",
+    "tools/grade.sh": "2e052c246e07ee45453464336647d57791b43556bc9e00f2cbbb373b42e885c5",
+    "tools/host_support.c": "7a9ede2bc98e44a321c73f3f63610d15938fdc3adef090f13356af64656fedc0",
+    "tools/inject.py": "5d0b80ded3fbe59264e9fd55747f376da4ab4a621c250409ac2c677e82395db0",
+    "tools/kernel.ld": "28269eb67ed1fd58b333e5f56d5de927b86903b3364f549f097b780710cac6c8",
+    "tools/prerequisite_checks.py": "4fdb3b6e55a25c9ebaed7328590f5c46cbaaee852f1087d8abd943dc4778a1bb",
+    "tools/run_host_tests.sh": "bd47175ac880c6c1637493c49d9a8b2b77cd3bd7f21d5b351d7ca12467f9d407",
+    "tools/sign.c": "e0224260adec04f09820909279c9c60299220778f27355113cab862f0a370544",
+    "tools/test_basic.c": "5260669a560fc32c940ab1716ca84d578d1eadba37f30c384b67264725d86f8d",
+    "tools/test_build_switch.py": "4bc7f36b243f753ca33aa2b2b34b9558ad0dc5b3e177871c65233f0654209e0d",
+    "tools/test_cow.c": "3e4e7f9d7f50ae7e60370aa61e518c4d4baa58da5f832bbca1019c82331f1b33",
+    "tools/test_lab6.c": "70d3d95d3c5444d57f600e52f4c777d20c91b1224e2c97fc913a026ae36d2e45",
+    "tools/test_lab6.h": "ac61bb8f97b638b9fdc7c183b21f0f2dc7186d18272d998ac512e36729367c8c",
+    "tools/test_rbtree.c": "ad2d58582ee5ebdb19a846656b6c8a0a901ac65642f1fd5f95fab793fdc7efa3",
+    "tools/test_rr_stride.c": "811ecdcf20e3ee98a0afeba3ff4ab1b083f17d99b51756b76a907ff217e8f728",
+    "tools/test_verify_lab6.py": "5564fe1c35b069d545d710f007fb7c11cb30a2774ad76b584166bd09eb92bf6f",
+    "tools/user.ld": "246a8109687dd4e4f0bafb1015443b97d44e771a7203903f92aff95dc59e9ef3",
+    "tools/vector.c": "0dca823bd9922bfb98b64dce4b6f157ec881b62c545f152c0e5ec1dbd86e26dc",
+    "tools/verify_acceptance.py": "b3e79027b5fc471325aed6a2490dcfce8ed3c50cd908351dcee53a0daef76af4",
+    "tools/verify_lab6.py": "41ef5ae674f4183597ce73536d4c4f3dbf544db5bab7baf625c3c24259940844",
+    "user/badarg.c": "625f644233b370167f94396618cff46e8887a15b9e8595be94e59c887aa98950",
+    "user/badsegment.c": "075f273c58d66dd71843994156a7e90518cd62437a60824576b499f06e171a88",
+    "user/cowtest.c": "32dc30d62790ea19b7d2fb5b83b1d0e5c54724dc2a1ef500cc1bbb78f3e3472d",
+    "user/divzero.c": "9d2098308a01847b7f9e7d4f37c19bf406f76801a8341eaa9e45bcc8ec93ec7d",
+    "user/exectest.c": "f747b09f766c538c9a179e429c5f251b6ff87fef3873c817941d34321e87c8cc",
+    "user/exit.c": "6ebe92966855b04d71ab120416f84e56517cb46db45ad6ce9955a143358313c9",
+    "user/fairbench.c": "1e252f7422afe021bef3bad961e44b472b559bf73c6c8eb769e857a9ee063949",
+    "user/faultread.c": "fc9c7c04eee1488210e513811f90e73f95be00297874f273927aa51dda388a5e",
+    "user/faultreadkernel.c": "2d440d59e6fa07df975fa7185f1f2a0a68d0a4676be9efeb50c861650c2b2974",
+    "user/forktest.c": "0de1c46606bd0f64e4661c67752f9742f97b05ab6fbcaa3309e4d8dded5e0c92",
+    "user/forktree.c": "884fa6ca47cb0ac03a9938dc16c8c495fc1737559b59f88d288d54aabc847124",
+    "user/hello.c": "b32155adce8a84dae11ba7f05431739904e0b08fc94a7a59b111bb8f350b80e6",
+    "user/libs/initcode.S": "05c3c1235bd1bcdba78dd82402469483048cb62c29e93a22154b2fb4426f89bb",
+    "user/libs/panic.c": "9474e9f6ac3604b907c62d2f958c8080662facac6c4a945354ae075932db4827",
+    "user/libs/stdio.c": "66f9a85678d4c71cb3c2d05945fa5c58fc35deabd38e8f13aacab4429da6a124",
+    "user/libs/syscall.c": "b9e6dd8f8dd2dad09b3dee76d5828d3a75a1ac8af10c680a25dcbc90c9d5d387",
+    "user/libs/syscall.h": "e419aad0a1b1c0fa9a193df522c4e0b1664a453f2993b5c5b6b35c601ac7d5d3",
+    "user/libs/ulib.c": "7e8580e4a9e310d37ddbc441a55aa613071c50df0f2aabfa17015059d08b5534",
+    "user/libs/ulib.h": "996c3281a0a6e7ea60787f12174c8c506f2060347baa70c72be31fd37bafd4ff",
+    "user/libs/umain.c": "08542a6143889c0c7ab966ce48bbbc37cc243ddc77e29db7abfb4bab5d3462d2",
+    "user/matrix.c": "76b495f936fe9e4572220ac72f8a36954f5bc59d8472df3ca8e6bb8145baf657",
+    "user/pgdir.c": "683393c6601aa62e1ba98be203431a631da1f150da6c16c7f86fb89fab3b433d",
+    "user/priority.c": "8008f78b23feb4df0afa5ffb578f03871dbb40c4dd5007d92ab576d62edf73da",
+    "user/schedbench.c": "1051afd5db337579fda9b26d2179ce977110ebe9d2fb9aef3abb08ebbae38beb",
+    "user/schedcheck.c": "ab1fe4e5cfc4070a5babb238025ac7fc1bc5a38f1fdd8f620e318ef17f897f43",
+    "user/sleeptest.c": "78fb7cb5e57a9887e50e7ee1b39c47d2681ca49912efdb267625147a7c192843",
+    "user/softint.c": "1d159875a79e2b0655de1d435bfff7da72fd1f191053f90da039d25842ecc841",
+    "user/spin.c": "401509489817dc381b31051277504af13f524b8b385234d5e858a40d2ca12c28",
+    "user/testbss.c": "123d4127872d33c58e8b7eaf30e89e3810b978a611ceffb4bd453c55bf982592",
+    "user/waitkill.c": "f3dc190b9006cada620dde9908d061205edc0c434c8f51c769ddab6b6061fc64",
+    "user/yield.c": "28c1fafac526a4794168132bf28136e247746b6122c83d2c6968ccd727faa116",
+    "user/yieldbench.c": "bd41243ca43de1a4c288b4f3035935369a868ce239c399e9dbb214049db0783a"
+  },
+  "jobs": [
+    [
+      "stride",
+      "badarg"
+    ],
+    [
+      "stride",
+      "badsegment"
+    ],
+    [
+      "stride",
+      "cowtest"
+    ],
+    [
+      "stride",
+      "divzero"
+    ],
+    [
+      "stride",
+      "exectest"
+    ],
+    [
+      "stride",
+      "exit"
+    ],
+    [
+      "stride",
+      "fairbench"
+    ],
+    [
+      "stride",
+      "faultread"
+    ],
+    [
+      "stride",
+      "faultreadkernel"
+    ],
+    [
+      "stride",
+      "forktest"
+    ],
+    [
+      "stride",
+      "forktree"
+    ],
+    [
+      "stride",
+      "hello"
+    ],
+    [
+      "stride",
+      "matrix"
+    ],
+    [
+      "stride",
+      "pgdir"
+    ],
+    [
+      "stride",
+      "priority"
+    ],
+    [
+      "stride",
+      "schedbench"
+    ],
+    [
+      "stride",
+      "schedcheck"
+    ],
+    [
+      "stride",
+      "sleeptest"
+    ],
+    [
+      "stride",
+      "softint"
+    ],
+    [
+      "stride",
+      "spin"
+    ],
+    [
+      "stride",
+      "testbss"
+    ],
+    [
+      "stride",
+      "waitkill"
+    ],
+    [
+      "stride",
+      "yield"
+    ],
+    [
+      "stride",
+      "yieldbench"
+    ]
+  ],
+  "repeat": 1,
+  "tools": {
+    "compiler": {
+      "command": [
+        "/usr/bin/riscv64-unknown-elf-gcc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+    },
+    "qemu": {
+      "command": [
+        "qemu-system-riscv64",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)\nCopyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers"
+    },
+    "make": {
+      "command": [
+        "make",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "GNU Make 4.3\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law."
+    }
+  },
+  "temporary_instrumentation": [
+    "per-PID exit/line observations",
+    "PCB initialization assertions",
+    "Lab5 allocator/COW/fault-injection checks"
+  ],
+  "images": {
+    "stride-badarg-r1": {
+      "bin/ucore.img": "9937b085c901dc91e5b09752f79932a11040944c63a439addadbbd79000fb4d5",
+      "bin/kernel": "486005615ec6f87695dcfc5d5c1fee5111aa12b9d34ad92c3d41457295b32b0d",
+      "obj/__user_badarg.out": "34dfe06188b1dbf0fb9f8c6bca56014827321ca17985f6a2e3ec6ac421f48a8f"
+    },
+    "stride-badsegment-r1": {
+      "bin/ucore.img": "b3af08034a11f865fc2d4009dda2126f818044863e402f6e20f73f3d4bfada82",
+      "bin/kernel": "2d1bf686f48ba6bd149ecb6f0cba12868dd935d17a21521ffe668426219fb59b",
+      "obj/__user_badsegment.out": "86138bf7064243f4eeb9c70fd3c9c80f1088dfd9c0f30a48c5b70aee0704649b"
+    },
+    "stride-cowtest-r1": {
+      "bin/ucore.img": "e3d85a7fa9f24a9d91dd95765a93e8d06a0524a1cdd782b28a62eb056764bc44",
+      "bin/kernel": "70f3adbf358e5f9bdc5cd153acfddd0e23dab9edf80f753986a0878a54a5d5cb",
+      "obj/__user_cowtest.out": "60039434454891e1c7dce3c25b13e73d6695a3fe2a81e2fccd6cf74f85500ddc"
+    },
+    "stride-divzero-r1": {
+      "bin/ucore.img": "a3b5649a939f233f9019869d01dac67ba4045f50d51507671e2abe419ed21e54",
+      "bin/kernel": "92ccd544baffc655738f7371a94927efe2f2a308d30d6d1200bf7e841dcabf00",
+      "obj/__user_divzero.out": "0fbd848232e096d43590ec5aa6bf6651bdfc6e746bf23c7b13127e0c1a43044b"
+    },
+    "stride-exectest-r1": {
+      "bin/ucore.img": "2f4028dc4fa30a41354c0cda87845a0812399a8ec418eb648e99160022a16d7c",
+      "bin/kernel": "f11a84f9d621c486d113f73280f7efe09127b21926fee2ec595f4010e6088524",
+      "obj/__user_exectest.out": "af1ff0c8b7167eb967868ce4a9392839cc4fcbb963aa24bec1d60ae543972c4d"
+    },
+    "stride-exit-r1": {
+      "bin/ucore.img": "c848e14848e09759160456ef549cc7a94ff939ed2fa7bdf5b6255207e633c9c6",
+      "bin/kernel": "429499784f3868600e6d97d63022481e73d79c3ba4d4b8e74ccafc48528bee31",
+      "obj/__user_exit.out": "d41e81c04de9faeb5d04e75dc3c867a13c911d333028acd494649a3a08a9f9af"
+    },
+    "stride-fairbench-r1": {
+      "bin/ucore.img": "7c83fd7b57ee16f4ebdbfe5815ecedbbdc7f43f4533b3c9e7dcd77cb76672502",
+      "bin/kernel": "902228d26992120f11935d555543eede9684ac875ef667af2cd0f539153fd97a",
+      "obj/__user_fairbench.out": "a595c1ea39bc034bf7665d19ae57943a8bb2d5ae6a16e6e93208372715f2d731"
+    },
+    "stride-faultread-r1": {
+      "bin/ucore.img": "6ec1355183cd2bd7398cb7225e4782fddfd977d1e10fc2f357dbd612c7721b1c",
+      "bin/kernel": "db4024a5ed0f426f1bbbf81212b03a8f267bc93b33b0a77e9fe2a66bbb3aa788",
+      "obj/__user_faultread.out": "d2a8593b8cbf5861d11d9cedfe2060e0f43da6e637496c3be3cab9caf4051f70"
+    },
+    "stride-faultreadkernel-r1": {
+      "bin/ucore.img": "b3310f15efb9e8863d756dc7c452f8016a6c463e5665ffb278d8b3638abc5829",
+      "bin/kernel": "ce7de5feec4890079a1bb776d637f3c9fd6f14c81cb093a09c998a2a67a1118f",
+      "obj/__user_faultreadkernel.out": "22a12c0196748aa00ea30b9bb131023301ab31ed7f9a4586591d88b7bce7d951"
+    },
+    "stride-forktest-r1": {
+      "bin/ucore.img": "c9957dbb16cf51a7a8c56fcd998424485442e8db8df972e5f006a57775100f49",
+      "bin/kernel": "af4fc0ec615403dac8bb9930cd177ecb94ed638e9809f1bbf83919bc4cc727c1",
+      "obj/__user_forktest.out": "01fa4ae068a78f38eb93036958e917809b043644221fb1d2f21716fcd6927a96"
+    },
+    "stride-forktree-r1": {
+      "bin/ucore.img": "a3a79a2f160a4b402c291815cd180e0744f2fc1e7a67dee3803af9cb3b894045",
+      "bin/kernel": "c720019a57a55875b23840f67b6fc56ee1bac715606f0a251e4c424c8d9b1810",
+      "obj/__user_forktree.out": "44811c078d02da1576e5217272ca9aef2583f86f4e892fe9e046605a8741c23b"
+    },
+    "stride-hello-r1": {
+      "bin/ucore.img": "c0eea70c641a12ca25821b0ae817cfd34c13738d64b85e8057f7c120683a83c8",
+      "bin/kernel": "f6e1f8792abe59ddfd8dd60d4df78fac002468db555dc9efebbbff154ac5fb2a",
+      "obj/__user_hello.out": "25f6eaadcf372304141c4137314c4da1d729c9abf63af674cb1743f31ad308c6"
+    },
+    "stride-matrix-r1": {
+      "bin/ucore.img": "bd2e5421964cf4303d845bb9597e96f3af40fac4822175595bcbb63602a43239",
+      "bin/kernel": "a5168514ee0565178ba6ca451c42631fd3f67f5611fcc47f0dceeaa7b7bfd465",
+      "obj/__user_matrix.out": "1b41a1c24dcf7de46e1f23ff86e2cc2bb57ba54274d9eede09d02f3b7921bba6"
+    },
+    "stride-pgdir-r1": {
+      "bin/ucore.img": "21931d525ca89640cfb40858ae508a16ad2d6391f01a47b90a96632c64597f50",
+      "bin/kernel": "bc575d355fbf6d95ae53d7fe0d4d7f936bdf21387bbce68f4fe6c17f96136e8f",
+      "obj/__user_pgdir.out": "8346531b1bbd06ebce9170572d11069ad57642ecb503eec5a85aab72431d9c45"
+    },
+    "stride-priority-r1": {
+      "bin/ucore.img": "5f91295cf7106804b8ee61110ccabe2e2297b57436b447c1e6e53d93f3f69d80",
+      "bin/kernel": "cb9dde1d686650d511de88f76afa22df1e91d71051d6df83062b2d237b7a9131",
+      "obj/__user_priority.out": "92f818e0e895b4bd03994373f870e6b292c22f4641b6fa2d1f7625fa91a929bc"
+    },
+    "stride-schedbench-r1": {
+      "bin/ucore.img": "42271a89e81ebf9313583067f82a4c70821fe2ac35b5f3dc1d4d6715c26d3178",
+      "bin/kernel": "4c33d53d6d5366db7cd4d477abb6b67f82382a973f92c2dd0717ef5a3b3415c0",
+      "obj/__user_schedbench.out": "b4e6119a99097a3908bc74d7406e1d1928730d047fb70a8eca7e79383c3a8ce0"
+    },
+    "stride-schedcheck-r1": {
+      "bin/ucore.img": "847463b7e080a13e68a20803bc81b7ca45f7b919e4c210eba0aa3a55f86a245f",
+      "bin/kernel": "704788353fd39849e3f88c1a022d4c62080ad97cf913c7c9babdab7c9fcb7e56",
+      "obj/__user_schedcheck.out": "a02fb83dbb4ad3c50a7468fe0d7c72ee02825daa6957778ee659c84ce4d605fc"
+    },
+    "stride-sleeptest-r1": {
+      "bin/ucore.img": "5435715e9ea99d9b4f553ff8dfc809e9e4e7f1fdc2cb84b1ef0d76a5dbc9c3c8",
+      "bin/kernel": "b2a550c1a0d74b33f6f98ca3f92b19b402e70630a9e756432a63669b7a816491",
+      "obj/__user_sleeptest.out": "278e11e42833d0d54e6237660cc9adcb70c2b3bb7ac40c9f66981ef45f301193"
+    },
+    "stride-softint-r1": {
+      "bin/ucore.img": "c17810fc6258891a85bd391764fae09fbb87a6a80f6c650d46334d891dfcbf95",
+      "bin/kernel": "5433c29818b138d7810b5d0cc8992d10efe522d6aa375fcfcab0c9c89b840c14",
+      "obj/__user_softint.out": "cb159591d9c23c9d044e7b90fb8ce1c078c2b119a10722c5412be76fc9715ee6"
+    },
+    "stride-spin-r1": {
+      "bin/ucore.img": "1b7e7c36b278834ec26cc3d67d5fdd63b15d0b82f07803c383c5591155e0ec44",
+      "bin/kernel": "98cc2f34618eecc4bed810c30f9c8f295ae72096a05bc9c641f457fb63653c94",
+      "obj/__user_spin.out": "9ca22f4280853803bcb6b3f2709418aa8abdfec2f230a8e383e061ecc137ec28"
+    },
+    "stride-testbss-r1": {
+      "bin/ucore.img": "beeb17157393f294951f4a5739b38ceda04e6ddb10963e3065dcabef15e2ced9",
+      "bin/kernel": "99b8b0def0d2b9ba56e7c4288601d648a63d2406ca3910b0a5512139fea051b0",
+      "obj/__user_testbss.out": "7d21bcfefee6e38246ce27617b08b323ca052c45de448b150e7e588039b883bd"
+    },
+    "stride-waitkill-r1": {
+      "bin/ucore.img": "a92679ea20ba0ebdea3fe665b4f1ee4739b9b68fae65ab848439877a12a82e3c",
+      "bin/kernel": "b047cf1856cf54349ea130e7a592d6f7d6d1a73983d6cd9329e888c6c85639e2",
+      "obj/__user_waitkill.out": "712f9afcabd12cfe924542241f7c0d01c30b5ec7764c96b736785032435c26ab"
+    },
+    "stride-yield-r1": {
+      "bin/ucore.img": "c631deda96099a11300d22b9a8ca1d259adcb1d0836236e1166c47a0a1ad64b1",
+      "bin/kernel": "0808b7dccbbbb81f14391fd22a3cabd4fbcac676eef59879e37bcf330643c537",
+      "obj/__user_yield.out": "f768a056954bee72121ca7c9ba0d2a06568bfe912ced55a4ffd317f0d0f9e5b3"
+    },
+    "stride-yieldbench-r1": {
+      "bin/ucore.img": "047ffe3936112e570759d2ef1a2dd409cc6edbf599f71ba6c294a777c947f224",
+      "bin/kernel": "625a382fb1ff2f216665b400e11beeadab56e467a5bd5ce35f26424ae2521a9c",
+      "obj/__user_yieldbench.out": "c31840cad59a8ae1eb3ddd8f7ed129be2680089978802b617017df1a5b98d023"
+    }
+  },
+  "temporary_source_sha256": {
+    "CMakeLists.txt": "b03fd8ee5af66eb687312c26f6cc2090f2026c8532070868fdae026c9fc914e7",
+    "Makefile": "2f48fe9ed88fd711bfe087650949eb2e950cc998c7b8fc172f661ffd883d6bf8",
+    "kern/debug/Makefile": "e15668ca416c591d640b13eeaeacf15459c126cfa508a865e0cb8cc40347b8c2",
+    "kern/debug/assert.h": "f0ef76dc9bf6da3e7b4dcb993f43a615b2d962b662a06c054ed56c555ab6374f",
+    "kern/debug/kdebug.c": "2e647a9fe174bf9602f680653175199c82a8004294338c249d674a46890fbd27",
+    "kern/debug/kdebug.h": "629b2ac24b4acc582f331fe22f50d435d4f4d48622120223912fd43f176d80bd",
+    "kern/debug/kmonitor.c": "a2912dcfa2bb020a966ede184400756965e5b118c8c486b16ba4344e23579b44",
+    "kern/debug/kmonitor.h": "a5e9f06f521962fb0d54196e600fe0119e4b121843149110559906a9725c8ed8",
+    "kern/debug/panic.c": "cbd4b6737e98f73c14d78edb9600982f050bdef5ae0e17d2b1597cd8d5a4b337",
+    "kern/debug/stab.h": "1f69b6f76266e2c459b23ac64ca01a77b379e82aea4503f00d8fb19ebb2a3051",
+    "kern/driver/clock.c": "85efde8331785e7ad96b1875b604f79a7fa292a27bb9cba3445b17aff1ef9d9b",
+    "kern/driver/clock.h": "44331de6dd5f9f9a74ba251d291616ecd760638d3068c3b62ea71b15b12a3885",
+    "kern/driver/console.c": "fde1e21f57c65ecd5f31713608fa27731500231c01bdb94d10409afd943c5c38",
+    "kern/driver/console.h": "297d01ad8a2430ae28d42fdc4f644b5ee5cea48db681632e0f8fb27c08409d60",
+    "kern/driver/dtb.c": "a76991a09b802005412d806a3b64d75eaf114246399c84d610dc90df05bd6eae",
+    "kern/driver/dtb.h": "7ecf0e83ba27ce80409bb46c532f278da775731777ff5cb00d7d1c66e17cb2d0",
+    "kern/driver/intr.c": "f9319a63bdc6fc89bf908bb0547055f742e04b8b584e197f67d73d26916d379a",
+    "kern/driver/intr.h": "8fb7063259c1b89195fe218af79731d77013212176bb7fbd245493f034f624de",
+    "kern/driver/kbdreg.h": "7cb8706e7265d85898e8854198621cbf090fddbccee306dffe2475903bacd4dc",
+    "kern/driver/picirq.c": "811e06df8fa8fb707dcef6a8232c04c872df17c55fe8205748216742750a5fe3",
+    "kern/driver/picirq.h": "c9b8f670e49a5aa8fce291135e0bdb1426672192986cba64361354c584ef8a96",
+    "kern/init/entry.S": "869f917336b6277dc7bf1bb07ffbfb920f1c8ee951565e6d237732d4212e501e",
+    "kern/init/init.c": "7544ed33a7eda787b05e5806e35377aca14643c1be89674e719e1c8390c9d418",
+    "kern/libs/readline.c": "8cc67cd1ee0a33945f03f0d946b6fa341f1dc42f6adaad23cf2404b0bf14bf06",
+    "kern/libs/stdio.c": "7236f93e8ecb66b5ea7ebdeb0e0678233572e53696add2819335f0713280aae7",
+    "kern/mm/best_fit_pmm.c": "ac4da905744f7678ea8c5fb74c0beb131b82f202399569c42840660af9d1fb6e",
+    "kern/mm/best_fit_pmm.h": "7a6ba6aaf9a3a06a359db49f2b178e96351049c07105a437aa890f2ced9205d8",
+    "kern/mm/default_pmm.c": "19e2754621f8ed3526680a08c9d8f686674edd2cff148986bc4635aaf99398b1",
+    "kern/mm/default_pmm.h": "e811b6a142e73cf3cde0c9bffb06ff47980b822653a34ec038f94eeac95c10ea",
+    "kern/mm/kmalloc.c": "d5a1f005d8f3e77a8ad1e0ec28866cdd2ef47eadd89ce27e5eff17164d651dd3",
+    "kern/mm/kmalloc.h": "4b24288a920f9429ebca07518f30a51848d66876f23deee64ea88b1e19fa4c2c",
+    "kern/mm/memlayout.h": "b2b8673b34a8a821067af0adb3bd62713aae1b154bfd75397b99f6d831cadcb3",
+    "kern/mm/mmu.h": "017f15a85ae619dc1c4c1cd62a2f9386c55ef8c10c82a19b93efb5a8237b9804",
+    "kern/mm/pmm.c": "1c0b21e721a14189ef99bb4de9e925e87171f63b82aec10cec72eba2739c2d03",
+    "kern/mm/pmm.h": "d604b9af3305b9b7f99aa4cdd2c9ce8a9926004870196f73b101d6aaf0104667",
+    "kern/mm/test_cow.c": "3e4e7f9d7f50ae7e60370aa61e518c4d4baa58da5f832bbca1019c82331f1b33",
+    "kern/mm/vmm.c": "889a66da89869d7471d9934b6afd16cd708d70ccfb16eada82936d0ca8e62909",
+    "kern/mm/vmm.h": "5c2802590b9815abc1ca44e1ff865e8caa1cc4820a21120b1eea42fcc582bd5d",
+    "kern/process/entry.S": "953cb8177ee9503c3c27a77998c3bb8adf986472b78f050eab1ae76cb6eb3430",
+    "kern/process/proc.c": "5e8dce0eb953ae960d5e88bbff99563e41cfac436942fc3d77aae29788ef3097",
+    "kern/process/proc.h": "46ddd0ddc0d763c2b6d6f274383e5f856eecc653e40200e389e11423638b5883",
+    "kern/process/switch.S": "dcc619aeeae38cd4b5d6757c0cfb2c87a61a99d52c564f6ad9211b5668a55302",
+    "kern/process/tools/boot.ld": "d42ba7abd94e9bd67879fe6d25165a39b829594d9fe74cadedce359bf4fe2474",
+    "kern/process/tools/function.mk": "9ad77549eddd0e758d25c6ae79ad70aec6a374526548eee0bbbb2f4586bdf8c6",
+    "kern/process/tools/gdbinit": "a0825abc90b386b28e27268558f5be6c66ec8c35a54ab83b538ad0cb7154262e",
+    "kern/process/tools/grade.sh": "891a6ecef67f6d38c3d78411cb8a0fd4ca78d6a97e0987ac5d994660875c7bae",
+    "kern/process/tools/inject.py": "5d0b80ded3fbe59264e9fd55747f376da4ab4a621c250409ac2c677e82395db0",
+    "kern/process/tools/kernel.ld": "28269eb67ed1fd58b333e5f56d5de927b86903b3364f549f097b780710cac6c8",
+    "kern/process/tools/sign.c": "e0224260adec04f09820909279c9c60299220778f27355113cab862f0a370544",
+    "kern/process/tools/test_lab6.c": "c50cca13940c80ef9d8c09c122da395a317d4d39d7fff526f4468eafb341a19f",
+    "kern/process/tools/test_lab6.h": "ac61bb8f97b638b9fdc7c183b21f0f2dc7186d18272d998ac512e36729367c8c",
+    "kern/process/tools/user.ld": "246a8109687dd4e4f0bafb1015443b97d44e771a7203903f92aff95dc59e9ef3",
+    "kern/process/tools/vector.c": "0dca823bd9922bfb98b64dce4b6f157ec881b62c545f152c0e5ec1dbd86e26dc",
+    "kern/schedule/default_sched.c": "061431a5e5673df7863f4815b637c42b7742f46325e0e8f47b43cd3e7525f45e",
+    "kern/schedule/default_sched.h": "a391ff4cff330ae5c204e282d8855b273e7b941ffb977152c668a1871c98ef45",
+    "kern/schedule/default_sched_stride.c": "807ca37c8ba325d36e131592a3145017bf23d343155cf0145fce63ae52053305",
+    "kern/schedule/sched.c": "2bf39af1453a3a01712a6f15f6b063e8c3b47bb92391b537cd2dfa1ea277c4fd",
+    "kern/schedule/sched.h": "64bfe5c355aa69d66600ccbd8268e2f520192a6ccf178841a63720c6c076b0b0",
+    "kern/schedule/sched_basic.c": "c43df762c89d1d3d21d446f798275c8a077e187b09384fe0e1a2cf5f9c211fe6",
+    "kern/schedule/sched_cfs.c": "f09e3977acfc5f312516153d5c621679a94889d2c30c80e4190cc256811ab893",
+    "kern/sync/sync.h": "8e1862bfbfba19922ff626c6ec0998d813da226ff6cd617df300f3b0a9e8a1dd",
+    "kern/syscall/syscall.c": "f6bd1750139b9712772939ab3807306df48209da8a2c52fac90962f4e181d711",
+    "kern/syscall/syscall.h": "e4f8e6761f2739130ed39e921ceffd9bfe67e9414f7788baea9caf7c781e0535",
+    "kern/trap/trap.c": "ae8450526699d0d1c57c31d95c13cf9755c46f08720c0344ef15df62d604554a",
+    "kern/trap/trap.h": "c7f89185f88eca22392407846977457c18b7b872fe5c6e99dc53cee9d14adbea",
+    "kern/trap/trapentry.S": "ff3916db5b5b95b031c37bd80494df9db7a9c729075a98c5c2ed3604c812ba0c",
+    "libs/atomic.h": "c12d8e35e5c8366f32712363d5bb601728f421918da64cec8b46cb75c94384dc",
+    "libs/defs.h": "a48e8b230daf651887d5436b1a06778158f346682c19d175cbf7db1068f23765",
+    "libs/elf.h": "a972e7091c725d6ab60964584f0c279a420c4c8eae636f0956a006ed1dd5cba0",
+    "libs/error.h": "231034b18b057ad601964a9c2bdc9e13e04a7163cb8ab2d4d2a4938b53b6fe3d",
+    "libs/hash.c": "074c4ba1cc8b4ae61b9310a6573d2b0f27a1d15a953793b581fa11584e9a4377",
+    "libs/list.h": "c2daece6dfe0e6cff89ad916320990106d4427700dd578cbb0ca13e0872a331b",
+    "libs/printfmt.c": "e6f1fa40536c66339ce535dffa26a24bf9e38f3c26634571b3ac356a572ef578",
+    "libs/rand.c": "321af0ac77d4691e34ee7758fd43628398ba8747e855bb398ca0ee73a839bf3f",
+    "libs/rbtree.c": "5fe9ec220f7fc79b58e090c0c01adb9be19de8b3495cd6ac848b16844108e32d",
+    "libs/rbtree.h": "17c4c0ed52cb94f64025d4dcfb1d9bf18a3a8b26f528aa92e78739d067a72900",
+    "libs/riscv.h": "171427354a9f5abd2d2c1f55082be3a0e065bbc4ec4aa531623bed4b6e076b5e",
+    "libs/sbi.h": "d454c5adb1745a69b18b2ba90ed7478c21c1c8440b0c5dfd61834761e5dd0f77",
+    "libs/skew_heap.h": "9c90b67950740dd4dd951a3897a4da18a49b9c9334195f782df2b585ff24603f",
+    "libs/stdarg.h": "cca84546fd35d8c9ad0a4e59190b3163b008c3415d4257fc77b971601c51bd81",
+    "libs/stdio.h": "1df893f53b31fb501541e78474420f9177792509f3acd4920abd9ddec1f7f489",
+    "libs/stdlib.h": "547d7c4bae5b3a24ad16462f9ad47c335c12b42e64ddfb8e61ca6045e73c20a6",
+    "libs/string.c": "5a6f6f6ff7b0bc17391d4598f24aa00e0260c4d23a29457d4dfc5010e1dde3cf",
+    "libs/string.h": "1f6f31b99bdada9ea68a277f33f77b74ce27efc522eca72514e2df7eaacead82",
+    "libs/unistd.h": "4e5bc688f0cb902a58433ec09f25fccdb353a58674510b79d5b879ef6c341a7f",
+    "tools/bench_schedulers.c": "297a8da9a4147160d422a6f84e4904bb48f271e7878307dca2a8bed0c5b5d1e0",
+    "tools/benchmark_schedulers.py": "35be819fe484d764b61085c9717cb15b08bb4e464e5e74df3ebbe9a1f8975a40",
+    "tools/boot.ld": "0811a0dc858639a4f697ab23ebc9b0414967dc0e8670757c959d29085508a0e4",
+    "tools/function.mk": "90c3500b1a11343d4b53069349d164ec3de7c1df4b899ba244f9eca689307c47",
+    "tools/gdbinit": "a0825abc90b386b28e27268558f5be6c66ec8c35a54ab83b538ad0cb7154262e",
+    "tools/grade.sh": "2e052c246e07ee45453464336647d57791b43556bc9e00f2cbbb373b42e885c5",
+    "tools/host_support.c": "7a9ede2bc98e44a321c73f3f63610d15938fdc3adef090f13356af64656fedc0",
+    "tools/inject.py": "5d0b80ded3fbe59264e9fd55747f376da4ab4a621c250409ac2c677e82395db0",
+    "tools/kernel.ld": "28269eb67ed1fd58b333e5f56d5de927b86903b3364f549f097b780710cac6c8",
+    "tools/prerequisite_checks.py": "4fdb3b6e55a25c9ebaed7328590f5c46cbaaee852f1087d8abd943dc4778a1bb",
+    "tools/run_host_tests.sh": "bd47175ac880c6c1637493c49d9a8b2b77cd3bd7f21d5b351d7ca12467f9d407",
+    "tools/sign.c": "e0224260adec04f09820909279c9c60299220778f27355113cab862f0a370544",
+    "tools/test_basic.c": "5260669a560fc32c940ab1716ca84d578d1eadba37f30c384b67264725d86f8d",
+    "tools/test_build_switch.py": "4bc7f36b243f753ca33aa2b2b34b9558ad0dc5b3e177871c65233f0654209e0d",
+    "tools/test_cow.c": "3e4e7f9d7f50ae7e60370aa61e518c4d4baa58da5f832bbca1019c82331f1b33",
+    "tools/test_lab6.c": "70d3d95d3c5444d57f600e52f4c777d20c91b1224e2c97fc913a026ae36d2e45",
+    "tools/test_lab6.h": "ac61bb8f97b638b9fdc7c183b21f0f2dc7186d18272d998ac512e36729367c8c",
+    "tools/test_rbtree.c": "ad2d58582ee5ebdb19a846656b6c8a0a901ac65642f1fd5f95fab793fdc7efa3",
+    "tools/test_rr_stride.c": "811ecdcf20e3ee98a0afeba3ff4ab1b083f17d99b51756b76a907ff217e8f728",
+    "tools/test_verify_lab6.py": "5564fe1c35b069d545d710f007fb7c11cb30a2774ad76b584166bd09eb92bf6f",
+    "tools/user.ld": "246a8109687dd4e4f0bafb1015443b97d44e771a7203903f92aff95dc59e9ef3",
+    "tools/vector.c": "0dca823bd9922bfb98b64dce4b6f157ec881b62c545f152c0e5ec1dbd86e26dc",
+    "tools/verify_acceptance.py": "b3e79027b5fc471325aed6a2490dcfce8ed3c50cd908351dcee53a0daef76af4",
+    "tools/verify_lab6.py": "41ef5ae674f4183597ce73536d4c4f3dbf544db5bab7baf625c3c24259940844",
+    "user/badarg.c": "625f644233b370167f94396618cff46e8887a15b9e8595be94e59c887aa98950",
+    "user/badsegment.c": "075f273c58d66dd71843994156a7e90518cd62437a60824576b499f06e171a88",
+    "user/cowtest.c": "32dc30d62790ea19b7d2fb5b83b1d0e5c54724dc2a1ef500cc1bbb78f3e3472d",
+    "user/divzero.c": "9d2098308a01847b7f9e7d4f37c19bf406f76801a8341eaa9e45bcc8ec93ec7d",
+    "user/exectest.c": "f747b09f766c538c9a179e429c5f251b6ff87fef3873c817941d34321e87c8cc",
+    "user/exit.c": "6ebe92966855b04d71ab120416f84e56517cb46db45ad6ce9955a143358313c9",
+    "user/fairbench.c": "1e252f7422afe021bef3bad961e44b472b559bf73c6c8eb769e857a9ee063949",
+    "user/faultread.c": "fc9c7c04eee1488210e513811f90e73f95be00297874f273927aa51dda388a5e",
+    "user/faultreadkernel.c": "2d440d59e6fa07df975fa7185f1f2a0a68d0a4676be9efeb50c861650c2b2974",
+    "user/forktest.c": "0de1c46606bd0f64e4661c67752f9742f97b05ab6fbcaa3309e4d8dded5e0c92",
+    "user/forktree.c": "884fa6ca47cb0ac03a9938dc16c8c495fc1737559b59f88d288d54aabc847124",
+    "user/hello.c": "b32155adce8a84dae11ba7f05431739904e0b08fc94a7a59b111bb8f350b80e6",
+    "user/libs/initcode.S": "05c3c1235bd1bcdba78dd82402469483048cb62c29e93a22154b2fb4426f89bb",
+    "user/libs/panic.c": "9474e9f6ac3604b907c62d2f958c8080662facac6c4a945354ae075932db4827",
+    "user/libs/stdio.c": "66f9a85678d4c71cb3c2d05945fa5c58fc35deabd38e8f13aacab4429da6a124",
+    "user/libs/syscall.c": "b9e6dd8f8dd2dad09b3dee76d5828d3a75a1ac8af10c680a25dcbc90c9d5d387",
+    "user/libs/syscall.h": "e419aad0a1b1c0fa9a193df522c4e0b1664a453f2993b5c5b6b35c601ac7d5d3",
+    "user/libs/ulib.c": "7e8580e4a9e310d37ddbc441a55aa613071c50df0f2aabfa17015059d08b5534",
+    "user/libs/ulib.h": "996c3281a0a6e7ea60787f12174c8c506f2060347baa70c72be31fd37bafd4ff",
+    "user/libs/umain.c": "08542a6143889c0c7ab966ce48bbbc37cc243ddc77e29db7abfb4bab5d3462d2",
+    "user/matrix.c": "76b495f936fe9e4572220ac72f8a36954f5bc59d8472df3ca8e6bb8145baf657",
+    "user/pgdir.c": "683393c6601aa62e1ba98be203431a631da1f150da6c16c7f86fb89fab3b433d",
+    "user/priority.c": "8008f78b23feb4df0afa5ffb578f03871dbb40c4dd5007d92ab576d62edf73da",
+    "user/schedbench.c": "1051afd5db337579fda9b26d2179ce977110ebe9d2fb9aef3abb08ebbae38beb",
+    "user/schedcheck.c": "ab1fe4e5cfc4070a5babb238025ac7fc1bc5a38f1fdd8f620e318ef17f897f43",
+    "user/sleeptest.c": "78fb7cb5e57a9887e50e7ee1b39c47d2681ca49912efdb267625147a7c192843",
+    "user/softint.c": "1d159875a79e2b0655de1d435bfff7da72fd1f191053f90da039d25842ecc841",
+    "user/spin.c": "401509489817dc381b31051277504af13f524b8b385234d5e858a40d2ca12c28",
+    "user/testbss.c": "123d4127872d33c58e8b7eaf30e89e3810b978a611ceffb4bd453c55bf982592",
+    "user/waitkill.c": "f3dc190b9006cada620dde9908d061205edc0c434c8f51c769ddab6b6061fc64",
+    "user/yield.c": "28c1fafac526a4794168132bf28136e247746b6122c83d2c6968ccd727faa116",
+    "user/yieldbench.c": "bd41243ca43de1a4c288b4f3035935369a868ce239c399e9dbb214049db0783a"
+  },
+  "completed_at_utc": "2026-11-28T20:36:00.048977+00:00",
+  "source_unchanged_during_run": true
+}

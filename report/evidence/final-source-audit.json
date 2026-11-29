@@ -1,0 +1,16 @@
+{
+  "tools/test_lab6.c": {
+    "same_as_course_original": true,
+    "sha256": "70d3d95d3c5444d57f600e52f4c777d20c91b1224e2c97fc913a026ae36d2e45"
+  },
+  "tools/test_lab6.h": {
+    "same_as_course_original": true,
+    "sha256": "ac61bb8f97b638b9fdc7c183b21f0f2dc7186d18272d998ac512e36729367c8c"
+  },
+  "tools/inject.py": {
+    "same_as_course_original": true,
+    "sha256": "5d0b80ded3fbe59264e9fd55747f376da4ab4a621c250409ac2c677e82395db0"
+  },
+  "source_matches_final_acceptance": true,
+  "no_production_test_hooks": true
+}

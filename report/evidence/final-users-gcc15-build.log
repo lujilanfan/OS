@@ -1,5 +1,9 @@
-+ cc kern/init/entry.S
+
+COMMAND: make -j4 SCHED=stride build-badarg
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
 + cc kern/init/init.c
+
 + cc kern/libs/readline.c
 + cc kern/libs/stdio.c
 + cc kern/debug/kdebug.c
@@ -21,11 +25,16 @@
 + cc kern/process/entry.S
 + cc kern/process/proc.c
 + cc kern/process/switch.S
++ cc kern/schedule/default_sched.c
++ cc kern/schedule/default_sched_stride.c
 + cc kern/schedule/sched.c
++ cc kern/schedule/sched_basic.c
++ cc kern/schedule/sched_cfs.c
 + cc kern/syscall/syscall.c
 + cc libs/hash.c
 + cc libs/printfmt.c
 + cc libs/rand.c
++ cc libs/rbtree.c
 + cc libs/string.c
 + cc user/badarg.c
 + cc user/libs/initcode.S
@@ -39,17 +48,24 @@
 + cc user/divzero.c
 + cc user/exectest.c
 + cc user/exit.c
++ cc user/fairbench.c
 + cc user/faultread.c
 + cc user/faultreadkernel.c
 + cc user/forktest.c
 + cc user/forktree.c
 + cc user/hello.c
++ cc user/matrix.c
 + cc user/pgdir.c
++ cc user/priority.c
++ cc user/schedbench.c
++ cc user/schedcheck.c
++ cc user/sleeptest.c
 + cc user/softint.c
 + cc user/spin.c
 + cc user/testbss.c
 + cc user/waitkill.c
 + cc user/yield.c
++ cc user/yieldbench.c
 user/testbss.c: In function 'main':
 user/testbss.c:29:13: warning: array subscript 1049600 is above array bounds of 'uint32_t[1048576]' {aka 'unsigned int[1048576]'} [-Warray-bounds=]
    29 |     bigarray[ARRAYSIZE + 1024] = 0;
@@ -58,38 +74,141 @@ user/testbss.c:6:10: note: while referencing 'bigarray'
     6 | uint32_t bigarray[ARRAYSIZE];
       |          ^~~~~~~~
 + ld bin/kernel
-riscv64-unknown-elf-objcopy bin/kernel --strip-all -O binary bin/ucore.img
+
+COMMAND: make -j4 SCHED=stride build-badsegment
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
 + cc kern/process/proc.c
 + ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-cowtest
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
 + cc kern/process/proc.c
 + ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-divzero
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
 + cc kern/process/proc.c
 + ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-exectest
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
 + cc kern/process/proc.c
 + ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-exit
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
 + cc kern/process/proc.c
 + ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-fairbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
 + cc kern/process/proc.c
 + ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-faultread
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
 + cc kern/process/proc.c
 + ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-faultreadkernel
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
 + cc kern/process/proc.c
 + ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-forktest
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
 + cc kern/process/proc.c
 + ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-forktree
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
 + cc kern/process/proc.c
 + ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-hello
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
 + cc kern/process/proc.c
 + ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-matrix
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
 + cc kern/process/proc.c
 + ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-pgdir
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
 + cc kern/process/proc.c
 + ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-priority
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
 + cc kern/process/proc.c
 + ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-schedbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
 + cc kern/process/proc.c
 + ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-schedcheck
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
 + cc kern/process/proc.c
 + ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-sleeptest
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-softint
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-spin
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-testbss
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-waitkill
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-yield
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
++ cc kern/process/proc.c
++ ld bin/kernel
+
+COMMAND: make -j4 SCHED=stride build-yieldbench
+# TEST/TESTSTART change with build-%%; invalidate every derived image even
+# when Windows/WSL timestamp drift makes an older output appear newer.
 + cc kern/process/proc.c
 + ld bin/kernel
