@@ -17,7 +17,7 @@
 | `实验要求/实验讲解/4.png` | 不能仅调用 do_execve；应构造内核栈顶 Trap frame 并走 __trapret/sret；正确入口、用户栈、特权位 | `kernel_execve`、`load_icode`、`forkrets`、`RESTORE_ALL` | hello、exectest 的有效 ELF 执行；双重 GDB 的 sret 观察 |
 | `实验要求/实验讲解/5.png` | 通过 sscratch 切换用户/内核栈，保存完整现场并按 SPP 区分返回路径 | `kern/trap/trapentry.S` 的 SAVE_ALL/RESTORE_ALL，`trap.c` 的嵌套 tf 管理 | 连续系统调用、时钟抢占、嵌套 fork/COW 和双重 GDB 寄存器记录 |
 | `实验要求/实验讲解/6.png` | exit/wait 分两阶段回收、僵尸、父进程唤醒、子进程过继与调度 | `do_exit`、`do_wait`、`do_kill`、`schedule`；主报告退出模块 | exit、spin、waitkill、forktree；init 进程数和内存恢复断言 |
-| `实验要求/实验讲解/7.png` | guest 与 host 双重 GDB 跟踪 ecall/sret；加载用户符号；解释 QEMU 源码与 TCG；记录调试问题和模型交互 | `debug-gdb.md`、`tools/debug_lab5.py`、`tools/debug_lab5_prepare.sh`；本清单第 5 节 | `evidence/debug/` 中 metadata、两份 GDB 日志与串口日志 |
+| `实验要求/实验讲解/7.png` | guest 与 host 双重 GDB 跟踪 ecall/sret；加载用户符号；解释 QEMU 源码与 TCG；记录调试问题和模型交互 | 主报告第八节、`debug-gdb.md`、根目录两份精简指南；本清单第 5 节 | `evidence/manual-debug-20261206/` 中 A/B/C 转写、观察值及 AI 记录；前期自动观察单独保留 |
 
 `3(最重要).png` 中个别函数签名尾部受横向滚动范围限制，一块接口参考文字被源图遮挡。对应函数名与职责可读，参数和返回类型以本次 `proc.h`、`pmm.h`、`vmm.h` 为准；其余功能和两个 Challenge 均已纳入上述映射。
 
@@ -64,18 +64,21 @@ Dirty COW 的错误路径仅存在于临时注入测试。该模型检查内核�
 | 7. 原理中重要但实验未覆盖的知识 | 主报告对多核同步/TLB shootdown、完整文件系统、信号/权限模型、生产级调度和虚拟内存机制的讨论 |
 | 报告置于 Lab5 目录 | `report/report.md` 位于当前 Lab5 根目录下的 report 子目录，根目录实验记录给出入口 |
 | 保留 lab5 注释并将 YOUR CODE 改为学号 | 当前代码中保留模块标记及学号；最终源码检查不应遗留占位标记 |
-| 上传小组 GitHub/Gitee 仓库 | 代码、报告和验证记录已推送同源 lab5 分支，提交 `0d2db149`；根目录实验记录及交付说明提供回执 |
+| 上传小组 GitHub/Gitee 仓库 | 初次代码提交为 `0d2db149`；本次报告及手动调试材料在同一 lab5 分支追加更新，根目录实验记录和交付说明给出入口 |
 
 ## 5. 双重 GDB 分支任务的证据检查
 
-完整调试的目标观察是同一个用户系统调用的 U→S→U 过程。需要同时保留以下记录：
+本次手动演示以同一个 getpid 的 ecall、sret 及用户后继为关联条件。截图中的四项要求分别对应：
 
-1. guest GDB 加载内核与所选用户 ELF 的符号，暂停在用户 `ecall` 前，记录调用号、参数、PC、栈和特权状态。
-2. host GDB 附加 QEMU，确认异常来源是所选用户调用，跟踪 QEMU 异常处理而非其他 SBI 调用。
-3. 系统调用结束后，guest 暂停在返回 U 态的 `sret` 前；host 观察 `helper_sret` 对 PC、特权与状态位的处理，guest 确认回到原用户调用后继指令。
-4. 源码分析区分 `trans_ecall/trans_sret` 的 TCG 翻译与运行时 helper，联系此前地址翻译实验的 TLB 快路径、慢路径及页表遍历。
-5. 记录实际发生的符号加载、重名函数定位、断点筛选、host/guest 暂停协调等问题，说明模型辅助时给出的情境、分析和采用的修改。
+| 原要求 | 对应材料与观察 |
+| --- | --- |
+| 完成调试并阅读 QEMU 关键源码 | B 的 ecall `0x800092,a0=18`、内核 SAVE_ALL 和 sret；C 的 trans_ecall、trans_sret、helper_sret；priv `1 → 0`，B 返回 `0x800096,a0=2` |
+| 理解 TCG，并联系地址翻译实验 | 主报告 8.3—8.4、debug-gdb.md 第四节；区分翻译函数、运行时 helper、TB 与 TLB |
+| 记录有趣细节和软件模拟硬件的认识 | 两层暂停与连接等待、模拟 CPU 的 priv 字段、finish 的 cpu_exec_setjmp 停点、按 PC+4 关联返回 |
+| 记录 AI 解决问题的背景、思路和交互 | `evidence/manual-debug-20261206/ai-interaction.md`，包含连接失败、实际 GDB 版本差异、压缩断点修复和流程精简 |
 
-本轮重新构建后，`evidence/final-debug/metadata.json` 已记录 `PASS: ecall U->S and sret S->U observed by both GDBs`。同目录 `host-gdb.log`、`guest-gdb.log` 和 `serial.log` 分别保留宿主、客体与用户运行输出；客体在 `getpid` 的 ecall 后继指令返回，`a0=2`，串口输出 `hello pass.` 与 `init check memory pass.`。此前 `evidence/debug/` 中的调试记录一并保留，工具入口为 `tools/debug_lab5.py`。
+用户提供的 A、B、C 交互分别保存在[终端 A](evidence/manual-debug-20261206/terminal-a.txt)、[终端 B](evidence/manual-debug-20261206/terminal-b.txt)、[终端 C](evidence/manual-debug-20261206/terminal-c.txt)。[记录说明](evidence/manual-debug-20261206/README.md)标明转写来源及省略范围，[observations.json](evidence/manual-debug-20261206/observations.json)提取本次关键观察。程序最后输出 hello pass 和 init check memory pass，空闲页为 `31553 → 31553`，QEMU 正常退出。
+
+操作指南和 TXT 保留同一组 34 行代码块命令，不再增加额外的异常入口断点和重复调用栈。早期自动调试 `evidence/final-debug/` 及脚本 `tools/debug_lab5.py` 继续保留，用于其原构建的扩展观察；不将其中地址或 CSR 读数混入本次手动记录。
 
 补充核对：`exit` 后没有执行用户库的 `BUG: exit failed.`；双 GDB 以目标 ecall 地址、调用号和返回位置关联同一次请求。`softint.c` 中的旧 x86 指令已注释，该程序仅覆盖正常退出；`divzero.c` 验证 RISC-V DIVW 除零结果为 -1，不计作除零异常测试。

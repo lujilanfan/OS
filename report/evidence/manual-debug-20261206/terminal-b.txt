@@ -1,0 +1,53 @@
+$ make gdb
+riscv64-unknown-elf-gdb \
+    -ex 'file bin/kernel' \
+    -ex 'set arch riscv:rv64' \
+    -ex 'target remote localhost:1234'
+GNU gdb (SiFive GDB-Metal 10.1.0-2020.12.7) 10.1
+Reading symbols from bin/kernel...
+The target architecture is set to "riscv:rv64".
+Remote debugging using localhost:1234
+0x0000000000001000 in ?? ()
+(gdb) set remotetimeout unlimited
+(gdb) set riscv use-compressed-breakpoints off
+(gdb) add-symbol-file obj/__user_hello.out
+add symbol table from file "obj/__user_hello.out"
+(y or n) y
+Reading symbols from obj/__user_hello.out...
+(gdb) thbreak user/libs/syscall.c:16 if $a0 == 18
+Hardware assisted breakpoint 1 at 0x80007e: user/libs/syscall.c:16. (3 locations)
+(gdb) c
+Continuing.
+
+Temporary breakpoint 1, syscall (num=18, p1=0, p2=0, p3=0, p4=0,
+    p5=0) at user/libs/syscall.c:16
+16          asm volatile("ecall" : "+r"(a0) : "r"(a1), "r"(a2), "r"(a3),
+(gdb) x/i $pc
+=> 0x800092 <sys_getpid+12>:    ecall
+(gdb) i r a0
+a0             0x12     18
+(gdb) set $retpc = $pc + 4
+(gdb) thbreak kern/trap/trapentry.S:127 if $sepc == $retpc
+Hardware assisted breakpoint 2 at 0xffffffffc0200dae: file kern/trap/trapentry.S, line 127.
+(gdb) si
+__alltraps () at kern/trap/trapentry.S:116
+116         SAVE_ALL
+(gdb) c
+Continuing.
+
+Temporary breakpoint 2, __trapret () at kern/trap/trapentry.S:127
+127         sret
+(gdb) i r a0 sepc
+a0             0x2      2
+sepc           0x800096 8388758
+(gdb) si
+sys_getpid () at user/libs/syscall.c:18
+18          return (int)a0;
+(gdb) i r pc a0
+pc             0x800096 0x800096 <sys_getpid+16>
+a0             0x2      2
+(gdb) detach
+Detaching from program: /mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab5/bin/kernel, process 1
+Ending remote debugging.
+[Inferior 1 (process 1) detached]
+(gdb)

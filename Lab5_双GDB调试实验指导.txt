@@ -1,0 +1,108 @@
+﻿Lab5 双 GDB 操作速查
+========================================
+A：运行程序    B：调试 ucore    C：调试 QEMU
+按顺序操作，命令末尾不加反斜杠。
+
+准备：三个终端进入 Lab5（已完成则跳过）
+----------------------------------------
+[A、B、C · PowerShell，各执行一次]
+    wsl -d Ubuntu-24.04
+
+[A、B、C · Ubuntu，各执行一次]
+    cd /mnt/e/LiXiaojianPersonalFolders/大学/学业/课内/大三上/操作系统/lab/lab5
+
+1. 启动程序，停在用户 ecall
+----------------------------------------
+[A · Ubuntu]
+    make debug QEMU=~/.local/src/lab5-qemu-debug/build/qemu-system-riscv64
+
+[B · Ubuntu]
+    make gdb
+
+等 B 显示目标 PC 和 (gdb)。
+[B · (gdb)]
+    set remotetimeout unlimited
+    set riscv use-compressed-breakpoints off
+    add-symbol-file obj/__user_hello.out
+
+若询问是否加载符号，输入 y；断点设置成功后再执行 c。
+[B · (gdb)]
+    thbreak user/libs/syscall.c:16 if $a0 == 18
+    c
+
+等 B 命中断点。
+[B · (gdb)]
+    x/i $pc
+    i r a0
+    set $retpc = $pc + 4
+    thbreak kern/trap/trapentry.S:127 if $sepc == $retpc
+
+预期：ecall，a0=18。B 保持暂停，转到 C。
+
+2. 观察 QEMU 翻译 ecall
+----------------------------------------
+[C · Ubuntu]
+    sudo gdb -p $(pgrep -n qemu-system-ris)
+
+按需输入 Ubuntu 密码；询问 debuginfod 时输入 n。
+[C · (gdb)]
+    tbreak trans_ecall
+    c
+
+等 C 显示 Continuing。
+[B · (gdb)]
+    si
+
+等 C 命中 trans_ecall。
+[C · (gdb)]
+    list
+    c
+
+3. 运行到 sret，检查返回值
+----------------------------------------
+等 B 重新出现 (gdb)。
+[B · (gdb)]
+    c
+
+等 B 停在 trapentry.S:127 的 sret。
+[B · (gdb)]
+    i r a0 sepc
+
+预期：a0=2，sepc=$retpc（本次为0x800096）。B 保持暂停。
+
+4. 观察 QEMU 执行 sret
+----------------------------------------
+先在 C 按 Ctrl+C，等出现 (gdb)。
+[C · (gdb)]
+    tbreak trans_sret
+    c
+
+等 C 显示 Continuing。
+[B · (gdb)]
+    si
+
+等 C 命中 trans_sret。
+[C · (gdb)]
+    list
+    tbreak helper_sret
+    c
+
+等 C 命中 helper_sret。
+[C · (gdb)]
+    set $env = env
+    p $env->priv
+    finish
+    p $env->priv
+    c
+
+预期：两次 priv 分别为 1、0。C 停住时 B 等待是正常现象。
+
+5. 确认返回用户态，结束
+----------------------------------------
+等 B 重新出现 (gdb)。
+[B · (gdb)]
+    i r pc a0
+    detach
+
+预期：pc=$retpc（本次为0x800096），a0=2。
+随后 A 输出 hello pass. 和 init check memory pass.，展示结束。

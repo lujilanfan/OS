@@ -185,6 +185,14 @@ priv、sepc、scause、sstatus、sp 和 sscratch 变化。
 原评分结果保存在 `evidence/acceptance-grade-gcc13.log` 和 `evidence/acceptance-grade-gcc15.log`。两版本用户程序与额外内核测试汇总为 `evidence/final-check-gcc13-summary.json` 和 `evidence/final-check-gcc15-summary.json`。双重 GDB 的命令和观察按 [调试记录](debug-gdb.md) 与其原始日志核对。
 
 
+### 本次手动演示的约束与反馈
+
+前述规格保留了早期自动观察的扩展字段。本次用户要求参考教师视频、明确每个命令所属终端，只修改命令和文档，不修改代码与配置；在程序能够跑通后继续删除不必要的命令和多余展示，另存精简 TXT。
+
+根据实际报错，先区分 host 暂停和 guest 未连接，再核实 make gdb 在用户终端选中的 SiFive GDB 10.1；加入当前会话的压缩断点设置后复现原断点及返回过程。最终以调用号 18、返回 PID 2、PC 加 4 和 priv 从 1 到 0 作为必要观察。用户提供的成功交互采用 `0x800092 → 0x800096`，报告和指南随之更新。
+
+实际问题与采用措施见[AI 交互整理](evidence/manual-debug-20261206/ai-interaction.md)。该文件区分原问题、分析修正和实施结果，不将过程摘要写成完整逐字对话。
+
 ## 8. 最终复核中的追加任务
 
 ### ELF 空段组合输入

@@ -1,0 +1,47 @@
+$ make debug QEMU=~/.local/src/lab5-qemu-debug/build/qemu-system-riscv64
+
+OpenSBI v1.3.1
+
+Platform Name             : riscv-virtio,qemu
+Platform HART Count       : 1
+Firmware Base             : 0x80000000
+Runtime SBI Version       : 1.0
+Domain0 Next Address      : 0x0000000080200000
+Domain0 Next Arg1         : 0x0000000087e00000
+Domain0 Next Mode         : S-mode
+Boot HART ID              : 0
+Boot HART Priv Version    : v1.12
+Boot HART Base ISA        : rv64imafdch
+Boot HART ISA Extensions  : time,sstc
+DTB Init
+HartID: 0
+DTB Address: 0x87e00000
+Physical Memory from DTB:
+  Base: 0x0000000080000000
+  Size: 0x0000000008000000 (128 MB)
+  End:  0x0000000087ffffff
+DTB init completed
+(THU.CST) os is loading ...
+
+Special kernel symbols:
+  entry  0xc020004a (virtual)
+  etext  0xc02062ba (virtual)
+  edata  0xc02b7220 (virtual)
+  end    0xc02bb6f8 (virtual)
+Kernel executable memory footprint: 750KB
+memory management: default_pmm_manager
+check_alloc_page() succeeded!
+check_pgdir() succeeded!
+check_boot_pgdir() succeeded!
+use SLOB allocator
+kmalloc_init() succeeded!
+check_vma_struct() succeeded!
+check_vmm() succeeded.
+++ setup timer interrupts
+kernel_execve: pid = 2, name = "hello".
+Hello world!!.
+I am process 2.
+hello pass.
+all user-mode processes have quit.
+init free pages: before=31553 after=31553
+init check memory pass.

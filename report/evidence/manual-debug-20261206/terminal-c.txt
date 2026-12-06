@@ -1,0 +1,92 @@
+$ sudo gdb -p $(pgrep -n qemu-system-ris)
+[sudo] password for lxj:
+GNU gdb (Ubuntu 15.1-1ubuntu1~24.04.1) 15.1
+Attaching to process 2348
+[New LWP 2350]
+[New LWP 2349]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+0x000072cc41f1bc90 in __GI_ppoll (fds=0x5d7189c37d30, nfds=6,
+    timeout=<optimized out>, sigmask=0x0)
+    at ../sysdeps/unix/sysv/linux/ppoll.c:42
+
+warning: 42     ../sysdeps/unix/sysv/linux/ppoll.c: No such file or directory
+(gdb) tbreak trans_ecall
+Temporary breakpoint 1 at 0x5d71496b6822: file ../qemu-8.2.2/target/riscv/insn_trans/trans_privileged.c.inc, line 24.
+(gdb) c
+Continuing.
+[Switching to Thread 0x72cc4143a6c0 (LWP 2350)]
+
+Thread 2 "qemu-system-ris" hit Temporary breakpoint 1, trans_ecall
+    (ctx=0x72cc41439590, a=0x72cc41439430)
+    at ../qemu-8.2.2/target/riscv/insn_trans/trans_privileged.c.inc:24
+24          generate_exception(ctx, RISCV_EXCP_U_ECALL);
+(gdb) list
+19       */
+20
+21      static bool trans_ecall(DisasContext *ctx, arg_ecall *a)
+22      {
+23          /* always generates U-level ECALL, fixed in do_interrupt handler */
+24          generate_exception(ctx, RISCV_EXCP_U_ECALL);
+25          return true;
+26      }
+27
+28      static bool trans_ebreak(DisasContext *ctx, arg_ebreak *a)
+(gdb) c
+Continuing.
+^C
+Thread 1 "qemu-system-ris" received signal SIGINT, Interrupt.
+[Switching to Thread 0x72cc420aac40 (LWP 2348)]
+0x000072cc41f1bc90 in __GI_ppoll (fds=0x5d7189c37d30, nfds=6,
+    timeout=<optimized out>, sigmask=0x0)
+    at ../sysdeps/unix/sysv/linux/ppoll.c:42
+warning: 42     ../sysdeps/unix/sysv/linux/ppoll.c: No such file or directory
+(gdb) tbreak trans_sret
+Temporary breakpoint 2 at 0x5d71496b6964: file ../qemu-8.2.2/target/riscv/insn_trans/trans_privileged.c.inc, line 78.
+(gdb) c
+Continuing.
+[Switching to Thread 0x72cc4143a6c0 (LWP 2350)]
+
+Thread 2 "qemu-system-ris" hit Temporary breakpoint 2, trans_sret
+    (ctx=0x72cc41439590, a=0x72cc41439430)
+    at ../qemu-8.2.2/target/riscv/insn_trans/trans_privileged.c.inc:78
+78          if (has_ext(ctx, RVS)) {
+(gdb) list
+73      }
+74
+75      static bool trans_sret(DisasContext *ctx, arg_sret *a)
+76      {
+77      #ifndef CONFIG_USER_ONLY
+78          if (has_ext(ctx, RVS)) {
+79              decode_save_opc(ctx);
+80              translator_io_start(&ctx->base);
+81              gen_helper_sret(cpu_pc, tcg_env);
+82              exit_tb(ctx); /* no chaining */
+(gdb) tbreak helper_sret
+Temporary breakpoint 3 at 0x5d71495f8ee8: file ../qemu-8.2.2/target/riscv/op_helper.c, line 269.
+(gdb) c
+Continuing.
+
+Thread 2 "qemu-system-ris" hit Temporary breakpoint 3, helper_sret
+    (env=0x5d718964dfc0)
+    at ../qemu-8.2.2/target/riscv/op_helper.c:269
+269         if (!(env->priv >= PRV_S)) {
+(gdb) set $env = env
+(gdb) p $env->priv
+$1 = 1
+(gdb) finish
+Run till exit from #0  helper_sret (env=0x5d718964dfc0)
+    at ../qemu-8.2.2/target/riscv/op_helper.c:269
+0x00005d71497833f8 in cpu_exec_setjmp (cpu=0x5d718964b800,
+    sc=0x72cc41439830) at ../qemu-8.2.2/accel/tcg/cpu-exec.c:1054
+1054        if (unlikely(sigsetjmp(cpu->jmp_env, 0) != 0)) {
+(gdb) p $env->priv
+$2 = 0
+(gdb) c
+Continuing.
+[Thread 0x72cc4143a6c0 (LWP 2350) exited]
+[Thread 0x72cc420aac40 (LWP 2348) exited]
+[Thread 0x72cc41dff6c0 (LWP 2349) exited]
+[New process 2348]
+[Inferior 1 (process 2348) exited normally]
+(gdb)

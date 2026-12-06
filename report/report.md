@@ -7,10 +7,10 @@
 | 课程 | 操作系统 |
 | 实验 | Lab5：用户进程与系统调用 |
 | 小组成员 | 2412932 李潇健、2410718 姚钧、2410764 朱彦泽 |
-| 实验日期 | 2026 年 11 月 28—29 日 |
+| 实验日期 | 2026 年 11 月 28—29 日；2026 年 12 月 6 日补充调试记录 |
 | 运行环境 | Windows、WSL2 Ubuntu 24.04；单 hart RISC-V 64 位虚拟机，128 MiB 内存 |
 | 编译工具 | `riscv64-unknown-elf-gcc` 13.2.0、15.1.0；GNU Make、Python 3 |
-| 模拟与调试 | QEMU 8.2.2、OpenSBI v1.3；guest 使用 `gdb-multiarch`，host 使用 GDB 15.1 |
+| 模拟与调试 | QEMU 8.2.2、OpenSBI v1.3.1；本次 guest 使用 SiFive GDB 10.1，host 使用 GDB 15.1 |
 | AI 辅助 | OpenAI Codex |
 
 | 成员 | 负责模块 | 代码与报告分工 |
@@ -342,51 +342,53 @@ Dirty COW（CVE-2016-5195）涉及 Linux 私有只读文件映射、写时复制
 
 ## 八、双重 GDB：系统调用与特权返回
 
-### 8.1 调试目标与两个层次
+### 8.1 调试对象与两个层次
 
-本次选择 `hello` 中的 `getpid()`，跟踪同一次用户系统调用从 U 态进入 S 态，再从 S 态返回 U 态。guest GDB 连接 QEMU gdbstub，读取被模拟的 RISC-V 寄存器并设置 ucore 指令断点；host GDB 附加 QEMU Linux 进程，读取模拟器的 C 结构和调用栈。guest 的 PC 是客体指令地址，host 栈地址属于宿主进程，只有通过模拟 CPU 状态才能把两者对应起来。
+本实验选取 `hello` 中的 `getpid()`，采用三个终端跟踪同一次系统调用。终端 A 通过 `make debug` 启动含源码调试信息的 QEMU 8.2.2；终端 B 通过 `make gdb` 启动 SiFive GDB 10.1，连接 gdbstub 并加载内核与用户 ELF 的符号；终端 C 使用宿主 GDB 15.1 附加 QEMU 进程。系统固件为 OpenSBI v1.3.1，虚拟机配置为单 hart、128 MiB 内存。
 
-调试使用独立构建、含源码调试信息的 QEMU 8.2.2，保留系统 QEMU 用于普通运行。guest 先加载 `bin/kernel`，再用 `add-symbol-file obj/__user_hello.out` 加载用户符号。当前用户链接脚本固定 `.text` 起点为 `0x800020`，用户符号可按 ELF 地址使用。脚本从当前反汇编重新查找 ecall 与 sret，避免沿用其他构建的固定指令地址。完整命令、源码位置与分析见[双重 GDB 调试记录](debug-gdb.md)。
+guest GDB 读取被模拟的 RISC-V 寄存器，host GDB 读取 QEMU 的 C 结构，两者观察的是不同层次。操作时先由 guest 停在目标 ecall，再附加 host，避免在远程连接建立前暂停整个 QEMU。用户符号通过 `add-symbol-file obj/__user_hello.out` 加载；用户链接脚本固定代码位置，加载符号不等于向目标写入程序。
+
+调试使用 `thbreak user/libs/syscall.c:16 if $a0 == 18` 选择 getpid，并在执行 ecall 前保存 `$retpc = $pc + 4`。返回断点位于 `kern/trap/trapentry.S:127`，条件为 `$sepc == $retpc`，从而将异常进入和返回关联到同一次请求。[三终端交互记录](evidence/manual-debug-20261206/README.md)与[详细分析](debug-gdb.md)给出了对应输出。
 
 ### 8.2 同一次 getpid 的观察
 
-在保留的调试产物中，用户 getpid ecall 地址为 `0x800094`，返回地址为 `0x800098`，系统调用号为 18，进程 PID 为 2。下表把 host 和 guest 的观察按同一次调用对应。
+本次运行的 ecall 地址为 `0x800092`，返回地址为 `0x800096`，进程 PID 为 2。关键观察如下。
 
-| 边界 | guest 观察 | host 观察 |
+| 阶段 | guest GDB 观察 | host GDB 观察 |
 | --- | --- | --- |
-| 用户 ecall 前 | `pc=0x800094,a0=18`，`sscratch` 保存内核栈顶 | `trans_ecall` 的 `ctx->base.pc_next=0x800094` |
-| 异常开始交付 | 目标条件为 `scause=8,sepc=0x800094` | `exception_index=8,env.priv=0,env.pc=0x800094` |
-| 进入内核入口 | PC 到达 `__alltraps`，`sepc=0x800094,scause=8` | `env.priv=1`，`env.pc` 改为异常入口，`env.sepc/scause` 与 guest 一致 |
-| sret 前 | `a0=2,sepc=0x800098,SPP=0` | `helper_sret` 入口 `env.priv=1,env.sepc=0x800098,env.gpr[10]=2` |
-| 返回用户指令 | `pc=0x800098,a0=2`，下一指令为 `sext.w a0,a0` | helper 返回前 `env.priv=0,retpc=0x800098` |
+| 用户 ecall 前 | `0x800092 <sys_getpid+12>: ecall`，`a0=18` | 在执行这条指令前设置 `trans_ecall` 临时断点 |
+| 指令翻译与进入内核 | 单步后停在 `__alltraps` 的 `SAVE_ALL` | 命中 `trans_ecall`，源码调用 `generate_exception(ctx, RISCV_EXCP_U_ECALL)` |
+| 系统调用返回前 | 停在 `0xffffffffc0200dae` 的 sret，`a0=2`、`sepc=0x800096` | 命中 `trans_sret`，源码生成 helper 调用和翻译块退出操作 |
+| 执行特权返回 | 用户侧的单步等待 QEMU 恢复执行 | `helper_sret` 执行前 `env.priv=1`，执行 finish 后为 0 |
+| 返回用户指令 | `pc=0x800096 <sys_getpid+16>`，`a0=2` | 继续执行后，guest 恢复到用户库返回语句 |
 
-异常入口的 `sepc` 指向原 ecall，ucore 分发器把它增加 4；`sys_getpid` 取得 `current->pid` 并写回 Trap frame 的 `a0`。返回时相同寄存器从“调用号 18”变成“结果 2”，`sepc` 从异常指令变成其后继。这组值同时说明调用结果与控制流都发生了预期变化。
+`a0` 在请求阶段保存调用号 18，在返回阶段保存 PID 2；`sepc` 则由异常指令地址推进到其后继。ecall 为四字节指令，因此 `0x800096 - 0x800092 = 4`。断点采用本次 PC 计算返回位置，构建后指令地址变化不会改变这个关联条件。
 
-解除调试后，串口继续输出 `I am process 2.`、`hello pass.` 和 `init check memory pass.`，空闲页由 31561 恢复到 31561。该结果将返回地址处的观察与后续用户执行、退出回收联系起来。此运行未注入附加内核测试，空闲页基数与附加测试构建不相同，应在同一次运行内比较前后值。[guest 原始记录](evidence/final-debug/guest-gdb.log)、[host 原始记录](evidence/final-debug/host-gdb.log)、[串口输出](evidence/final-debug/serial.log)。
+guest 执行 detach 后，hello 继续输出 `I am process 2.` 和 `hello pass.`；init 回收用户进程后，空闲页数由 31553 恢复为 31553，输出 `init check memory pass.`。host 随后报告 QEMU 正常退出。这将系统调用结果、用户控制流和后续资源回收对应起来。[终端 A](evidence/manual-debug-20261206/terminal-a.txt)、[终端 B](evidence/manual-debug-20261206/terminal-b.txt)、[终端 C](evidence/manual-debug-20261206/terminal-c.txt)。
 
 ### 8.3 QEMU 的 ecall 与 sret 实现
 
-host 在 `trans_ecall` 停下时，调用栈经过解码器、`riscv_tr_translate_insn`、`translator_loop` 和 `gen_intermediate_code`。此时 QEMU 正在生成执行代码，并未直接执行 ucore 的系统调用。翻译器生成异常 helper，运行生成代码后才设置异常并离开当前执行循环，随后进入 `riscv_cpu_do_interrupt`。
+`trans_ecall` 属于指令翻译阶段。它通过 `generate_exception` 生成异常处理操作；生成代码运行后，异常交付路径根据当前特权级和委托设置进入相应处理级别。结合 QEMU 8.2.2 的 `riscv_cpu_do_interrupt` 实现，用户环境调用交付给 S 态时会保存异常位置和原因、更新状态，并将 PC 指向异常入口。这一源码流程与 guest 从用户 ecall 转到 `__alltraps` 的观察相符。[QEMU 异常交付实现](https://gitlab.com/qemu-project/qemu/-/blob/v8.2.2/target/riscv/cpu_helper.c#L1631)。
 
-QEMU 按异常、运行特权级及委托状态确定交付层级。本次来自 U 态，异常号为 8，并被交付到 S 态；模拟 CPU 保存 `sepc/scause`，更新状态和特权级，再把 PC 指向 `stvec` 指定的入口。host 函数返回后的 CPU 字段与 guest 在 `__alltraps` 读取的 CSR 相符。[QEMU 8.2.2 异常交付实现](https://gitlab.com/qemu-project/qemu/-/blob/v8.2.2/target/riscv/cpu_helper.c#L1631)。
+ucore 的 `SAVE_ALL` 切换内核栈并保存 Trap frame，异常分发将保存的 epc 增加 4，再进入 `syscall`。`sys_getpid` 取得 `current->pid`，结果写回 Trap frame 的 a0；`RESTORE_ALL` 恢复现场，最后执行 sret。因此，在 sret 前读取到 `a0=2`、`sepc=0x800096`，分别对应服务结果和用户后继地址。
 
-`trans_sret` 生成对 `helper_sret` 的调用及翻译块退出操作。helper 检查执行权限，从 `sepc` 取得返回位置，按 `SPP` 更新特权级，按 `SPIE` 恢复 `SIE`，再设置 `SPIE` 并清除 `SPP`。helper 返回目标 PC，翻译阶段生成的代码使用该结果恢复客体控制流。[QEMU 8.2.2 sret helper](https://gitlab.com/qemu-project/qemu/-/blob/v8.2.2/target/riscv/op_helper.c#L264)、[RISC-V Supervisor ISA](https://docs.riscv.org/reference/isa/priv/supervisor.html)。
+`trans_sret` 中的 `gen_helper_sret(cpu_pc, tcg_env)` 生成对运行时 helper 的调用，`exit_tb(ctx)` 生成翻译块退出操作。`helper_sret` 检查权限，从 sepc 取得返回地址，依据 SPP 恢复特权级，更新 SIE、SPIE 等状态位，并调用 `riscv_cpu_set_mode`。本次读取到的 `env.priv: 1 → 0` 与随后 guest 回到用户后继指令的结果一致。[QEMU sret helper](https://gitlab.com/qemu-project/qemu/-/blob/v8.2.2/target/riscv/op_helper.c#L264)、[RISC-V Supervisor ISA](https://docs.riscv.org/reference/isa/priv/supervisor.html)。
 
 ### 8.4 TCG 指令翻译与地址翻译的联系
 
-TCG 将客体 RISC-V 指令翻译为中间操作，再生成宿主可执行代码。`helper_sret` 的 host 调用栈中出现 `code_gen_buffer`，对应从动态生成代码调用 C helper 的运行阶段。翻译函数断点观察“生成什么代码”，helper 断点观察“生成的代码执行时改变什么状态”，两者不能互相代替。
+TCG 将客体指令转换为中间操作，再生成宿主执行代码。`trans_ecall` 和 `trans_sret` 中观察到的是代码生成，`helper_sret` 中观察到的是生成代码运行时对模拟 CPU 的状态更新。这解释了为什么翻译函数断点和 helper 断点分别处于不同执行阶段。
 
-QEMU 以翻译块 TB 缓存生成代码。同一地址重复执行时可能直接复用 TB，因此不保证每次都命中 `trans_ecall`。特权级和相关状态影响后续 TB 的选择，sret 路径生成退出操作，使处理器按返回后的状态选择下一块代码。[QEMU Translator Internals](https://www.qemu.org/docs/master/devel/tcg.html)。
+QEMU 以翻译块 TB 缓存生成的代码，同一地址再次执行时可能复用已有 TB。sret 改变特权级和后续执行环境，翻译器生成块退出操作，使后续控制流按返回后的状态选择代码块。[QEMU Translator Internals](https://www.qemu.org/docs/master/devel/tcg.html)。
 
-此前地址翻译调试关心“客体虚拟地址如何变成客体物理地址”，本次 TCG 调试关心“客体指令如何变成宿主执行代码”。前者主要涉及 MMU、页表遍历及软件 TLB，后者涉及指令解码、IR、TB 和生成代码。两者会在取指和访存时相遇，但缓存对象不同：TLB 缓存地址转换，TB 缓存已生成的代码。双重 GDB 的共同方法是让 guest 停在目标操作前，再由 host 检查模拟器如何实现该操作。
+此前地址翻译实验研究客体虚拟地址到客体物理地址的转换，涉及页表遍历和软件 TLB；本次研究客体指令到宿主执行代码的转换，涉及解码、TCG 和 TB。两者在取指、访存时发生联系，但 TLB 缓存地址转换，TB 缓存生成的代码。共同的调试方法是先在客体目标操作前暂停，再从宿主查看模拟器的实现。
 
-### 8.5 调试中出现的问题与修订
+### 8.5 调试问题、AI 分析与修订
 
-第一轮在用户 ecall 前使用 `stepi`，读取到的 PC 已是 `0x800098`，表明观察已经跨过内核处理。随后仅依据残留 `sepc` 选择 sret，无法保证仍是目标系统调用的返回。在 host 的 `helper_sret` 中执行 `finish`，又停到了 `cpu_exec_setjmp`，而非预期的 helper 返回边界；guest 最后读取寄存器得到 `No registers.`。[首轮阶段记录](evidence/debug-attempt1/metadata.json)。
+初次连接时，host 暂停了整个 QEMU，guest 的远程连接无法获得响应；连接失败后设置硬件断点，又出现 `No hardware breakpoint support in the target`。结合进程状态和连接状态确认问题后，调试顺序调整为先让 guest 建立连接并停在 ecall，再附加 host，减少了两个暂停层次之间的相互等待。
 
-修订后，在 ecall 执行前设置 `__alltraps` 条件断点，同时要求 `scause=8` 和 `sepc` 等于本次 ecall 地址；进入内核后设置目标 sret 条件；执行 sret 前，再设置用户后继地址硬件断点。host 不再依赖动态生成代码调用链的 `finish`，改为运行至 helper 内 `return retpc` 所在源码行，读取已变化的特权状态和返回位置。
+另一次设置用户断点时，SiFive GDB 10.1 报 `Cannot access memory at address 0x800080`。旧版 GDB 自动判断压缩断点宽度时尝试读取尚不可访问的用户指令地址，导致断点未设成；随后继续执行，hello 直接运行至退出，再读取寄存器便出现 `No registers`。加入当前会话设置 `set riscv use-compressed-breakpoints off` 后，原临时硬件断点能够设置并命中。该设置控制 GDB 的断点宽度选择，不关闭客体压缩指令支持，也不改变内核程序。
 
-AI 辅助分析采用实际停机位置和调用栈作为依据，具体改变了三项调试选择：从源码行号改为当前反汇编和调用号筛选；从单步改为异常入口、sret 和用户后继指令的显式边界；从跨动态代码返回改为 helper 内部源码位置。最终 guest 停在 `0x800098,a0=2`，host 同时记录 U/S 特权变化，两个层次对应到同一次 getpid。[完成阶段记录](evidence/final-debug/metadata.json)。
+在 host 执行 helper_sret 的 finish 后，暂停位置为 `cpu_exec_setjmp`。这一停点没有作为失败依据；继续读取 `$env->priv` 得到 0，guest 恢复后又确认 PC 和返回值，因此仍能判断特权返回已经完成。AI 辅助分析据此保留了必要的状态观察，删除额外的异常入口断点、重复调用栈和重复寄存器输出。[问题与实际交互整理](evidence/manual-debug-20261206/ai-interaction.md)。
 
 ## 九、实验验证与结果分析
 
@@ -398,7 +400,7 @@ AI 辅助分析采用实际停机位置和调用栈作为依据，具体改变�
 
 同一次验证的 manifest 保留编译器、QEMU、Make 版本及源码摘要，并检查运行过程中源码是否变化。它用来把结果关联到具体输入版本，不把摘要本身当作实验行为。当前 GCC 13/15 两轮均记录源码在运行期间保持一致。[GCC 13 运行条件](evidence/final-check-gcc13-manifest.json)、[GCC 15 运行条件](evidence/final-check-gcc15-manifest.json)。
 
-课程评分在 [GCC 13](evidence/acceptance-grade-gcc13.log) 和 [GCC 15](evidence/acceptance-grade-gcc15.log) 下均为 `130/130`。两种编译器的追加验证各运行 17 个用户程序，并执行内存与 COW 内核测试，汇总见 [GCC 13](evidence/final-check-gcc13-summary.json)、[GCC 15](evidence/final-check-gcc15-summary.json)。正式内核另以 `make qemu` 执行 `hello`，输出用户程序结果后完成回收，空闲页由 31561 恢复到 31561，并经 SBI 关机。[正式运行记录](evidence/final-qemu.log)。这些结果对应当前测试输入，不构成对所有地址布局、ELF 或分配失败组合的穷尽证明。
+2026 年 11 月 28—29 日的实现验证中，课程评分在 [GCC 13](evidence/acceptance-grade-gcc13.log) 和 [GCC 15](evidence/acceptance-grade-gcc15.log) 下均为 `130/130`。两种编译器的追加验证各运行 17 个用户程序，并执行内存与 COW 内核测试，汇总见 [GCC 13](evidence/final-check-gcc13-summary.json)、[GCC 15](evidence/final-check-gcc15-summary.json)。正式内核另以 `make qemu` 执行 `hello`，输出用户程序结果后完成回收，空闲页由 31561 恢复到 31561，并经 SBI 关机。[正式运行记录](evidence/final-qemu.log)。这些结果对应当前测试输入，不构成对所有地址布局、ELF 或分配失败组合的穷尽证明。
 
 ### 9.2 正常执行、让出和页表
 
@@ -478,7 +480,7 @@ ABI canary 检查返回值附近的数据保持完整，直接机器字比较检
 
 Lab5 的退出路径增加用户 mm 引用、僵尸等待和孤儿收养，资源责任覆盖到全部用户后代。GCC 13/15 的独立用户运行检查不同编译器构建下的行为，附加测试检查 COW 内核写回、活动分配统计与中途失败回收。运行结果保留为原始文本日志，具体错误通过对应输入、异常原因和退出状态分析。
 
-规格与提示词的改进集中在可检验条件。例如，“实现 fork”细化为父子返回值、独立元数据、共享页撤写、失败回收；“完成 COW”细化为共享复制、独占恢复、真正只读拒写和内核 copyout；“调试系统调用”细化为同一用户请求的 ecall、异常入口、sret 和用户后继指令。这些约束把生成代码后的判断依据落到具体状态与输入上。
+规格与提示词的改进集中在可检验条件。例如，“实现 fork”细化为父子返回值、独立元数据、共享页撤写、失败回收；“完成 COW”细化为共享复制、独占恢复、真正只读拒写和内核 copyout；“调试系统调用”细化为调用号筛选、同次 ecall 与 sret 的关联以及返回值和特权级核对。这些约束把生成代码后的判断依据落到具体状态与输入上。
 
 ### 10.6 切换用户程序时复用旧镜像
 
@@ -543,4 +545,6 @@ Dirty COW 模型进一步说明硬件 PTE 权限只约束使用那条映射进�
 | 内存/COW 附加测试 | [test_cow.c](../tools/test_cow.c)、[运行记录](evidence/final-check-gcc13-cowtest.log) |
 | 用户程序验证工具 | [verify_lab5.py](../tools/verify_lab5.py) |
 | 双重 GDB 自动协调 | [debug_lab5.py](../tools/debug_lab5.py)、[调试版 QEMU 构建](../tools/debug_lab5_prepare.sh) |
-| 双重 GDB 原始观察 | [metadata](evidence/final-debug/metadata.json)、[guest](evidence/final-debug/guest-gdb.log)、[host](evidence/final-debug/host-gdb.log)、[串口](evidence/final-debug/serial.log) |
+| 本次三终端交互 | [记录来源与观察值](evidence/manual-debug-20261206/README.md)、[A](evidence/manual-debug-20261206/terminal-a.txt)、[B](evidence/manual-debug-20261206/terminal-b.txt)、[C](evidence/manual-debug-20261206/terminal-c.txt) |
+| 精简演示操作 | [Markdown 指南](../Lab5_双GDB调试实验指导.md)、[TXT 速查](../Lab5_双GDB调试实验指导.txt) |
+| 前期自动调试记录 | [metadata](evidence/final-debug/metadata.json)、[guest](evidence/final-debug/guest-gdb.log)、[host](evidence/final-debug/host-gdb.log)、[串口](evidence/final-debug/serial.log) |
