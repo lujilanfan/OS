@@ -8,6 +8,7 @@
 - [宿主与客体双重 GDB 分析](report/debug-gdb.md)
 - [双 GDB 精简操作指南](Lab5_双GDB调试实验指导.md) / [TXT 速查](Lab5_双GDB调试实验指导.txt)
 - [本次三终端交互记录](report/evidence/manual-debug-20261206/README.md)
+- [双 GDB 调试演示视频](双GDB调试演示视频.mp4)（播放说明见下文）
 - [实验要求逐项核对](report/requirements.md)
 - [实验记录与复现入口](实验记录.md)
 
@@ -31,3 +32,9 @@ python3 tools/verify_lab5.py --extra --prefix local-users
 前期自动协调工具仍保留在 `tools/debug_lab5.py`，独立 QEMU 准备工具为 `tools/debug_lab5_prepare.sh`。现有环境的演示不需要重新构建调试器；源码分析及历史观察见 `report/debug-gdb.md`。
 
 原始运行输出存放于 `report/evidence/`。其中预期非法访存由内核终止对应用户进程；`divzero` 检查 RISC-V 整数除零的返回值，`softint` 的旧 x86 指令未启用，各项覆盖含义见实验报告。
+
+## 双 GDB 调试演示视频
+
+[观看或下载：双 GDB 调试演示视频](双GDB调试演示视频.mp4)
+
+**播放说明：** 视频前 1 分钟（`00:00–01:00`）似乎存在问题，在很多播放器中无法正常播放；从 `01:00` 开始可正常播放。调试主体部分集中在 `01:00–04:00`，因此不影响整体演示。建议直接跳到 `01:00` 开始观看。
