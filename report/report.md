@@ -546,5 +546,4 @@ Dirty COW 模型进一步说明硬件 PTE 权限只约束使用那条映射进�
 | 用户程序验证工具 | [verify_lab5.py](../tools/verify_lab5.py) |
 | 双重 GDB 自动协调 | [debug_lab5.py](../tools/debug_lab5.py)、[调试版 QEMU 构建](../tools/debug_lab5_prepare.sh) |
 | 本次三终端交互 | [记录来源与观察值](evidence/manual-debug-20261206/README.md)、[A](evidence/manual-debug-20261206/terminal-a.txt)、[B](evidence/manual-debug-20261206/terminal-b.txt)、[C](evidence/manual-debug-20261206/terminal-c.txt) |
-| 精简演示操作 | [Markdown 指南](../Lab5_双GDB调试实验指导.md)、[TXT 速查](../Lab5_双GDB调试实验指导.txt) |
 | 前期自动调试记录 | [metadata](evidence/final-debug/metadata.json)、[guest](evidence/final-debug/guest-gdb.log)、[host](evidence/final-debug/host-gdb.log)、[串口](evidence/final-debug/serial.log) |

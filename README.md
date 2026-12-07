@@ -6,7 +6,6 @@
 - [规格与提示词](report/prompt.md)
 - [COW 设计与状态转换](report/cow-design.md)
 - [宿主与客体双重 GDB 分析](report/debug-gdb.md)
-- [双 GDB 精简操作指南](Lab5_双GDB调试实验指导.md) / [TXT 速查](Lab5_双GDB调试实验指导.txt)
 - [本次三终端交互记录](report/evidence/manual-debug-20261206/README.md)
 - [双 GDB 调试演示视频](双GDB调试演示视频.mp4)（播放说明见下文）
 - [实验要求逐项核对](report/requirements.md)
@@ -25,7 +24,6 @@ python3 tools/verify_lab5.py --extra --prefix local-users
 
 默认运行 `hello`。切换用户程序后使用 `make build-cowtest` 或 `make build-exectest`，随后执行 `make qemu`。验证器在独立临时目录构建，原评分与追加测试均不会向正式内核加入测试入口。
 
-三终端调试按[精简操作指南](Lab5_双GDB调试实验指导.md)或[TXT 速查](Lab5_双GDB调试实验指导.txt)执行：A 启动 make debug，B 使用 make gdb 停在 getpid 的 ecall，C 附加 QEMU 观察翻译函数和 sret helper。当前终端的 guest 为 SiFive GDB 10.1，指南保留解决压缩断点读取问题的会话设置。
 
 2026 年 12 月 6 日整理的手动交互中，ecall 为 `0x800092`，用户返回为 `0x800096`，返回 PID 为 2，helper 的 priv 从 1 变为 0；hello 和内存检查通过，空闲页前后均为 31553。记录来源和终端转写见[本次调试记录](report/evidence/manual-debug-20261206/README.md)。
 

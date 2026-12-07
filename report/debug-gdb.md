@@ -6,7 +6,7 @@
 
 终端 A 指定现有调试版 QEMU 启动内核；终端 B 连接 1234 端口，加载 `bin/kernel` 和 `obj/__user_hello.out`。先让 B 命中目标用户 ecall，再由 C 使用 `sudo gdb -p <PID>` 附加 QEMU。这一顺序使初始远程连接不受 host 暂停影响。宿主附加权限通过 sudo 获得，没有调整系统 ptrace 策略。
 
-复现命令集中在[精简操作指南](../Lab5_双GDB调试实验指导.md)和[TXT 速查](../Lab5_双GDB调试实验指导.txt)。两份文件使用同一组命令和终端顺序，包含当前 GDB 10.1 必需的会话设置。当前 hello 已构建，不需要重复构建或改变 Makefile。
+本次三终端的命令与输出见[手动调试记录](evidence/manual-debug-20261206/README.md)。
 
 ## 二、用户 ecall 与内核处理
 
